@@ -1,0 +1,14 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  t-fp8x2-mtp3                   fp8     2   0   3       465  20.14            —  0.0657  non mesurée
+  t-fp8x2-mtp4                   fp8     2   0   4         —      —          499       —  non mesurée
+  fp8x2-mps-mtp3                 fp8     2   1   3         —      —            —       —  non mesurée
+  t-fp8x2-mtp3                   fp8     2   0   3         —      —            —       —  non mesurée
+  fp8x2-mps-hote1                fp8     2   1   3         —      —            —       —  non mesurée
+  fp8x2-mps-mtp0                 fp8     2   1   0         —      —            —       —  non mesurée
+  fp8x2-mps-fi                   fp8     2   1   3         —      —            —       —  non mesurée
+  base confirmée : {'config': 't-fp8x2-mtp3', 'debit': 465, 'nature': 'référence initiale', 'identite': '62c936b678b99dd5', 'passages': ['t-fp8x2-mtp3-06-465'], 'empreinte': 'ff38ff305b96'} ; meilleur provisoire : {'config': 't-fp8x2-mtp4', 'debit': 499, 'essai': 't-fp8x2-mtp4-03-499', 'grille': '001-x30-initiale.yaml', 'nature': 'provisoire'}
+  A/B/A/B t-fp8x2-mtp4 contre t-fp8x2-mtp3 à 499/min : indecis ([['A', 'tenu', 't-fp8x2-mtp3-11-499-ab1A', '475fb451b8ec5372'], ['B', 'tenu', 't-fp8x2-mtp4-09-499-ab2B', '73f1bce20eb77b65'], ['A', 'chauffe_insuffisante', 't-fp8x2-mtp3-12-499-ab3A', '475fb451b8ec5372'], ['B', 'tenu', 't-fp8x2-mtp4-10-499-ab4B', '73f1bce20eb77b65']])
+  robots (nos journaux) : 0.0 $ sur 1.5 $
+  CONCLUSION : ×30 non atteint en exploratoire : le meilleur débit confirmé est t-fp8x2-mtp3 [62c936b6], 465/min (×20.14)
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

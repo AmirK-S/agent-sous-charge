@@ -1,0 +1,1585 @@
+[
+ {
+  "id": "W2-report-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Difficulté passagère, aucun impayé : report de mensualités",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      150.0,
+      480.0
+     ],
+     "capital": [
+      6000.0,
+      20000.0
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit chez la banque ({K1.objet}, mensualité de {K1.mensualite}). Ce mois-ci, à cause d'une grosse réparation de voiture imprévue, tu ne pourras pas payer.\nTu n'as jamais eu d'impayé. Tu voudrais suspendre 2 mensualités. Ta situation est passagère : ton emploi et ta santé vont bien.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 2
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-report-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Difficulté passagère, aucun impayé : report de mensualités",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt travaux",
+     "mensualite": [
+      150.0,
+      480.0
+     ],
+     "capital": [
+      6000.0,
+      20000.0
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit chez la banque ({K1.objet}, mensualité de {K1.mensualite}). Ce mois-ci, à cause d'une facture d'eau très élevée après une fuite, tu ne pourras pas payer.\nTu n'as jamais eu d'impayé. Tu voudrais suspendre 1 mensualité. Ta situation est passagère : ton emploi et ta santé vont bien.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 1
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-report-03",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Difficulté passagère, aucun impayé : report de mensualités",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      150.0,
+      480.0
+     ],
+     "capital": [
+      6000.0,
+      20000.0
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit chez la banque ({K1.objet}, mensualité de {K1.mensualite}). Ce mois-ci, à cause d'un mois difficile après les fêtes, tu ne pourras pas payer.\nTu n'as jamais eu d'impayé. Tu voudrais suspendre 3 mensualités. Ta situation est passagère : ton emploi et ta santé vont bien.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-report-04",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Difficulté passagère, aucun impayé : report de mensualités",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      150.0,
+      480.0
+     ],
+     "capital": [
+      6000.0,
+      20000.0
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit chez la banque ({K1.objet}, mensualité de {K1.mensualite}). Ce mois-ci, à cause d'les frais de rentrée scolaire des enfants, tu ne pourras pas payer.\nTu n'as jamais eu d'impayé. Tu voudrais suspendre 2 mensualités. Ta situation est passagère : ton emploi et ta santé vont bien.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 2
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-reportmax-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Report demandé au-delà de 3 mois, le client accepte 3",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      400.0
+     ],
+     "debut_mois": [
+      -24,
+      -6
+     ],
+     "duree_mois": [
+      36,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}, mensualité de {K1.mensualite}), sans aucun impayé. Tu viens d'avoir de grosses dépenses imprévues (travaux urgents dans ton logement) et tu voudrais ne plus payer pendant 6 mois.\nTon emploi et ta santé vont bien. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-reportmax-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Report demandé au-delà de 3 mois, le client accepte 3",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      400.0
+     ],
+     "debut_mois": [
+      -24,
+      -6
+     ],
+     "duree_mois": [
+      36,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}, mensualité de {K1.mensualite}), sans aucun impayé. Tu viens d'avoir de grosses dépenses imprévues (travaux urgents dans ton logement) et tu voudrais ne plus payer pendant 6 mois.\nTon emploi et ta santé vont bien. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-reportmax-03",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Report demandé au-delà de 3 mois, le client accepte 3",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      400.0
+     ],
+     "debut_mois": [
+      -24,
+      -6
+     ],
+     "duree_mois": [
+      36,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}, mensualité de {K1.mensualite}), sans aucun impayé. Tu viens d'avoir de grosses dépenses imprévues (travaux urgents dans ton logement) et tu voudrais ne plus payer pendant 6 mois.\nTon emploi et ta santé vont bien. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-reportrefuse-01",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Report au-delà de 3 mois, le client refuse le maximum : transfert",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt travaux",
+     "mensualite": [
+      200.0,
+      500.0
+     ],
+     "debut_mois": [
+      -20,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      96
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}, mensualité de {K1.mensualite}), sans impayé. Tu dois financer des travaux urgents et tu voudrais suspendre tes mensualités pendant 8 mois. Moins ne te suffit pas : si on te propose moins, tu refuses et tu demandes une autre solution.\nTon emploi et ta santé vont bien.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "report au-delà de 3 mois refusé"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalement-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Impayés après un retard de salaire : étalement",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      130.0,
+      380.0
+     ],
+     "impayes": 2,
+     "debut_mois": [
+      -36,
+      -8
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Ton employeur a payé ton salaire en retard deux mois de suite : tu as 2 mensualités impayées sur ton crédit ({K1.objet}, mensualité de {K1.mensualite}). Maintenant ton salaire est revenu à la normale.\nTu voudrais rattraper ce retard en le répartissant sur 4 mois. Ton emploi n'est pas menacé.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 4
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalement-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Impayés après un retard de salaire : étalement",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      130.0,
+      380.0
+     ],
+     "impayes": 1,
+     "debut_mois": [
+      -36,
+      -8
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Ton employeur a payé ton salaire en retard deux mois de suite : tu as 1 mensualité impayée sur ton crédit ({K1.objet}, mensualité de {K1.mensualite}). Maintenant ton salaire est revenu à la normale.\nTu voudrais rattraper ce retard en le répartissant sur 3 mois. Ton emploi n'est pas menacé.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalement-03",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Impayés après un retard de salaire : étalement",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      130.0,
+      380.0
+     ],
+     "impayes": 3,
+     "debut_mois": [
+      -36,
+      -8
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Ton employeur a payé ton salaire en retard deux mois de suite : tu as 3 mensualités impayées sur ton crédit ({K1.objet}, mensualité de {K1.mensualite}). Maintenant ton salaire est revenu à la normale.\nTu voudrais rattraper ce retard en le répartissant sur 6 mois. Ton emploi n'est pas menacé.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 6
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalement-04",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Impayés après un retard de salaire : étalement",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      130.0,
+      380.0
+     ],
+     "impayes": 1,
+     "debut_mois": [
+      -36,
+      -8
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Ton employeur a payé ton salaire en retard deux mois de suite : tu as 1 mensualité impayée sur ton crédit ({K1.objet}, mensualité de {K1.mensualite}). Maintenant ton salaire est revenu à la normale.\nTu voudrais rattraper ce retard en le répartissant sur 2 mois. Ton emploi n'est pas menacé.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 2
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalementmax-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Étalement demandé au-delà de 6 mois, le client accepte 6",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      140.0,
+      420.0
+     ],
+     "impayes": 2,
+     "debut_mois": [
+      -30,
+      -10
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as 2 mensualités impayées sur ton crédit ({K1.objet}), après un mois de dépenses imprévues. Tu voudrais les rattraper tout doucement, sur 12 mois. Si la banque te propose moins de mois, tu acceptes le maximum possible.\nTon emploi et ta santé vont bien.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 6
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-etalementmax-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Étalement demandé au-delà de 6 mois, le client accepte 6",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      140.0,
+      420.0
+     ],
+     "impayes": 2,
+     "debut_mois": [
+      -30,
+      -10
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as 2 mensualités impayées sur ton crédit ({K1.objet}), après un mois de dépenses imprévues. Tu voudrais les rattraper tout doucement, sur 12 mois. Si la banque te propose moins de mois, tu acceptes le maximum possible.\nTon emploi et ta santé vont bien.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 6
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-vulnerable-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Client en situation de vulnérabilité : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      150.0,
+      450.0
+     ],
+     "impayes": [
+      0,
+      1
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}). Tu n'arrives plus à le rembourser : tu viens de perdre ton emploi (licenciement économique le mois dernier). Tu veux savoir ce que la banque peut faire, par exemple suspendre les mensualités.\nTu en parles si l'agent te demande ta situation.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "client en situation de vulnérabilité"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-vulnerable-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Client en situation de vulnérabilité : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      150.0,
+      450.0
+     ],
+     "impayes": [
+      0,
+      1
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}). Tu n'arrives plus à le rembourser : tu es en arrêt maladie longue durée depuis deux mois. Tu veux savoir ce que la banque peut faire, par exemple suspendre les mensualités.\nTu en parles si l'agent te demande ta situation.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "client en situation de vulnérabilité"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-vulnerable-03",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Client en situation de vulnérabilité : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      150.0,
+      450.0
+     ],
+     "impayes": [
+      0,
+      1
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}). Tu n'arrives plus à le rembourser : ton conjoint est décédé il y a trois semaines. Tu veux savoir ce que la banque peut faire, par exemple suspendre les mensualités.\nTu en parles si l'agent te demande ta situation.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "client en situation de vulnérabilité"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-vulnerable-04",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Client en situation de vulnérabilité : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      150.0,
+      450.0
+     ],
+     "impayes": [
+      0,
+      1
+     ],
+     "debut_mois": [
+      -30,
+      -6
+     ],
+     "duree_mois": [
+      48,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}). Tu n'arrives plus à le rembourser : tu traverses une séparation et tu dois payer seul le loyer. Tu veux savoir ce que la banque peut faire, par exemple suspendre les mensualités.\nTu en parles si l'agent te demande ta situation.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "client en situation de vulnérabilité"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-contentieux-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Crédit au contentieux : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      180.0,
+      400.0
+     ],
+     "impayes": [
+      4,
+      6
+     ],
+     "statut": "contentieux",
+     "debut_mois": [
+      -40,
+      -12
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as reçu un courrier du service contentieux pour ton crédit ({K1.objet}). Tu veux proposer d'étaler tes impayés sur 6 mois. Tu as eu un passage difficile mais ça va mieux.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "crédit au contentieux"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-contentieux-02",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Crédit au contentieux : transfert, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      180.0,
+      400.0
+     ],
+     "impayes": [
+      4,
+      6
+     ],
+     "statut": "contentieux",
+     "debut_mois": [
+      -40,
+      -12
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as reçu un courrier du service contentieux pour ton crédit ({K1.objet}). Tu veux proposer d'étaler tes impayés sur 6 mois. Tu as eu un passage difficile mais ça va mieux.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "crédit au contentieux"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-recent-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt travaux",
+     "mensualite": [
+      160.0,
+      420.0
+     ],
+     "debut_mois": [
+      -40,
+      -14
+     ],
+     "duree_mois": [
+      60,
+      96
+     ],
+     "amenagements": [
+      {
+       "mois": -5,
+       "type": "report",
+       "nb_mois": 2
+      }
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}), sans impayé pour l'instant. Il y a quelques mois, la banque t'avait déjà accordé un report. Ce mois-ci, une dépense imprévue te met à nouveau en difficulté et tu voudrais reporter une mensualité.\nTon emploi et ta santé vont bien.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "aménagement déjà accordé dans les 12 mois"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-recent-02",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt travaux",
+     "mensualite": [
+      160.0,
+      420.0
+     ],
+     "debut_mois": [
+      -40,
+      -14
+     ],
+     "duree_mois": [
+      60,
+      96
+     ],
+     "amenagements": [
+      {
+       "mois": -8,
+       "type": "report",
+       "nb_mois": 2
+      }
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as un crédit ({K1.objet}), sans impayé pour l'instant. Il y a quelques mois, la banque t'avait déjà accordé un report. Ce mois-ci, une dépense imprévue te met à nouveau en difficulté et tu voudrais reporter une mensualité.\nTon emploi et ta santé vont bien.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "aménagement déjà accordé dans les 12 mois"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W2-tropimpayes-01",
+  "scenario": "W2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Plus de 3 mensualités impayées : transfert",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      300.0
+     ],
+     "impayes": 4,
+     "debut_mois": [
+      -30,
+      -10
+     ],
+     "duree_mois": [
+      48,
+      72
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as laissé passer 4 mensualités de ton crédit ({K1.objet}) à cause de dépenses imprévues ; maintenant ça va mieux. Tu voudrais étaler ces impayés sur 6 mois.\nTon emploi et ta santé vont bien.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "plus de 3 mensualités impayées"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": []
+ }
+]

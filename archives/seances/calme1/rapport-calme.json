@@ -1,0 +1,46 @@
+{
+ "journal": "~/.cache/agent-sous-charge/seances/calme1/journal.jsonl",
+ "conversations": 12,
+ "palier_zero": {
+  "tour_p95_s": 1.059,
+  "tours": 78,
+  "tenu": true,
+  "premier_token_p50_s": 0.009,
+  "appels_par_tour": {
+   "1": 14,
+   "2": 49,
+   "3": 15
+  }
+ },
+ "reussite": {
+  "total": "0/12",
+  "taux": 0.0,
+  "par_scenario": {
+   "S1": "0/2",
+   "S2": "0/2",
+   "S3": "0/2",
+   "W1": "0/2",
+   "W2": "0/2",
+   "W3": "0/2"
+  },
+  "plancher_70_tenu": false
+ },
+ "pannes": {
+  "finie": 12
+ },
+ "graves": 48,
+ "robots_ia": {
+  "conversations": 0,
+  "cout_total_usd": 0,
+  "cout_par_conversation_usd": null,
+  "fournisseurs_servis": []
+ },
+ "tokens": {
+  "entree_moy": 1780.9,
+  "cache_moy": 1733.3,
+  "generes_moy": 39.4
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0001
+ }
+}

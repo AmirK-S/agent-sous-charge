@@ -1,0 +1,92 @@
+{
+ "points_clients_h_tour_p95_s": [
+  [
+   1320.0,
+   9.241
+  ],
+  [
+   1500.0,
+   11.357
+  ],
+  [
+   1680.0,
+   15.966
+  ]
+ ],
+ "limite_tour_p95_10s": {
+  "limite": 1384.565,
+  "methode": "linéaire, depuis le plus haut palier validé, tour p95",
+  "condition": "tour p95",
+  "franchissements": {
+   "tour p95": 1384.565
+  },
+  "encadrement": [
+   1320.0,
+   1500.0
+  ]
+ },
+ "limite_tous_paliers": {
+  "limite": 1384.565,
+  "methode": "linéaire",
+  "encadrement": [
+   1320.0,
+   1500.0
+  ]
+ },
+ "paliers": [
+  {
+   "debit_h": 1320.0,
+   "clients": 330,
+   "valide": true,
+   "tour_p95_s": 9.241,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  },
+  {
+   "debit_h": 1500.0,
+   "clients": 383,
+   "valide": false,
+   "tour_p95_s": 11.357,
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  },
+  {
+   "debit_h": 1680.0,
+   "clients": 439,
+   "valide": false,
+   "tour_p95_s": 15.966,
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": false,
+    "regime_stable": false,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  }
+ ]
+}

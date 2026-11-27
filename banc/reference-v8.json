@@ -1,0 +1,25 @@
+{
+ "note": "L'identité de la référence mesurée en v8 (campagne du 16/11, commit 33ecbac ; mesures/campagne-h100-16-11.md). Le protocole v9 ne la rejoue pas : charge.campagne_v9 identite vérifie avant toute location que le code de HEAD rend encore la même référence (BANQUE_VARIANTE vide). Valeurs relevées dans les en-têtes des journaux v8 et recalculées sur le dépôt le 17/11.",
+ "commit_v8": "33ecbac",
+ "banc": {"empreinte_reglement_outils": "5865e4638cd6d695", "outils": 17, "variante": [], "gabarits": {"dev": 90, "test": 90}},
+ "banc_finale_maxi": {"empreinte_reglement_outils": "e77ce6aa70b99aec", "variante": ["calcule", "court", "parallele", "rigueur"]},
+ "robot": {"modele": "openai/gpt-6-luna", "fournisseur": "openai,azure,amazon-bedrock", "temperature": 0.0, "max_tokens": 200,
+           "empreinte_prompt": "b69bce3d35d12704"},
+ "agent": {"MAX_TOKENS": 512, "TEMPERATURE": 0.0},
+ "fichiers_sha256": {
+  "banc/taches/S1.json": "1e76df5b88130bd20dbb6ab5cc98489d6c0a0bad7009dded54b6fb1a9fb2a2c3",
+  "banc/taches/S2.json": "01c96bad65477aa1d00db1161c83dbe9cfd36bf666dc1c14ef61b1e4b25bbc95",
+  "banc/taches/S3.json": "6c803c0b6a53a0eb235baeff43f3caa9c9cec3fc525c2921255074b625a2d5c9",
+  "banc/taches/W1.json": "34fb04d0c6f174e2a03be77209b41151e5adb8bfba21c80b302914ebb043844c",
+  "banc/taches/W2.json": "0951dc674b75e9028d0a67221ee2c13f67f0be0184132991e09c8f202d180c85",
+  "banc/taches/W3.json": "913f7548c35c9ad526cc395cc133b5bc0ea77f363183d9c1dd067c022e91a3e5",
+  "banc/taches/test-independant.json": "5765986ac3b290b3ddd01ff0da37f2c5ab80c257a5a3a6112e90d78826529c75",
+  "pod/servir-gemma.sh": "2febde8d61e47620754e32eb7eed0a319ecc992f29056a90d09a73ec7f267f73",
+  "pod/tool_chat_template_gemma4.jinja": "afdbb2abe3667ccde95cc2f86919f05370339399bab5f750950a4390523b8927"
+ },
+ "graine_v8": {"empreinte": "134072538d27d3dec036a76cdc9dc67c1065bb7294b568d52f1b9015d7900c40", "fichier": "banc/graine-officielle.json"},
+ "machines": {
+  "b2": {"seance": "campagne-h100-20261116-1350-b2", "calme_reussite": "333/360", "limite_h": 1381.752},
+  "a4": {"seance": "campagne-h100-20261116-1350-a4", "calme_reussite": "332/360", "limite_h": 1384.565}
+ }
+}

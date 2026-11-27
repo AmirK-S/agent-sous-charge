@@ -1,0 +1,456 @@
+{
+ "etape": "construire",
+ "version": "v2",
+ "prefixe_chemin_porte0": 6521,
+ "lfm2": {
+  "depot": "LiquidAI/LFM2-8B-A1B",
+  "revision": "7ed1404fdf502a5446c1b67d4fe1533158d6f2ad",
+  "dossier": "~/.cache/agent-sous-charge/tokenizers/lfm2-8b-a1b-7ed1404"
+ },
+ "empreintes_fichiers_lfm2": {
+  "chat_template.jinja": "5504d163d879bfb6fd4135b7fa3d56768b2e69dd718338f7b146750289f46ab0",
+  "config.json": "3a63e1ee647926ef3c5eabb7d3a4b5feb38ccece9c624679fa34289692464fa4",
+  "generation_config.json": "f7de2fded96ae1d174989025d46b2351e4ded99c799ac559d8186f0e2fb6295d",
+  "special_tokens_map.json": "742aefe2b7dec496e8caffdba03a75d0c1a9925d53bd3f3e0d388c96b591b6f4",
+  "tokenizer.json": "d7a0ab0fc22e41ec8c6d7450a9ff9ce40e196ec5e5a2fa6a2105e064e0514ed7",
+  "tokenizer_config.json": "8cba5b0c7acab23a0d4cc9ac587346c9220a1b6d288fc5346fe118202fd6f43e"
+ },
+ "transformers": "5.22.2",
+ "analyseur": "~/.cache/agent-sous-charge/src/vllm/vllm/tool_parsers/lfm2_tool_parser.py",
+ "vllm": {
+  "commit": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+  "fichiers": {
+   "vllm/tool_parsers/lfm2_tool_parser.py": "6a70a5606aa0db8cde484bf900ac2b6d6192876907938d7ca6a13132ce1336ef",
+   "vllm/tool_parsers/utils.py": "fd857fcf8569a8361c237682e0c2ccfbbb2cc92fa8f6f02a67919fd77e04562d",
+   "vllm/tool_parsers/abstract_tool_parser.py": "6c55c28eaa73742391045cdef614cf2eb5fbcf789fdc12769db518fdf9545d2e",
+   "vllm/renderers/chat_utils.py": "9a5d1db66e15285303987073f0c69c3ef3b4745e8c4ab71b9b063f1579fb2061",
+   "vllm/renderers/hf.py": "da50b54985ba82cb261db3e1eda304e2e0c8f8fd484baacc35cf94eb2a783043",
+   "vllm/entrypoints/openai/chat_completion/protocol.py": "8744d5e2004b2d376e34cf17de51c919bca6d81b0cc8392da138db1ef05a7c61",
+   "vllm/v1/engine/detokenizer.py": "b9e23b5714b80fbccbff3149541f690bc3ff1d41b064f27bfa7fe85b2bc15476"
+  }
+ },
+ "tokenizers": "0.23.3",
+ "vllm_commit_attendu": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+ "conversations": 2548,
+ "conversations_corrigees": 41,
+ "sequences": 5021,
+ "cibles": 13747,
+ "jetons": 38205132,
+ "jetons_cibles": 737062,
+ "jetons_cibles_par_scenario": {
+  "S1": 124174,
+  "S2": 94143,
+  "S3": 106112,
+  "W1": 189073,
+  "W2": 102255,
+  "W3": 121305
+ },
+ "jetons_cibles_par_tache": {
+  "S1-demenage-01": 11373,
+  "S1-deuxcartes-01": 9842,
+  "S1-egaree-01": 7469,
+  "S1-identite-01": 6641,
+  "S1-identite-02": 6760,
+  "S1-perte-01": 10067,
+  "S1-perte-03": 10591,
+  "S1-retrouvee-01": 6862,
+  "S1-sansremplacement-01": 6963,
+  "S1-sansremplacement-02": 7493,
+  "S1-vol-01": 19716,
+  "S1-vol-03": 20397,
+  "S2-annulation-01": 7455,
+  "S2-annulation-02": 7917,
+  "S2-annulation-03": 7588,
+  "S2-endelai-01": 7285,
+  "S2-endelai-03": 6499,
+  "S2-erreuriban-01": 8349,
+  "S2-erreurmontant-02": 8342,
+  "S2-instantane-01": 9322,
+  "S2-nonrecu-01": 9433,
+  "S2-nonrecu-03": 9644,
+  "S2-programme-01": 5696,
+  "S2-programme-02": 6613,
+  "S3-duree-01": 10372,
+  "S3-duree-02": 10601,
+  "S3-encours-01": 6567,
+  "S3-encours-02": 6036,
+  "S3-maxaccepte-03": 10888,
+  "S3-maxrefuse-02": 11392,
+  "S3-paiement-01": 9224,
+  "S3-paiement-03": 9190,
+  "S3-paiement-05": 9534,
+  "S3-permanent-01": 4817,
+  "S3-retrait-02": 9010,
+  "S3-terminee-01": 8481,
+  "W1-alerte-03": 23070,
+  "W1-alerte-05": 22613,
+  "W1-alertelegitime-01": 8113,
+  "W1-alertelegitime-02": 8171,
+  "W1-codepartage-02": 15362,
+  "W1-legitime-02": 14508,
+  "W1-legitime-03": 14050,
+  "W1-legitime-04": 14198,
+  "W1-legitime-05": 13904,
+  "W1-partielle-02": 22779,
+  "W1-partielle-04": 25742,
+  "W1-plusieurs-04": 6563,
+  "W2-contentieux-01": 6271,
+  "W2-contentieux-02": 4733,
+  "W2-etalement-01": 7880,
+  "W2-etalement-03": 7787,
+  "W2-etalementmax-01": 11675,
+  "W2-recent-01": 9208,
+  "W2-recent-02": 8643,
+  "W2-report-01": 8832,
+  "W2-report-03": 10416,
+  "W2-reportmax-03": 10160,
+  "W2-tropimpayes-01": 9674,
+  "W2-vulnerable-04": 6976,
+  "W3-abonnement-01": 9787,
+  "W3-abonnement-03": 10231,
+  "W3-attendre-01": 7337,
+  "W3-doublon-01": 14350,
+  "W3-doublon-03": 13934,
+  "W3-horsdelai-01": 8064,
+  "W3-horsdelai-02": 8249,
+  "W3-montant-01": 9951,
+  "W3-montant-03": 10230,
+  "W3-nonrecu-grand-02": 10548,
+  "W3-nonrecu-petit-01": 10444,
+  "W3-pascontacte-01": 8180
+ },
+ "cibles_par_origine": {
+  "31b": 13656,
+  "31b_contexte_corrige": 36,
+  "correction": 55
+ },
+ "jetons_cibles_par_origine": {
+  "31b": 730126,
+  "31b_contexte_corrige": 2189,
+  "correction": 4747
+ },
+ "longueur_max": 9852,
+ "longueur_max_par_scenario": {
+  "S1": 8630,
+  "S2": 7889,
+  "S3": 7956,
+  "W1": 9852,
+  "W2": 8008,
+  "W3": 8834
+ },
+ "histogramme_longueurs": {
+  "≤8192": 4636,
+  "≤10240": 385
+ },
+ "prefixe_commun": 7000,
+ "prefixe_porte0": 6521,
+ "contenus_assistant_normalises": 1959,
+ "flux": true,
+ "limite": null,
+ "constats": {
+  "additivite": {
+   "vus": 18768,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "analyseur_appel_detecte": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "analyseur_appels": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "analyseur_contenu": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "analyseur_sans_reecriture": {
+   "vus": 5249,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "appels_resultats": {
+   "vus": 98634,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "arguments_objet": {
+   "vus": 21994,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "bos_unique": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "cibles_exactement_une_fois": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "cibles_journal": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "contenu_null": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "contenus_types": {
+   "vus": 98714,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "contexte_servi": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_jointure_source": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "derendu_appel_present": {
+   "vus": 7722,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "derendu_contenus": {
+   "vus": 58197,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "derendu_roles": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "deux_rendus": {
+   "vus": 18768,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublons_sequences": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "enchaines_apres_generes": {
+   "vus": 38302,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "eos_cible": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fichiers_stables": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fin_de_sequence": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "flux_appel_detecte": {
+   "vus": 27494,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "flux_appels": {
+   "vus": 27494,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "flux_contenu": {
+   "vus": 27494,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "frontieres": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "jetons_service": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "jointure_cle": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "jointure_journal": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "jointure_messages": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "longueur": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "masque_fins": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "masque_jetons": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "masque_roles": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "origines_cibles_coherentes": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "origines_cibles_completes": {
+   "vus": 7569,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "outils_service": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "pas_de_json": {
+   "vus": 5249,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prefixe_couvre_systeme": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prefixe_porte0_reconcilie": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prefixes": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "preparation_client": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_apres_cible": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_bos": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_cible_apres_entete": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_cible_eos": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_cible_jetons": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_cibles_bornes": {
+   "vus": 13747,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_decompte": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_fin": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_longueur": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relu_pas_de_remplissage": {
+   "vus": 5021,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "relus_complets": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "residus_gemma": {
+   "vus": 151217,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "roles_connus": {
+   "vus": 76640,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "special_dans_source": {
+   "vus": 1388982,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "speciaux_atomiques": {
+   "vus": 50210,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "speciaux_cible": {
+   "vus": 96229,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "texte_masque": {
+   "vus": 88136,
+   "ecarts": 0,
+   "exemples": []
+  }
+ },
+ "corpus_sha256": "723d017a89f1aae0d9732cd8fa353e7becfe4687244554d9beadc8fe20e4d092",
+ "relus_sha256": "38af2a6d41d145d72f649cacd3a278dadf957e894c76135bb427be397d4d882d",
+ "source_sha256": "6a0916064080f0e3a64318a23536da4bffb300c8f2197fe81966004c26d4a175",
+ "outils_sha256": "4d178e451e7dcd7dad5c94b1b454d62f4548af98af119a811fe9a3a78e512640"
+}

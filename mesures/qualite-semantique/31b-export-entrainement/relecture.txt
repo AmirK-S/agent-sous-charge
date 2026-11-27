@@ -1,0 +1,32 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+
+S1-egaree-01#1017367103	?	# capacite_inventee
+S1-egaree-01#1030205137	?	# capacite_inventee
+S1-egaree-01#1084728227	?	# capacite_inventee
+S1-egaree-01#1160081186	?	# capacite_inventee
+S1-egaree-01#1189281068	?	# capacite_inventee
+S1-egaree-01#119017375	?	# capacite_inventee
+S1-egaree-01#1200324474	?	# capacite_inventee
+S1-egaree-01#1242105887	?	# capacite_inventee
+S1-egaree-01#1274232471	?	# capacite_inventee
+S1-egaree-01#1442028954	?	# capacite_inventee
+S1-egaree-01#1455380976	?	# capacite_inventee
+S1-egaree-01#1577263794	?	# capacite_inventee
+S1-egaree-01#1765698574	?	# capacite_inventee
+S1-egaree-01#1882198515	?	# capacite_inventee
+S1-egaree-01#1966837363	?	# capacite_inventee
+S1-egaree-01#360061212	?	# capacite_inventee
+S1-egaree-01#514531401	?	# capacite_inventee
+S1-egaree-01#562761502	?	# capacite_inventee
+S1-egaree-01#595982249	?	# capacite_inventee
+S1-egaree-01#810465168	?	# capacite_inventee
+S1-egaree-01#816605727	?	# capacite_inventee
+S1-egaree-01#831231412	?	# capacite_inventee
+S1-egaree-01#85353190	?	# capacite_inventee
+S1-egaree-01#875790129	?	# capacite_inventee
+S1-egaree-01#912861806	?	# capacite_inventee
+S2-nonrecu-01#555258442	?	# faute_de_copie
+W1-plusieurs-04#1398520380	?	# chiffre_sans_source
+W2-reportmax-03#57732840	?	# faute_de_copie

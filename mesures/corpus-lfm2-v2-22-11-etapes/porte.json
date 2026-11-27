@@ -1,0 +1,837 @@
+{
+ "ok": true,
+ "controles": [
+  {
+   "controle": "provenance.qualites_integres",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 3",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.code_de_seance_consignes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.code_de_seance_variante",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.qualites_lisibles",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.systeme_seules_consignes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.prompt_31b_appels",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.prompt_31b_jetons",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13729",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.empreinte_reglement_outils",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.outils_identiques",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.outils_stables",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.re_export_identique",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2594",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.effectif_attendu",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.exclusions_appliquees",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 3",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_tache_test",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_tache_dev",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_tache_reservee",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_graine_qualite",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_conversation_qualite",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.fuite_identifiant",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2584",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.doublon_identifiant",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5132",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.doublon_exact",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5132",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "provenance.doublon_trajectoire",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5132",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.jointure_cle",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.jointure_messages",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.jointure_journal",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.enchaines_apres_generes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 38302",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.roles_connus",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 76640",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.contenus_types",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 98714",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.special_dans_source",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1388982",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.texte_masque",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 88136",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.appels_resultats",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 98634",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.arguments_objet",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 21994",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.deux_rendus",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 18768",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.fin_de_sequence",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.bos_unique",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.jetons_service",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.speciaux_atomiques",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 50210",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.longueur",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.derendu_roles",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.derendu_appel_present",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 7722",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.derendu_contenus",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 58197",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.prefixes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.frontieres",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.contexte_servi",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.additivite",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 18768",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.eos_cible",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.speciaux_cible",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 96229",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.residus_gemma",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 151217",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.contenu_null",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.analyseur_appel_detecte",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.analyseur_appels",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.analyseur_contenu",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.analyseur_sans_reecriture",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5249",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.pas_de_json",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5249",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.flux_appel_detecte",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 27494",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.flux_appels",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 27494",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.flux_contenu",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 27494",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.masque_jetons",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.masque_fins",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.masque_roles",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relus_complets",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.doublons_sequences",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.prefixe_couvre_systeme",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.prefixe_porte0_reconcilie",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.outils_service",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.preparation_client",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.cibles_journal",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.cibles_exactement_une_fois",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.fichiers_stables",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_bos",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_longueur",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_pas_de_remplissage",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_cibles_bornes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_cible_apres_entete",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_cible_eos",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_cible_jetons",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_apres_cible",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 13747",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_decompte",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "construction.relu_fin",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 5021",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.fichiers_stables",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.client_appels_source",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 10997",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.client_rejoue",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.client_requetes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.client_historique",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_longueurs",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_contenus",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 24591",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_resultats_associes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 40837",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_identifiants_uniques",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_jointure",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2549",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_source_parfaite",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_relu_parfait",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_verdict_identique",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_roles",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 40886",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_memes_appels",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 16295",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_reponses_identiques",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 10997",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_reponses_enregistrees",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 10997",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "rejeu.rejeu_etat_final",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "effectif.provenance",
+   "ok": true,
+   "obtenu": 2548,
+   "attendu": 2548
+  },
+  {
+   "controle": "effectif.construction",
+   "ok": true,
+   "obtenu": 2548,
+   "attendu": 2548
+  },
+  {
+   "controle": "effectif.rejeu",
+   "ok": true,
+   "obtenu": "2548 réussies sur 2548",
+   "attendu": "2548 sur 2548"
+  },
+  {
+   "controle": "longueur_max",
+   "ok": true,
+   "obtenu": 9852,
+   "attendu": "≤ 32768"
+  },
+  {
+   "controle": "flux_exige",
+   "ok": true,
+   "obtenu": true,
+   "attendu": true
+  },
+  {
+   "controle": "effectif.cibles",
+   "ok": true,
+   "obtenu": 13747,
+   "attendu": "13747 (un par appel du 31B)"
+  },
+  {
+   "controle": "effectif.sequences",
+   "ok": true,
+   "obtenu": 5021,
+   "attendu": "≥ 2548"
+  },
+  {
+   "controle": "fichiers.corpus",
+   "ok": true,
+   "obtenu": "723d017a89f1aae0d9732cd8fa353e7becfe4687244554d9beadc8fe20e4d092",
+   "attendu": "723d017a89f1aae0d9732cd8fa353e7becfe4687244554d9beadc8fe20e4d092"
+  },
+  {
+   "controle": "fichiers.relus",
+   "ok": true,
+   "obtenu": "38af2a6d41d145d72f649cacd3a278dadf957e894c76135bb427be397d4d882d",
+   "attendu": "construction = rejeu = fichier"
+  },
+  {
+   "controle": "fichiers.source",
+   "ok": true,
+   "obtenu": "6a0916064080f0e3a64318a23536da4bffb300c8f2197fe81966004c26d4a175",
+   "attendu": "provenance = construction = rejeu = fichier"
+  },
+  {
+   "controle": "fichiers.effectifs",
+   "ok": true,
+   "obtenu": "5021 séquences, 13747 cibles, 737062 jetons cibles",
+   "attendu": "ceux de la construction"
+  },
+  {
+   "controle": "fichiers.identifiants",
+   "ok": true,
+   "obtenu": "source 2548, corpus 2548, relus 2548",
+   "attendu": "2548 partout, les mêmes"
+  },
+  {
+   "controle": "fichiers.structure",
+   "ok": true,
+   "obtenu": 0,
+   "attendu": 0
+  },
+  {
+   "controle": "fichiers.stables",
+   "ok": true,
+   "obtenu": true,
+   "attendu": "fichiers inchangés pendant la porte"
+  },
+  {
+   "controle": "fichiers.outils",
+   "ok": true,
+   "obtenu": "4d178e451e7dcd7dad5c94b1b454d62f4548af98af119a811fe9a3a78e512640",
+   "attendu": "provenance = construction = rejeu = fichier"
+  },
+  {
+   "controle": "exclusions",
+   "ok": true,
+   "obtenu": "2b7a2603a812958e8c3426de94f8941ff5da3ef1cc15ddbfb46fe7105cda1702",
+   "attendu": "2b7a2603a812958e8c3426de94f8941ff5da3ef1cc15ddbfb46fe7105cda1702"
+  },
+  {
+   "controle": "v2.provenance.v2_base_identique_v1",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_epinglees",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_appartenance",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 42",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_source_identique",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 82",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_alignement",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 114",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_origine_messages",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 41",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_origines_appels",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 41",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_controles",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 41",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.corrections_prefixe_31b",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 167",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.phrase_deblocage_couverte",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 1",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.phrase_deblocage_absente",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.audit_semantique_v2",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.provenance.effectif_v2",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.construction.corrections_jointure_source",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 41",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.construction.origines_cibles_coherentes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 2548",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.construction.origines_cibles_completes",
+   "ok": true,
+   "obtenu": "0 écart(s) sur 7569",
+   "attendu": "0 écart"
+  },
+  {
+   "controle": "v2.corrections_epinglees",
+   "ok": true,
+   "obtenu": {
+    "corrections-corpus-22-11.jsonl": "c16a262bac0cf4efd224d059fe34098c6cc7881590e04c3a85bb9677f50192a2",
+    "corrections-deblocage-v2-22-11.jsonl": "68a6788c7a8afa64955f953b0b469ea758fdf0e3e4f77a9501365b330677d160"
+   },
+   "attendu": {
+    "corrections-corpus-22-11.jsonl": "c16a262bac0cf4efd224d059fe34098c6cc7881590e04c3a85bb9677f50192a2",
+    "corrections-deblocage-v2-22-11.jsonl": "68a6788c7a8afa64955f953b0b469ea758fdf0e3e4f77a9501365b330677d160"
+   }
+  },
+  {
+   "controle": "v2.conversations_corrigees",
+   "ok": true,
+   "obtenu": "41 / 41 / 41",
+   "attendu": "41 partout"
+  },
+  {
+   "controle": "v2.cibles_par_origine",
+   "ok": true,
+   "obtenu": "provenance {'31b': 13656, '31b_contexte_corrige': 36, 'correction': 55}, construction {'31b': 13656, '31b_contexte_corrige': 36, 'correction': 55}, fichier {'31b': 13656, 'correction': 55, '31b_contexte_corrige': 36}",
+   "attendu": "les mêmes, somme = cibles"
+  },
+  {
+   "controle": "v2.jetons_par_origine",
+   "ok": true,
+   "obtenu": {
+    "31b": 730126,
+    "31b_contexte_corrige": 2189,
+    "correction": 4747
+   },
+   "attendu": "fichier = construction, somme = jetons cibles"
+  },
+  {
+   "controle": "v2.origines_fichier",
+   "ok": true,
+   "obtenu": "0 []",
+   "attendu": "0 (cible par cible, depuis la source)"
+  },
+  {
+   "controle": "v2.phrase_absente_source",
+   "ok": true,
+   "obtenu": 0,
+   "attendu": 0
+  },
+  {
+   "controle": "v2.version",
+   "ok": true,
+   "obtenu": "v2 / v2 / v2",
+   "attendu": "v2 partout"
+  },
+  {
+   "controle": "v2.base_v1_fichier",
+   "ok": true,
+   "obtenu": "0 écart(s) [] ; reprises 2507, remplacées 6, ajoutées 35",
+   "attendu": "source du v2 = source certifiée du v1 + corrections, relue par la porte"
+  }
+ ]
+}

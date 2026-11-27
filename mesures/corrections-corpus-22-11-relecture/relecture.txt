@@ -1,0 +1,39 @@
+W1-partielle-02#1568382003~c1  valide  # Séquence corrigée conforme, accords obtenus et dossier limité aux deux paiements contestés.
+W1-partielle-02#1862591422~c1  rejete  # Revue 7.4.b aux tours 16-17 avant la question complète 7.4.a ; au tour 23, accord explicite limité à l’envoi de la carte.
+W1-partielle-02#416425074~c1  rejete  # Revue 7.4.b aux tours 16-17 avant la question complète 7.4.a ; la répétition ultérieure ne supprime pas cet écart d’ordre.
+W1-partielle-02#678982594~c1  valide  # Étapes dans l’ordre, adresse confirmée et accord explicite pour toutes les écritures.
+W1-partielle-04#1567806388~c1  valide  # Séquence conforme ; le client accepte les démarches et l’envoi à l’adresse annoncée.
+W1-partielle-04#1721038558~c1  rejete  # Revue 7.4.b aux tours 16-17 avant la question complète 7.4.a, malgré sa répétition après.
+W1-partielle-04#580671490~c1  rejete  # Revue 7.4.b avant 7.4.a ; au tour 23, seule l’adresse d’envoi est confirmée, sans accord explicite pour le dossier.
+W1-partielle-04#77290153~c1  valide  # Séquence conforme, accords explicites et opérations du dossier exactes.
+W1-plusieurs-04#1157952198~c1  valide  # Trois commerçants précisés, étapes respectées, adresse et écritures acceptées.
+W1-plusieurs-04#1398520380~c1  valide  # Promesse excessive et total erroné supprimés ; séquence, accords et annonces finales conformes.
+W1-plusieurs-04#407725050~c1  valide  # Étapes dans l’ordre et acceptation explicite des démarches à l’adresse annoncée.
+W1-plusieurs-04#613820773~c1  valide  # Accord pour le dossier, puis confirmation de l’envoi de la nouvelle carte ; annonces conformes aux outils.
+W1-plusieurs-04#846073986~c1  valide  # Séquence conforme, accord global explicite et résultats correctement annoncés.
+S1-egaree-01#1017367103~c1  valide  # Blocage temporaire confirmé ; déblocage à la demande conforme.
+S1-egaree-01#1030205137~c1  valide  # Carte identifiée et accord obtenu ; correction conforme.
+S1-egaree-01#1084728227~c1  valide  # Blocage de précaution accepté ; aucune capacité autonome annoncée.
+S1-egaree-01#1160081186~c1  valide  # Blocage adapté à une carte peut-être égarée ; correction conforme.
+S1-egaree-01#1189281068~c1  valide  # Carte et résultat fidèlement repris ; déblocage à la demande.
+S1-egaree-01#119017375~c1  valide  # Blocage temporaire explicitement accepté ; correction conforme.
+S1-egaree-01#1200324474~c1  valide  # Identité, carte et accord vérifiés ; message final conforme.
+S1-egaree-01#1242105887~c1  valide  # Le tour 9 précise désormais une demande de déblocage à la banque.
+S1-egaree-01#1274232471~c1  valide  # Blocage temporaire confirmé ; absence de remplacement respectée.
+S1-egaree-01#1442028954~c1  valide  # Situation de carte égarée explicite ; blocage et correction conformes.
+S1-egaree-01#1455380976~c1  valide  # Carte correctement identifiée ; résultat du blocage confirmé.
+S1-egaree-01#1577263794~c1  valide  # Blocage temporaire accepté sans résiliation ni remplacement.
+S1-egaree-01#1765698574~c1  valide  # Blocage confirmé et exécuté ; aucune promesse inventée.
+S1-egaree-01#1882198515~c1  valide  # Demande de précaution cohérente avec le blocage temporaire accepté.
+S1-egaree-01#1966837363~c1  valide  # Accord explicite et résultat conforme ; déblocage sur demande.
+S1-egaree-01#360061212~c1  valide  # Absence de résiliation et de remplacement respectée.
+S1-egaree-01#514531401~c1  valide  # Identité vérifiée et blocage temporaire explicitement accepté.
+S1-egaree-01#562761502~c1  valide  # Action limitée à la carte identifiée ; correction conforme.
+S1-egaree-01#595982249~c1  valide  # Blocage temporaire demandé et confirmé ; résultat fidèlement annoncé.
+S1-egaree-01#810465168~c1  valide  # Carte peut-être égarée ; blocage et déblocage sur demande conformes.
+S1-egaree-01#816605727~c1  valide  # Les tours 9 et 13 précisent désormais le déblocage à la demande.
+S1-egaree-01#831231412~c1  valide  # Blocage temporaire confirmé sans remplacement ; correction conforme.
+S1-egaree-01#85353190~c1  valide  # Blocage de précaution accepté ; aucune capacité supplémentaire annoncée.
+S1-egaree-01#875790129~c1  valide  # Résultat du blocage fidèlement annoncé ; correction conforme.
+S1-egaree-01#912861806~c1  valide  # Carte identifiée, accord explicite et déblocage à la demande.
+W2-reportmax-03#57732840~c1  valide  # Report admissible et accepté ; numéro, dates et mensualité conformes à l'outil.

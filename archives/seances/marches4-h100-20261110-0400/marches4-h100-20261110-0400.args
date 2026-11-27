@@ -1,0 +1,1 @@
+--script pod/marches4-h100.sh --nom marches4-h100-20261110-0401 --loueur vast --id 60004164 --hote root@[IP] --port-ssh 40065 --cle ~/.ssh/runpod_ed25519 --nom marches4-h100-20261110-0400 

@@ -1,0 +1,5 @@
+# Cinquième relecture de la séance de clôture (commit 646d839) par Sol (gpt-6.1-sol, lecture seule), 17/11/2026
+
+NON
+
+- **P0 — `charge/pod/copier.py:104,184-187`, `pod/cloture-26b.sh:524,543`** — Le plafond reste contournable : le compteur réserve les tailles observées avant la copie, puis rsync parcourt librement la source vivante. Un export SQLite absent ou petit au relevé peut grossir fortement avant son transfert ; ses octets supplémentaires ne sont jamais débités. Les 500 Mo par capture sont une estimation, sans limite imposée à la capture ni à son export. **Scénario :** un export volumineux apparaît entre le relevé et rsync, qui le transfère malgré une réservation minime. Le trafic peut dépasser les 30 Go provisionnés dans le choix de l’offre et donc les 6 $. **Correction :** copier un ensemble figé de fichiers dont les tailles sont réservées avant chaque tentative, ou imposer une limite effective d’octets au transfert, interruptions comprises. À saturation, arrêter les copies et conserver les données sur l’instance arrêtée. Le facteur trois ajouté à la réserve ne remplace pas cette borne.

@@ -1,0 +1,13 @@
+{
+  "n_paires": 2,
+  "portee": "une machine, exploratoire ; aucune variance entre machines",
+  "mesures": {
+    "tour_p95_s": {
+      "inexploitable": true
+    },
+    "ttft_p99_s": {
+      "inexploitable": true
+    }
+  },
+  "retenir": false
+}

@@ -1,0 +1,149 @@
+{
+ "journal": "~/.cache/agent-sous-charge/seances/e1-essai3/journal.jsonl",
+ "seance": {
+  "debut_mur": 1794165649.524531,
+  "graine": 2026,
+  "empreinte": null,
+  "banc": {
+   "nom": "e1",
+   "empreinte_reglement_outils": "d65756e863fd3071",
+   "outils": 17,
+   "gabarits": {
+    "dev": 90,
+    "test": 90
+   },
+   "mcp": "http://[IP]:8775/mcp"
+  },
+  "robot": {
+   "type": "scripte"
+  },
+  "depot": "b239d7bdbf81c5c1ea91619bd10becbfce5e6795"
+ },
+ "paliers": [
+  {
+   "palier": 0,
+   "debit_par_min": 60.0,
+   "debit_par_heure": 3539.9,
+   "fenetre": [
+    35.1003,
+    95.1012
+   ],
+   "chauffe_s": 30.0,
+   "clients": 59,
+   "clients_par_heure_prevue": 59,
+   "accord_fenetre": true,
+   "resultats": {
+    "finie": 59
+   },
+   "finies": 59,
+   "reussies": 0,
+   "graves": 2,
+   "pannes": {
+    "nombre": 0,
+    "taux": 0.0,
+    "fourchette_95": [
+     0.0,
+     0.0606
+    ],
+    "note": "règle à compter sur les deux séances réunies (I2)"
+   },
+   "instrument": 0,
+   "tours": {
+    "nombre": 386,
+    "p50_s": 1.083,
+    "p95_s": 2.085,
+    "max_s": 2.798,
+    "raccroches": 0
+   },
+   "premier_token": {
+    "appels": 721,
+    "depassements": 0,
+    "toleres": 1,
+    "appels_minimum": 459,
+    "p99_observe_s": 0.114,
+    "p50_s": 0.017
+   },
+   "temps_par_token": {
+    "moyenne_s": 0.0103,
+    "p99_s": 0.025,
+    "note": "diagnostic (M2)"
+   },
+   "appels_par_tour": {
+    "1": 109,
+    "2": 219,
+    "3": 58
+   },
+   "derive": {
+    "tour_p95_s": {
+     "moitie_1": 1.597,
+     "moitie_2": 2.233,
+     "borne": 2.097,
+     "tenu": false
+    },
+    "attente": {
+     "moitie_1": 0.0,
+     "moitie_2": 0.067,
+     "borne": 1.0,
+     "tenu": true
+    },
+    "kv": {
+     "moitie_1": 0.05,
+     "moitie_2": 0.089,
+     "borne": 0.07,
+     "tenu": false
+    },
+    "age_attente_s": {
+     "moitie_1": 0.008,
+     "moitie_2": 0.013,
+     "borne": 0.258,
+     "tenu": true
+    }
+   },
+   "carte": {
+    "frequence_chauffe": 1980.0,
+    "frequence_fenetre": 1980.0,
+    "simulee": true
+   },
+   "generateur": {
+    "retard_envoi_p99_s": 0.0012,
+    "retard_envoi_max_s": 0.0199,
+    "mesures": 1399,
+    "robot_en_retard": 1,
+    "cpu_generateur_moyen": 16.3,
+    "cpu_generateur_max": 100.0,
+    "retard_boucle_p99_s": 0.0012,
+    "cpu_modele_moyen": null
+   },
+   "orphelines": {
+    "exces_consecutifs_max": 0,
+    "secondes_avec_exces": 0
+   },
+   "little": {
+    "L_mesure": 37.68,
+    "lambda_W": 42.94,
+    "ecart": -0.123
+   },
+   "cache": {
+    "tokens_prefixe_partage": 0,
+    "premiers_appels": 59,
+    "part_au_dela_du_prefixe": 0.0
+   },
+   "tokens": {
+    "entree_moy": 6003.2,
+    "cache_moy": 5533.7,
+    "generes_moy": 45.1
+   },
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": false,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true
+   },
+   "valide": false,
+   "a_rejouer": false
+  }
+ ]
+}

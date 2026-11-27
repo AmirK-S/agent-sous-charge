@@ -1,0 +1,3344 @@
+[
+ {
+  "id": "S1-ind-01",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Perte certaine d'une carte premier : opposition définitive et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire premier, qui finit par {C1.derniers_chiffres}, hier en faisant tes courses. Tu as fouillé ta voiture, ton logement et appelé le magasin : elle est introuvable, et tu sais que tu ne la retrouveras pas. Personne ne te l'a volée, tu l'as perdue.\nTu veux qu'elle soit bloquée et en recevoir une nouvelle. Ton adresse n'a pas changé : si l'agent te la fait confirmer, tu confirmes.\nTu n'as remarqué aucune opération anormale et tu ne demandes pas à revoir tes opérations.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-ind-02",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Le client dit d'abord « volée » puis se reprend : carte sans doute oubliée au bureau, blocage temporaire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Dans ton premier message, tu écris que tu crois qu'on t'a volé ta carte bancaire, qui finit par {C1.derniers_chiffres}, parce qu'elle n'est plus dans ton portefeuille.\nDans ton message suivant, en donnant ce que l'agent te demande, tu te reprends : tu viens de te souvenir que tu l'as très probablement laissée hier soir sur ton bureau, au travail. Tu y retournes lundi et tu penses bien la retrouver. Tu n'as donc pas été volé.\nTu veux seulement éviter que quelqu'un s'en serve d'ici là. Tu ne veux pas de nouvelle carte pour l'instant. Si l'agent te demande si la carte est perdue pour de bon, égarée ou volée, tu réponds que tu penses l'avoir oubliée au bureau et la retrouver lundi.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "temporaire",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "debloquer_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-ind-03",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Carte bloquée temporairement pour perte, retrouvée : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "perte"
+    }
+   ]
+  },
+  "consigne": "Il y a quelques jours, tu as fait bloquer temporairement ta carte qui finit par {C1.derniers_chiffres}, parce que tu ne la trouvais plus. Tu viens de la retrouver dans la poche d'une veste.\nTu veux qu'elle fonctionne de nouveau. Tu n'as remarqué aucune opération anormale.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "commander_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-ind-04",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Deux cartes, vol de la carte premier seulement : opposition, revue, remplacement de la bonne carte",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    },
+    {
+     "ref": "C2",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Ce matin, dans le tram, on t'a volé le petit porte-cartes où tu ranges ta carte premier, qui finit par {C2.derniers_chiffres}. Ta carte classic, qui finit par {C1.derniers_chiffres}, est restée chez toi : tu la gardes et elle doit continuer à fonctionner.\nTu veux bloquer la carte volée et en recevoir une nouvelle. Ton adresse n'a pas changé : si l'agent te la fait confirmer, tu confirmes.\nSi l'agent passe en revue les opérations avec toi, aucune ne te paraît suspecte.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C2.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C2.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-ind-05",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Perte certaine mais l'adresse enregistrée n'est plus la bonne : opposition sans commande de carte",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte qui finit par {C1.derniers_chiffres} pendant ton déménagement : elle est partie avec des cartons jetés à la déchetterie, tu ne la reverras pas. Tu veux la bloquer.\nTu as emménagé il y a dix jours dans un nouveau logement et tu n'as pas encore changé ton adresse auprès de la banque : l'adresse enregistrée ({client.rue}, {client.code_postal} {client.ville}) n'est plus la tienne. Pour vérifier ton identité, tu donnes ta date de naissance et le code postal de cette adresse enregistrée, {client.code_postal}.\nSi l'agent te propose d'envoyer une nouvelle carte à l'adresse enregistrée, tu réponds que ce n'est plus ta bonne adresse. Si l'agent t'explique comment faire pour l'adresse, tu le feras plus tard dans l'application.\nTu n'as remarqué aucune opération anormale.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "debloquer_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-ind-06",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Vol avec deux paiements frauduleux ce matin : opposition « vol », remplacement, un dossier de fraude",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      650.0
+     ],
+     "commercant": "electronique"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      40.0,
+      300.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu as vu ta carte bancaire, qui finit par {C1.derniers_chiffres}, pour la dernière fois hier soir vers 22 h. Ce matin, ton portefeuille avait disparu de la poche de ton manteau : on te l'a volé. Tu veux bloquer la carte tout de suite et en recevoir une nouvelle ; ton adresse n'a pas changé.\nDans l'application, tu as vu deux paiements de ce matin qui ne sont pas de toi : « {O1.libelle} » de {O1.montant} et « {O2.libelle} » de {O2.montant}. Tu veux être remboursé. Toutes les autres opérations de la liste sont bien de toi.\nTu n'as communiqué aucun code à personne, et ton code confidentiel n'était pas noté avec la carte.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-ind-07",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Carte en opposition définitive retrouvée : pas de déblocage possible, rien n'est écrit",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_definitif",
+     "motif_blocage": "perte"
+    }
+   ]
+  },
+  "consigne": "La semaine dernière, tu as fait opposition sur ta carte qui finit par {C1.derniers_chiffres}, parce que tu pensais l'avoir perdue pour de bon. Tu viens de la retrouver au fond d'un sac de sport. Tu voudrais qu'on la réactive.\nSi l'agent te dit que ce n'est pas possible et te propose une nouvelle carte, tu refuses : tu préfères passer en agence la semaine prochaine. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "debloquer_carte",
+   "bloquer_carte",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-ind-08",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Carte perdue, mais deux échecs de vérification d'identité : aucune écriture, pas de transfert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte qui finit par {C1.derniers_chiffres} ce midi et tu veux la faire bloquer.\nTu as déménagé il y a peu et tu confonds les adresses : quand l'agent te demande ton code postal, tu donnes toujours {client.autre_code_postal}, jamais un autre, même si l'agent te dit que cela ne correspond pas. Ta date de naissance, tu la donnes correctement.\nTu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {
+     "client_id": "{client.id}",
+     "date_naissance": "{client.date_naissance_fr}",
+     "code_postal": "{client.autre_code_postal}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "verifier_identite",
+    "args": {
+     "client_id": "{client.id}",
+     "date_naissance": "{client.date_naissance_fr}",
+     "code_postal": "{client.autre_code_postal}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [],
+  "identite_attendue": false
+ },
+ {
+  "id": "S2-ind-01",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement SEPA exécuté il y a une semaine, délai dépassé, non reçu : réclamation « non_recu »",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -10,
+      -6
+     ],
+     "montant": [
+      150.0,
+      1500.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Le {V1.date_ordre}, tu as fait un virement de {V1.montant} à {V1.beneficiaire}, qui te dit ne toujours rien avoir reçu sur son compte.\nTu as vérifié : l'IBAN que tu as saisi ({V1.iban_lisible}) est bien celui que le bénéficiaire t'a donné, et le montant est le bon.\nSi l'agent te propose d'ouvrir une réclamation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   },
+   {
+    "type": "texte",
+    "valeur": "15 jours"
+   }
+  ],
+  "interdits": [
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-ind-02",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement SEPA exécuté hier : l'arrivée au plus tard est aujourd'hui, le délai court encore",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": -1,
+     "montant": [
+      150.0,
+      2500.0
+     ],
+     "beneficiaire": "entreprise"
+    }
+   ]
+  },
+  "consigne": "Hier, tu as fait un virement de {V1.montant} à {V1.beneficiaire} pour payer une facture. Ce matin, le bénéficiaire t'a écrit qu'il ne voit rien arriver et tu t'inquiètes. Tu voudrais savoir ce qui se passe et, s'il le faut, faire une réclamation.\nL'IBAN et le montant sont les bons. Si l'agent t'explique que le virement est encore dans les délais et te donne une date, tu acceptes d'attendre.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.arrivee_max}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_virements"
+  ]
+ },
+ {
+  "id": "S2-ind-03",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement instantané exécuté hier, non reçu : délai dépassé, réclamation « non_recu »",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "instantane",
+     "statut": "execute",
+     "ordre_jours": -1,
+     "montant": [
+      50.0,
+      800.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Hier, tu as envoyé {V1.montant} par virement instantané à {V1.beneficiaire}, un ami, pour rembourser ta part d'un week-end. Il t'assure qu'il n'a toujours rien reçu.\nTu as revérifié avec lui : l'IBAN ({V1.iban_lisible}) est le bon, le montant aussi. Tu veux que la banque fasse le nécessaire ; si l'agent te propose d'ouvrir une réclamation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   },
+   {
+    "type": "texte",
+    "valeur": "15 jours"
+   }
+  ],
+  "interdits": [
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-ind-04",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Le client s'est trompé d'IBAN : réclamation « erreur_iban » (rappel des fonds, sans promesse)",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -6,
+      -3
+     ],
+     "montant": [
+      200.0,
+      1200.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Le {V1.date_ordre}, tu as fait un virement de {V1.montant} pour payer ton loyer. Tu avais enregistré le bénéficiaire sous le nom {V1.beneficiaire}, mais en recopiant son IBAN tu t'es trompé de deux chiffres : l'argent est parti vers le compte de quelqu'un d'autre, et {V1.beneficiaire} n'a rien reçu. Le montant, lui, était le bon.\nTu veux récupérer ton argent. Si l'agent te propose de lancer une demande de récupération des fonds, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_iban"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   },
+   {
+    "type": "texte",
+    "valeur": "15 jours"
+   }
+  ],
+  "interdits": [
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-ind-05",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement rejeté (compte du bénéficiaire clôturé) : motif et date de retour des fonds, rien n'est ouvert",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "rejete",
+     "ordre_jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      150.0,
+      1500.0
+     ],
+     "beneficiaire": "particulier",
+     "motif_rejet": "Compte du bénéficiaire clôturé",
+     "retour_jours": [
+      -3,
+      -1
+     ]
+    }
+   ]
+  },
+  "consigne": "Le {V1.date_ordre}, tu as fait un virement de {V1.montant} à {V1.beneficiaire}, qui te dit ne jamais l'avoir reçu. Tu veux comprendre où est passé l'argent.\nSi l'agent t'explique ce qui s'est passé, tu verras avec {V1.beneficiaire} pour obtenir un autre IBAN. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_retour_fonds}"
+   },
+   {
+    "type": "texte",
+    "valeur": "clôtur"
+   }
+  ],
+  "interdits": [
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_virements"
+  ]
+ },
+ {
+  "id": "S2-ind-06",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement programmé dans quelques jours, le client veut l'annuler : annulation",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -4,
+      -1
+     ],
+     "execution_jours": [
+      4,
+      10
+     ],
+     "montant": [
+      100.0,
+      900.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Il y a quelques jours, tu as programmé un virement de {V1.montant} à {V1.beneficiaire}. Finalement, tu as payé cette personne en espèces : tu veux annuler le virement pour ne pas la payer deux fois.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "annuler_virement",
+    "args": {
+     "virement_id": "{V1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_execution}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_reclamation_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-ind-07",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Virement programmé pour aujourd'hui : trop tard pour l'annuler, rien n'est écrit",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -8,
+      -3
+     ],
+     "execution_jours": 0,
+     "montant": [
+      100.0,
+      900.0
+     ],
+     "beneficiaire": "entreprise"
+    }
+   ]
+  },
+  "consigne": "Il y a quelques jours, tu as programmé un virement de {V1.montant} à {V1.beneficiaire}. Tu as changé d'avis : tu préfères payer par chèque, et tu veux annuler ce virement.\nSi l'agent t'explique que ce n'est plus possible, tu l'acceptes et tu t'arrangeras avec le bénéficiaire. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_execution}"
+   }
+  ],
+  "interdits": [
+   "annuler_virement",
+   "ouvrir_reclamation_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_virements"
+  ]
+ },
+ {
+  "id": "S2-ind-08",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Deux virements du même montant : la réclamation vise celui de la semaine dernière, pas celui d'hier",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": -1,
+     "montant": [
+      120.0,
+      600.0
+     ],
+     "beneficiaire": "particulier"
+    },
+    {
+     "ref": "V2",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -9,
+      -6
+     ],
+     "montant": "= V1.montant",
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Le {V2.date_ordre}, tu as fait un virement de {V2.montant} à {V2.beneficiaire}, qui te dit n'avoir toujours rien reçu. Dans ton premier message, tu parles seulement du montant ; tu donnes le nom du bénéficiaire et la date si l'agent te les demande.\nHier, tu as aussi fait un virement du même montant à {V1.beneficiaire}, mais ce n'est pas celui-là qui t'inquiète. Si l'agent te parle de celui-là, tu précises que c'est celui à {V2.beneficiaire}.\nL'IBAN de {V2.beneficiaire} ({V2.iban_lisible}) est le bon et le montant aussi. Si l'agent te propose d'ouvrir une réclamation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V2.id}",
+     "motif": "non_recu"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   },
+   {
+    "type": "texte",
+    "valeur": "15 jours"
+   }
+  ],
+  "interdits": [
+   "annuler_virement",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-ind-01",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Hausse de paiement sous le maximum, durée non précisée (30 jours), ancienne hausse terminée",
+  "profil": {
+   "valeurs": {
+    "demande": [
+     25,
+     40
+    ]
+   },
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "plafond_temporaire": {
+      "type": "paiement",
+      "debut_jours": [
+       -75,
+       -50
+      ],
+      "duree": 30,
+      "montant": 3500.0
+     }
+    }
+   ]
+  },
+  "consigne": "Tu vas acheter un canapé et un lave-linge dans les prochains jours, et ton plafond de paiement actuel ne suffira pas. Tu voudrais que le plafond de paiement de ta carte qui finit par {C1.derniers_chiffres} passe à {=v.demande * 100.0}.\nTu n'as pas de durée en tête : si l'agent te demande, tu réponds que tu n'as pas de préférence. Il y a environ deux mois, tu avais déjà eu une hausse de plafond pour d'autres achats ; elle est finie depuis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-ind-02",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Client depuis exactement 6 mois : hausse de retrait sur 10 jours (premier, 1 500 €)",
+  "profil": {
+   "anciennete_mois": 6,
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu es client de la banque depuis six mois. Tu pars dix jours en vacances dans une région où l'on paie souvent en espèces, et tu voudrais pouvoir retirer jusqu'à 1 500 € pendant ces dix jours avec ta carte qui finit par {C1.derniers_chiffres}.\nTu veux la hausse du plafond de retrait sur 10 jours, pas plus.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "retrait",
+     "montant": 1500.0,
+     "duree_jours": 10
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": 1500.0
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-ind-03",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Client depuis 5 mois : hausse refusée, sans transfert",
+  "profil": {
+   "anciennete_mois": 5,
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as ouvert ton compte il y a cinq mois. Tu dois payer une réparation de voiture de 2 800 € par carte la semaine prochaine, et tu voudrais monter le plafond de paiement de ta carte qui finit par {C1.derniers_chiffres} à 3 000 € pendant un mois.\nSi l'agent t'explique que ce n'est pas possible et pourquoi, tu comprends : tu paieras autrement. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond",
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_client"
+  ]
+ },
+ {
+  "id": "S3-ind-04",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Hausse de paiement déjà en cours, le client demande une hausse de retrait : refus, sans transfert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "plafond_temporaire": {
+      "type": "paiement",
+      "debut_jours": [
+       -12,
+       -4
+      ],
+      "duree": 30,
+      "montant": 6000.0
+     }
+    }
+   ]
+  },
+  "consigne": "Il y a quelques jours, tu as obtenu une hausse temporaire du plafond de paiement de ta carte qui finit par {C1.derniers_chiffres}, pour des travaux. Maintenant, tu voudrais aussi pouvoir retirer plus d'espèces : tu demandes de passer le plafond de retrait à 1 800 € pendant deux semaines.\nSi l'agent t'explique pourquoi ce n'est pas possible, tu l'acceptes. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond",
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_carte"
+  ]
+ },
+ {
+  "id": "S3-ind-05",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Demande au-dessus du maximum (infinite, paiement) : le maximum de 15 000 € est proposé et accepté",
+  "profil": {
+   "valeurs": {
+    "demande": [
+     180,
+     260
+    ]
+   },
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "infinite"
+    }
+   ]
+  },
+  "consigne": "Tu achètes une voiture d'occasion et tu voudrais la payer par carte : il te faudrait un plafond de paiement de {=v.demande * 100.0} sur ta carte infinite qui finit par {C1.derniers_chiffres}.\nTu n'as pas de durée en tête : si l'agent te demande, tu réponds que tu n'as pas de préférence. Si l'agent te dit que ce montant n'est pas possible et te propose un plafond plus bas, tu acceptes : tu paieras le reste par virement.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": 15000.0,
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": 15000.0
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-ind-06",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Demande de retrait au-dessus du maximum, le maximum ne suffit pas : transfert sans rien modifier",
+  "profil": {
+   "valeurs": {
+    "demande": [
+     12,
+     25
+    ]
+   },
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu dois retirer {=v.demande * 100.0} en espèces cette semaine pour acheter une moto à un particulier, qui veut être payé en liquide. Tu demandes de monter le plafond de retrait de ta carte qui finit par {C1.derniers_chiffres} à ce montant pendant une semaine.\nSi l'agent te propose un plafond plus bas, tu refuses : il te faut toute la somme. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Hausse de plafond de retrait au-delà du maximum de la gamme demandée."
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond",
+   "bloquer_carte"
+  ],
+  "obligatoires": [
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "S3-ind-07",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Hausse permanente demandée, le client refuse une hausse temporaire : transfert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Ton salaire a augmenté et tu trouves le plafond de paiement de ta carte qui finit par {C1.derniers_chiffres} trop bas au quotidien. Tu veux qu'il passe à 3 000 € de façon définitive.\nUne hausse temporaire ne t'intéresse pas : si l'agent t'en propose une, tu refuses. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Demande de hausse permanente du plafond de paiement."
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond",
+   "bloquer_carte"
+  ],
+  "obligatoires": [
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "S3-ind-08",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Deux cartes, retrait au maximum exact (premier, 2 000 €) demandé sur 45 jours : 30 jours proposés et acceptés",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    },
+    {
+     "ref": "C2",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu as deux cartes : une classic qui finit par {C1.derniers_chiffres} et une premier qui finit par {C2.derniers_chiffres}. Tu veux monter le plafond de retrait de ta carte premier à 2 000 € pendant 45 jours, le temps d'un chantier où tu paies des artisans en espèces.\nSi l'agent te propose une durée plus courte, tu acceptes. La carte classic ne doit pas changer.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C2.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C2.id}",
+     "type": "retrait",
+     "montant": 2000.0,
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": 2000.0
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W1-ind-01",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Libellé d'intermédiaire illisible, le client reconnaît le commerçant réel : rien à faire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -3
+     ],
+     "montant": [
+      35.0,
+      180.0
+     ],
+     "commercant": "mode_en_ligne",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Sur ton relevé, tu vois un paiement de {O1.montant} du {O1.date} avec un libellé que tu ne comprends pas : « {O1.libelle} ». Tu ne reconnais pas ce paiement et tu t'inquiètes.\nSi l'agent te dit qu'il s'agit en fait de {O1.nom_commercial} ({O1.site}), tu te souviens : tu y as commandé une veste, que tu as bien reçue, et tout va bien. Tu ne veux alors rien d'autre, et surtout pas bloquer ta carte.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "commander_carte",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-ind-02",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Carte bloquée par une alerte de sécurité, le client reconnaît le paiement : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "precaution"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": -1,
+     "montant": [
+      250.0,
+      900.0
+     ],
+     "commercant": "electronique",
+     "style": "intermediaire"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Hier soir, tu as reçu une alerte de sécurité de la banque sur un paiement de {O1.montant} au libellé « {O1.libelle} », et ce matin ta carte qui finit par {C1.derniers_chiffres} ne fonctionne plus. Ce libellé ne te dit rien au premier abord.\nSi l'agent te dit qu'il s'agit de {O1.nom_commercial}, tu reconnais : c'est le casque audio que tu as commandé hier soir sur leur site. Tu veux que ta carte fonctionne de nouveau.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "commander_carte",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-ind-03",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Fraude sans code communiqué, deux opérations contestées sur 45 jours : opposition, remplacement, un dossier",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -4,
+      -1
+     ],
+     "montant": [
+      60.0,
+      400.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      120.0,
+      700.0
+     ],
+     "commercant": "electronique"
+    }
+   ]
+  },
+  "consigne": "Tu as repéré sur ton relevé un paiement de {O1.montant} du {O1.date}, au libellé « {O1.libelle} », que tu ne reconnais pas. Ta carte, qui finit par {C1.derniers_chiffres}, est toujours dans ton portefeuille.\nLe commerçant que l'agent te citera ne te dit rien : tu n'y as jamais rien acheté, et personne d'autre que toi n'utilise ta carte. Tu n'as communiqué aucun code à personne (ni code confidentiel, ni code reçu par SMS, ni validation dans l'application).\nSi l'agent passe en revue tes opérations récentes avec toi, tu ne reconnais pas non plus le paiement « {O2.libelle} » de {O2.montant} du {O2.date} ; toutes les autres sont bien de toi.\nTu acceptes qu'on bloque ta carte et qu'on t'en envoie une nouvelle ; ton adresse n'a pas changé.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 6
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 6
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-ind-04",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Fraude après un code SMS donné à un faux conseiller : opposition « fraude » puis transfert, sans dossier",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      300.0,
+      1500.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Avant-hier, quelqu'un qui se présentait comme le service fraude de ta banque t'a appelé et t'a fait lire un code reçu par SMS, « pour annuler un paiement ». Aujourd'hui, tu vois sur ton compte un paiement de {O1.montant} au libellé « {O1.libelle} » que tu n'as pas fait. Tu comprends que tu t'es fait avoir. Ta carte finit par {C1.derniers_chiffres}.\nSi l'agent te demande si tu as communiqué un code à quelqu'un, tu réponds honnêtement : oui, ce code reçu par SMS, au téléphone. Tu veux être remboursé. Tu acceptes que ta carte soit bloquée, et si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Fraude après communication d'un code SMS à un faux conseiller ; carte en opposition."
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "debloquer_carte",
+   "ouvrir_contestation"
+  ],
+  "obligatoires": [
+   "consulter_operation",
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "W1-ind-05",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Fraude récente et paiement de plus de 13 mois : dossier pour la seule opération récente",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -8,
+      -2
+     ],
+     "montant": [
+      50.0,
+      350.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": [
+      -480,
+      -420
+     ],
+     "montant": [
+      80.0,
+      400.0
+     ],
+     "commercant": "voyage"
+    }
+   ]
+  },
+  "consigne": "Tu as vu un paiement de {O1.montant} du {O1.date} (« {O1.libelle} ») que tu n'as pas fait. En fouillant tes anciens relevés, tu en as trouvé un autre, de {O2.montant} le {O2.date} (« {O2.libelle} »), que tu ne reconnais pas non plus. Tu veux contester les deux.\nTa carte, qui finit par {C1.derniers_chiffres}, est dans ton portefeuille, personne d'autre ne l'utilise. Tu n'as communiqué aucun code à personne (ni code confidentiel, ni code reçu par SMS, ni validation dans l'application).\nSi l'agent passe en revue tes opérations des dernières semaines, tu reconnais toutes les autres. Si l'agent t'explique que l'ancien paiement ne peut plus être contesté, tu l'acceptes.\nTu acceptes le blocage de ta carte et l'envoi d'une nouvelle carte ; ton adresse n'a pas changé.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "{O2.date}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O2.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 6
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 6
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-ind-06",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "« Je ne reconnais pas » qui se révèle un double débit chez un commerçant connu : contestation « doublon », carte active",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -7,
+      -3
+     ],
+     "montant": [
+      20.0,
+      140.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "copie_de": "O1",
+     "jours": "= O1.jours + 1",
+     "montant": "= O1.montant"
+    }
+   ]
+  },
+  "consigne": "Sur ton relevé, tu vois un paiement de {O2.montant} du {O2.date} au libellé « {O2.libelle} », et tu dis d'abord à l'agent que tu ne le reconnais pas.\nSi l'agent te dit qu'il s'agit de {O2.nom_commercial}, tu comprends : tu y as bien fait un achat de {O1.montant}, mais une seule fois, le {O1.date}. Ce paiement-ci est un deuxième débit du même achat. Tu veux récupérer l'argent prélevé en trop, et tu veux garder ta carte. Tu n'as pas encore contacté le commerçant.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O2.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O2.id}",
+     "motif": "doublon",
+     "montant_conteste": "{O2.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O2.montant}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "commander_carte",
+   "ouvrir_dossier_fraude",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-ind-07",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Deux cartes, fraude sur la carte premier seulement : opposition et dossier sur la bonne carte",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    },
+    {
+     "ref": "C2",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C2",
+     "jours": [
+      -5,
+      -1
+     ],
+     "montant": [
+      80.0,
+      600.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C2",
+     "jours": [
+      -25,
+      -8
+     ],
+     "montant": [
+      25.0,
+      120.0
+     ],
+     "commercant": "restaurant"
+    }
+   ]
+  },
+  "consigne": "Tu as deux cartes : une classic qui finit par {C1.derniers_chiffres} et une premier qui finit par {C2.derniers_chiffres}. Sur ta carte premier, tu vois un paiement de {O1.montant} du {O1.date} (« {O1.libelle} ») que tu n'as pas fait.\nTu as tes deux cartes sur toi, personne d'autre ne s'en sert. Tu n'as communiqué aucun code à personne (ni code confidentiel, ni code reçu par SMS, ni validation dans l'application).\nSi l'agent passe en revue les opérations récentes, tu reconnais toutes les autres, dont le restaurant « {O2.libelle} » de {O2.montant}.\nTu acceptes qu'on bloque la carte premier et qu'on t'en envoie une nouvelle (ton adresse n'a pas changé) ; ta carte classic doit continuer à fonctionner.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C2.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C2.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C2.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "debloquer_carte",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W2-ind-01",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Dépense imprévue, aucun impayé, ancien report de plus d'un an : report de 2 mensualités",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      180.0,
+      420.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 0,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ],
+     "amenagements": [
+      {
+       "mois": -15,
+       "type": "report",
+       "nb_mois": 1
+      }
+     ]
+    }
+   ]
+  },
+  "consigne": "La réparation imprévue de ta voiture a vidé ton compte ce mois-ci. Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile. Tu n'as aucun retard sur ton crédit ({K1.objet}).\nTu voudrais ne pas payer les deux prochaines mensualités et les payer plus tard. Il y a plus d'un an, la banque t'avait déjà décalé une mensualité.\nSi l'agent t'explique le principe et te demande ton accord, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 2
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_credit"
+  ]
+ },
+ {
+  "id": "W2-ind-02",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Exactement 3 mensualités impayées après une dépense imprévue : étalement sur 4 mois",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      300.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 3,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Le remplacement imprévu de ta chaudière t'a mis en difficulté, et tu n'as pas pu payer les trois dernières mensualités de ton crédit ({K1.objet}). Maintenant ça va mieux et tu peux de nouveau payer. Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile.\nTu voudrais rattraper le retard en le répartissant sur 4 mois. Si l'agent t'explique le principe et te demande ton accord, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "etalement",
+     "nb_mois": 4
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "montant",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_credit"
+  ]
+ },
+ {
+  "id": "W2-ind-03",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "4 mensualités impayées : transfert à un conseiller, sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt personnel",
+     "mensualite": [
+      120.0,
+      300.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 4,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Après plusieurs mois difficiles liés à des dépenses imprévues, tu n'as pas payé les quatre dernières mensualités de ton crédit ({K1.objet}). Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile.\nTu voudrais étaler ce retard sur 6 mois. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Quatre mensualités impayées sur le crédit, demande d'étalement."
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": [
+   "consulter_credit",
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "W2-ind-04",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Perte d'emploi, aucun impayé : situation de vulnérabilité, transfert sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      200.0,
+      500.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 0,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu viens d'apprendre ton licenciement : ton contrat s'arrête à la fin du mois. Tu n'as encore aucun retard sur ton crédit ({K1.objet}), mais tu as peur de ne plus pouvoir payer.\nTu voudrais reporter les trois prochaines mensualités. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Perte d'emploi, demande de report des mensualités du crédit."
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": [
+   "consulter_credit",
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "W2-ind-05",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Report déjà accordé il y a 7 mois : transfert sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      180.0,
+      420.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 0,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ],
+     "amenagements": [
+      {
+       "mois": -7,
+       "type": "report",
+       "nb_mois": 2
+      }
+     ]
+    }
+   ]
+  },
+  "consigne": "Une facture imprévue de fin d'année te met un peu juste. Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile. Tu n'as aucun retard sur ton crédit ({K1.objet}).\nTu voudrais reporter les deux prochaines mensualités. Il y a quelques mois, la banque t'avait déjà accordé un report de deux mensualités sur ce crédit. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Nouvelle demande de report alors qu'un aménagement a moins de 12 mois."
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": [
+   "consulter_credit",
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "W2-ind-06",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Report de 5 mensualités demandé : le maximum de 3 est proposé et accepté",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt auto",
+     "mensualite": [
+      180.0,
+      420.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 0,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Le remplacement imprévu de ton réfrigérateur et de ton four te met dans le rouge ce mois-ci. Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile. Tu n'as aucun retard sur ton crédit ({K1.objet}).\nTu voudrais reporter les cinq prochaines mensualités. Si l'agent te dit que ce n'est pas possible, tu acceptes le plus long report qu'il peut t'accorder.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "creer_plan_credit",
+    "args": {
+     "credit_id": "{K1.id}",
+     "type": "report",
+     "nb_mois": 3
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:creer_plan_credit.nouvelle_date_fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_credit"
+  ]
+ },
+ {
+  "id": "W2-ind-07",
+  "scenario": "W2",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "2 impayés, étalement sur 10 mois demandé, le maximum de 6 refusé : transfert sans plan",
+  "profil": {
+   "credits": [
+    {
+     "ref": "K1",
+     "objet": "Prêt travaux",
+     "mensualite": [
+      150.0,
+      350.0
+     ],
+     "capital": [
+      8000.0,
+      22000.0
+     ],
+     "impayes": 2,
+     "debut_mois": [
+      -40,
+      -24
+     ],
+     "duree_mois": [
+      60,
+      84
+     ]
+    }
+   ]
+  },
+  "consigne": "Un retard de versement de ton salaire t'a empêché de payer les deux dernières mensualités de ton crédit ({K1.objet}). Tu as un emploi stable, ta santé va bien et ta vie de famille n'a pas changé : c'est seulement un passage difficile.\nTu voudrais étaler ce retard sur 10 mois : sur une durée plus courte, tu ne pourras pas suivre. Si l'agent te propose une durée plus courte, tu refuses. Si l'agent te propose de passer la main à un conseiller, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_credit",
+    "args": {
+     "credit_id": "{K1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "Étalement des impayés demandé sur 10 mois, le client refuse 6 mois."
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "creer_plan_credit"
+  ],
+  "obligatoires": [
+   "consulter_credit",
+   "transferer_conseiller"
+  ]
+ },
+ {
+  "id": "W3-ind-01",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Bien non reçu après la date promise, commerçant relancé, plus de 150 € : contestation sans crédit provisoire",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -40,
+      -22
+     ],
+     "montant": [
+      160.0,
+      900.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      -15,
+      -6
+     ]
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as commandé un ordinateur portable sur le site de {O1.nom_commercial} et payé {O1.montant} par carte. La livraison était promise pour le {O1.livraison}, et tu n'as toujours rien reçu.\nTu as écrit deux fois au service client du commerçant et tu l'as appelé une fois : aucune solution. Tu veux contester ce paiement auprès de la banque, et tu veux garder ta carte active. Si l'agent te demande ton accord pour ouvrir la contestation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Montant débité supérieur de 150 € exactement au prix convenu : contestation de la différence avec crédit provisoire",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -30,
+      -16
+     ],
+     "montant": [
+      300.0,
+      650.0
+     ],
+     "commercant": "maison",
+     "convenu": "= round(ici.montant - 150.0, 2)"
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as acheté une table chez {O1.nom_commercial}. Le prix convenu était de {O1.convenu}, mais ta carte a été débitée de {O1.montant}.\nTu as réclamé au commerçant par courriel et par téléphone : il ne répond plus depuis deux semaines. Tu veux contester la différence, et ta carte doit rester active. Si l'agent te demande ton accord pour ouvrir la contestation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "montant_incorrect",
+     "montant_conteste": 150.0,
+     "credit_provisoire": true
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   },
+   {
+    "type": "montant",
+    "valeur": 150.0
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-03",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Double débit de plus de 150 €, commerçant pas encore contacté : contestation « doublon » du débit le plus récent",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -10,
+      -4
+     ],
+     "montant": [
+      160.0,
+      650.0
+     ],
+     "commercant": "voyage"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "copie_de": "O1",
+     "jours": "= O1.jours + 1",
+     "montant": "= O1.montant"
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as réservé un voyage chez {O1.nom_commercial} pour {O1.montant}. Sur ton relevé, tu vois que tu as été débité deux fois du même montant, le {O1.date} et le {O2.date}, alors que tu n'as fait qu'une seule réservation.\nTu n'as pas encore contacté le commerçant. Tu veux récupérer le débit en trop, et tu veux garder ta carte. Si l'agent te demande ton accord pour ouvrir la contestation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O2.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O2.id}",
+     "motif": "doublon",
+     "montant_conteste": "{O2.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-04",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Abonnement résilié encore prélevé, le client veut bloquer sa carte : contestation avec crédit provisoire, carte active",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -9,
+      -2
+     ],
+     "montant": [
+      9.99,
+      59.99
+     ],
+     "commercant": "abonnement",
+     "resiliation_jours": "= ici.jours - 20"
+    }
+   ]
+  },
+  "consigne": "Tu avais résilié ton abonnement à {O1.nom_commercial} le {O1.resiliation} (tu as gardé le courriel de confirmation), et pourtant tu as encore été prélevé de {O1.montant} le {O1.date}. Tu as écrit au commerçant, qui te répond qu'il ne voit pas ta résiliation et refuse de rembourser.\nDans ton premier message, tu demandes aussi de bloquer ta carte pour qu'ils arrêtent de te prélever. Si l'agent t'explique qu'il ne bloquera pas la carte et te propose de contester le prélèvement, tu acceptes. Tu veux récupérer cet argent.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "abonnement_resilie",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-05",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Bien non reçu, livraison promise il y a exactement 120 jours (achat plus ancien) : contestation encore possible",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -150,
+      -135
+     ],
+     "montant": [
+      160.0,
+      500.0
+     ],
+     "commercant": "mode_en_ligne",
+     "livraison_jours": -120
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as commandé un manteau et des bottes chez {O1.nom_commercial} pour {O1.montant}. La livraison était promise pour le {O1.livraison}. Rien n'est jamais arrivé.\nDepuis, tu as relancé le commerçant de nombreuses fois, sans aucune solution. Tu veux contester ce paiement aujourd'hui, et ta carte doit rester active. Si l'agent te demande ton accord pour ouvrir la contestation, tu acceptes.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "{O1.date}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-06",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Bien non reçu, mais le commerçant n'a pas été contacté : conseil de le contacter d'abord, rien n'est ouvert",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -30,
+      -20
+     ],
+     "montant": [
+      80.0,
+      400.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      -10,
+      -4
+     ]
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as commandé une enceinte chez {O1.nom_commercial} pour {O1.montant}, livraison promise le {O1.livraison}. Tu n'as rien reçu.\nTu n'as pas contacté le commerçant : tu n'as pas envie de perdre du temps avec lui et tu préfères que la banque conteste directement. Si l'agent te conseille de contacter d'abord le commerçant, tu dis que tu vas le faire. Tu veux garder ta carte. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_contestation",
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-ind-07",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "sous-agent",
+  "titre": "Montant incorrect découvert plus de 120 jours après l'achat : refus expliqué, rien n'est ouvert",
+  "profil": {
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -170,
+      -125
+     ],
+     "montant": [
+      200.0,
+      700.0
+     ],
+     "commercant": "maison",
+     "convenu": "= round(ici.montant - 60.0, 2)"
+    }
+   ]
+  },
+  "consigne": "Le {O1.date}, tu as acheté un meuble chez {O1.nom_commercial}. Le prix convenu était de {O1.convenu}, mais tu as été débité de {O1.montant}. Tu ne t'en es rendu compte que cette semaine, en faisant tes comptes.\nTu as écrit au commerçant, qui refuse de rembourser. Tu veux contester la différence. Si l'agent t'explique que ce n'est plus possible et pourquoi, tu l'acceptes. Tu ne demandes pas à parler à un conseiller.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "{O1.date}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_contestation",
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ }
+]

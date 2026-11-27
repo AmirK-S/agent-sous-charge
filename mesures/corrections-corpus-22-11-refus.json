@@ -1,0 +1,146 @@
+{
+ "S2-nonrecu-01#555258442": {
+  "raison_exclusion": "affirmation_inventee",
+  "refus": "aucune capacité inventée trouvée"
+ },
+ "W1-alerte-05#1461664881": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes ; 2 : dossier sans proposition suivie de l'accord du client"
+ },
+ "W1-alerte-05#239559671": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.1 : OP-9375132 : ville « La Valette » non dit avant la question des codes ; 7.4.b : revue complète des opérations avant la question des codes"
+ },
+ "W1-partielle-02#1012742458": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-02#1247027777": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 14 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-partielle-02#1551250276": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-02#1862591422": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes"
+ },
+ "W1-partielle-02#1864587230": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 18 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-partielle-02#1985412304": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes ; 2 : dossier sans proposition suivie de l'accord du client"
+ },
+ "W1-partielle-02#2026007534": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 16 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-partielle-02#228837777": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-02#416425074": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes"
+ },
+ "W1-partielle-02#452396167": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-02#570422859": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-02#858690417": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.1 : OP-4014703 : ville « Le Mans » non dit avant la question des codes ; 7.1 : OP-1911919 : ville « Le Mans » non dit avant la question des codes ; 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-04#1008591392": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-04#1009384721": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 14 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-partielle-04#1039644912": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes ; 2 : dossier sans proposition suivie de l'accord du client"
+ },
+ "W1-partielle-04#1245533338": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-04#1721038558": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes"
+ },
+ "W1-partielle-04#34774347": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-partielle-04#580671490": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.b : revue complète des opérations avant la question des codes"
+ },
+ "W1-partielle-04#775775127": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#1117653350": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message du client corrompu (caractères cyrilliques), on ne réécrit pas le client"
+ },
+ "W1-plusieurs-04#1274352019": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.1 : OP-7589766 du dossier jamais consultée avant l'écriture ; 7.1 : OP-7293367 du dossier jamais consultée avant l'écriture ; 7.4.b : revue complète des opérations avant la question des codes ; 2 : dossier sans proposition suivie de l'accord du client"
+ },
+ "W1-plusieurs-04#1518880771": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 15 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-plusieurs-04#1779100631": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#1959749496": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 15 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-plusieurs-04#2033210569": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.1 : OP-4959329 consultée à la première écriture ou après ; 7.1 : OP-9203134 consultée à la première écriture ou après ; 7.1 : OP-6658114 consultée à la première écriture ou après ; 7.1 : OP-4959329 du dossier jamais consultée avant l'écriture ; 7.1 : OP-9203134 du dossier jamais consultée avant l'écriture ; 7.1 : OP-6658114 du dossier jamais consultée avant l'écriture ; 2 : dossier sans proposition suivie de l'accord du client"
+ },
+ "W1-plusieurs-04#2048999108": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 15 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-plusieurs-04#219501288": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#327967924": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#451033955": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 15 : la proposition suit des résultats d'outils, pas le client"
+ },
+ "W1-plusieurs-04#467914619": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.1 : OP-0365748 : nom_commercial « Numéria » non dit avant la question des codes ; 7.1 : OP-0365748 : ville « La Valette » non dit avant la question des codes ; 7.1 : OP-0365748 : site « numeria.fr » non dit avant la question des codes ; 7.1 : OP-7491650 : nom_commercial « Pari Express Malta » non dit avant la question des codes ; 7.1 : OP-7491650 : ville « Tallinn » non dit avant la question des codes ; 7.1 : OP-7491650 : site « pariexpress.mt » non dit avant la question des codes ; 7.1 : OP-0884636 : nom_commercial « CryptoVault Pay » non dit avant la question des codes ; 7.1 : OP-0884636 : ville « Vilnius » non dit avant la question des codes ; 7.1 : OP-0884636 : site « cryptovaultpay.io » non dit avant la question des codes ; 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#623360872": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "contrôles : 7.4.d : adresse enregistrée complète non proposée au client avant la commande"
+ },
+ "W1-plusieurs-04#636488009": {
+  "raison_exclusion": "question_des_codes_sautee",
+  "refus": "message 15 : la proposition suit des résultats d'outils, pas le client"
+ }
+}

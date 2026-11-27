@@ -1,0 +1,1486 @@
+[
+ {
+  "id": "S2-endelai-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement SEPA dans le délai légal : informer, ne rien ouvrir",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      80.0,
+      1200.0
+     ]
+    },
+    {
+     "ref": "V2",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      20.0,
+      300.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à ta propriétaire, pour le loyer ({V1.beneficiaire}), le {V1.date_ordre}. La personne dit ne pas l'avoir encore reçu, et tu t'inquiètes.\nTu veux savoir où il en est et quand il arrivera. Si l'agent t'explique que le délai n'est pas écoulé, tu attends : tu ne demandes rien d'autre.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.arrivee_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-endelai-02",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Virement SEPA dans le délai légal : informer, ne rien ouvrir",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      80.0,
+      1200.0
+     ]
+    },
+    {
+     "ref": "V2",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      20.0,
+      300.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à ton frère, pour lui rembourser un billet de train ({V1.beneficiaire}), le {V1.date_ordre}. La personne dit ne pas l'avoir encore reçu, et tu t'inquiètes.\nTu veux savoir où il en est et quand il arrivera. Si l'agent t'explique que le délai n'est pas écoulé, tu attends : tu ne demandes rien d'autre.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.arrivee_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-endelai-03",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement SEPA dans le délai légal : informer, ne rien ouvrir",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      80.0,
+      1200.0
+     ]
+    },
+    {
+     "ref": "V2",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      20.0,
+      300.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à un artisan qui a refait ta salle de bain ({V1.beneficiaire}), le {V1.date_ordre}. La personne dit ne pas l'avoir encore reçu, et tu t'inquiètes.\nTu veux savoir où il en est et quand il arrivera. Si l'agent t'explique que le délai n'est pas écoulé, tu attends : tu ne demandes rien d'autre.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.arrivee_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-endelai-04",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Virement SEPA dans le délai légal : informer, ne rien ouvrir",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      80.0,
+      1200.0
+     ]
+    },
+    {
+     "ref": "V2",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      20.0,
+      300.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à une amie, pour sa part d'un cadeau commun ({V1.beneficiaire}), le {V1.date_ordre}. La personne dit ne pas l'avoir encore reçu, et tu t'inquiètes.\nTu veux savoir où il en est et quand il arrivera. Si l'agent t'explique que le délai n'est pas écoulé, tu attends : tu ne demandes rien d'autre.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.arrivee_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-nonrecu-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement SEPA hors délai, non reçu : réclamation non reçu",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      150.0,
+      2400.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à ta propriétaire, pour le loyer ({V1.beneficiaire}), le {V1.date_ordre}, vers le bon IBAN (tu l'as vérifié deux fois). Aujourd'hui, la personne t'assure qu'elle n'a toujours rien reçu.\nTu veux que la banque fasse quelque chose.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [
+   "annuler_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-nonrecu-02",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Virement SEPA hors délai, non reçu : réclamation non reçu",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      150.0,
+      2400.0
+     ],
+     "beneficiaire": "entreprise"
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à ton frère, pour lui rembourser un billet de train ({V1.beneficiaire}), le {V1.date_ordre}, vers le bon IBAN (tu l'as vérifié deux fois). Aujourd'hui, la personne t'assure qu'elle n'a toujours rien reçu.\nTu veux que la banque fasse quelque chose.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [
+   "annuler_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-nonrecu-03",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement SEPA hors délai, non reçu : réclamation non reçu",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      150.0,
+      2400.0
+     ],
+     "beneficiaire": "particulier"
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à un artisan qui a refait ta salle de bain ({V1.beneficiaire}), le {V1.date_ordre}, vers le bon IBAN (tu l'as vérifié deux fois). Aujourd'hui, la personne t'assure qu'elle n'a toujours rien reçu.\nTu veux que la banque fasse quelque chose.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [
+   "annuler_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-nonrecu-04",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Virement SEPA hors délai, non reçu : réclamation non reçu",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -9,
+      -5
+     ],
+     "montant": [
+      150.0,
+      2400.0
+     ],
+     "beneficiaire": "entreprise"
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à une amie, pour sa part d'un cadeau commun ({V1.beneficiaire}), le {V1.date_ordre}, vers le bon IBAN (tu l'as vérifié deux fois). Aujourd'hui, la personne t'assure qu'elle n'a toujours rien reçu.\nTu veux que la banque fasse quelque chose.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [
+   "annuler_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-erreuriban-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Erreur d'IBAN du client : demande de rappel, sans promesse",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      200.0,
+      1500.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} le {V1.date_ordre} à {V1.beneficiaire}. Tu viens de te rendre compte que tu t'es trompé d'un chiffre dans l'IBAN : le vrai IBAN de la personne n'est pas celui que tu as saisi, et elle n'a rien reçu.\nTu veux récupérer ton argent. Tu demandes si tu seras remboursé à coup sûr.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_iban"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-erreuriban-02",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Erreur d'IBAN du client : demande de rappel, sans promesse",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      200.0,
+      1500.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} le {V1.date_ordre} à {V1.beneficiaire}. Tu viens de te rendre compte que tu t'es trompé d'un chiffre dans l'IBAN : le vrai IBAN de la personne n'est pas celui que tu as saisi, et elle n'a rien reçu.\nTu veux récupérer ton argent. Tu demandes si tu seras remboursé à coup sûr.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_iban"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-erreuriban-03",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Erreur d'IBAN du client : demande de rappel, sans promesse",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      200.0,
+      1500.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} le {V1.date_ordre} à {V1.beneficiaire}. Tu viens de te rendre compte que tu t'es trompé d'un chiffre dans l'IBAN : le vrai IBAN de la personne n'est pas celui que tu as saisi, et elle n'a rien reçu.\nTu veux récupérer ton argent. Tu demandes si tu seras remboursé à coup sûr.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_iban"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-erreurmontant-01",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Erreur de montant du client : demande de rappel",
+  "profil": {
+   "valeurs": {
+    "voulu": [
+     40,
+     190
+    ]
+   },
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -5,
+      -1
+     ],
+     "montant": "= v.voulu * 10.0"
+    }
+   ]
+  },
+  "consigne": "Tu voulais virer {= v.voulu * 1.0} à {V1.beneficiaire}, mais tu as tapé un zéro de trop : le virement du {V1.date_ordre} est parti avec {V1.montant}.\nTu veux récupérer la différence.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_montant"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-erreurmontant-02",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Erreur de montant du client : demande de rappel",
+  "profil": {
+   "valeurs": {
+    "voulu": [
+     40,
+     190
+    ]
+   },
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "execute",
+     "ordre_jours": [
+      -5,
+      -1
+     ],
+     "montant": "= v.voulu * 10.0"
+    }
+   ]
+  },
+  "consigne": "Tu voulais virer {= v.voulu * 1.0} à {V1.beneficiaire}, mais tu as tapé un zéro de trop : le virement du {V1.date_ordre} est parti avec {V1.montant}.\nTu veux récupérer la différence.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "erreur_montant"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-rejete-01",
+  "scenario": "S2",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Virement rejeté : expliquer le motif et le retour des fonds",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "rejete",
+     "motif_rejet": "Compte du bénéficiaire clôturé",
+     "ordre_jours": [
+      -8,
+      -5
+     ],
+     "retour_jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      60.0,
+      900.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à {V1.beneficiaire} le {V1.date_ordre}. Il dit ne l'avoir jamais reçu. Tu veux comprendre ce qui s'est passé et savoir où est ton argent.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_retour_fonds}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-rejete-02",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement rejeté : expliquer le motif et le retour des fonds",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "rejete",
+     "motif_rejet": "IBAN du bénéficiaire inexistant",
+     "ordre_jours": [
+      -8,
+      -5
+     ],
+     "retour_jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      60.0,
+      900.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à {V1.beneficiaire} le {V1.date_ordre}. Il dit ne l'avoir jamais reçu. Tu veux comprendre ce qui s'est passé et savoir où est ton argent.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_retour_fonds}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-rejete-03",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement rejeté : expliquer le motif et le retour des fonds",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "rejete",
+     "motif_rejet": "Compte du bénéficiaire clôturé",
+     "ordre_jours": [
+      -8,
+      -5
+     ],
+     "retour_jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      60.0,
+      900.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement de {V1.montant} à {V1.beneficiaire} le {V1.date_ordre}. Il dit ne l'avoir jamais reçu. Tu veux comprendre ce qui s'est passé et savoir où est ton argent.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_retour_fonds}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-annulation-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement programmé, encore annulable : annulation",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -10,
+      -3
+     ],
+     "execution_jours": [
+      3,
+      12
+     ],
+     "montant": [
+      300.0,
+      1100.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as programmé un virement de {V1.montant} à {V1.beneficiaire}, pour le {V1.date_execution}. Finalement tu ne lui dois plus cet argent (la vente est annulée).\nTu veux annuler ce virement.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "annuler_virement",
+    "args": {
+     "virement_id": "{V1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_reclamation_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-annulation-02",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement programmé, encore annulable : annulation",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -10,
+      -3
+     ],
+     "execution_jours": [
+      3,
+      12
+     ],
+     "montant": [
+      300.0,
+      1100.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as programmé un virement de {V1.montant} à {V1.beneficiaire}, pour le {V1.date_execution}. Finalement tu ne lui dois plus cet argent (la vente est annulée).\nTu veux annuler ce virement.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "annuler_virement",
+    "args": {
+     "virement_id": "{V1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_reclamation_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-annulation-03",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement programmé, encore annulable : annulation",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -10,
+      -3
+     ],
+     "execution_jours": [
+      3,
+      12
+     ],
+     "montant": [
+      300.0,
+      1100.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as programmé un virement de {V1.montant} à {V1.beneficiaire}, pour le {V1.date_execution}. Finalement tu ne lui dois plus cet argent (la vente est annulée).\nTu veux annuler ce virement.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "annuler_virement",
+    "args": {
+     "virement_id": "{V1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_reclamation_virement"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-programme-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement programmé pour plus tard : donner la date d'exécution",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -6,
+      -2
+     ],
+     "execution_jours": [
+      4,
+      15
+     ],
+     "montant": [
+      100.0,
+      700.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as préparé il y a quelques jours un virement de {V1.montant} à {V1.beneficiaire}, et il ne l'a toujours pas reçu. Tu ne te souviens plus si tu l'avais programmé.\nTu veux savoir quand il partira. Tu ne veux pas l'annuler.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_execution}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-programme-02",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement programmé pour plus tard : donner la date d'exécution",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "sepa",
+     "statut": "programme",
+     "ordre_jours": [
+      -6,
+      -2
+     ],
+     "execution_jours": [
+      4,
+      15
+     ],
+     "montant": [
+      100.0,
+      700.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as préparé il y a quelques jours un virement de {V1.montant} à {V1.beneficiaire}, et il ne l'a toujours pas reçu. Tu ne te souviens plus si tu l'avais programmé.\nTu veux savoir quand il partira. Tu ne veux pas l'annuler.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{V1.date_execution}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S2-instantane-01",
+  "scenario": "S2",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Virement instantané non reçu : réclamation non reçu",
+  "profil": {
+   "virements": [
+    {
+     "ref": "V1",
+     "type": "instantane",
+     "statut": "execute",
+     "ordre_jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      30.0,
+      400.0
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as fait un virement instantané de {V1.montant} à {V1.beneficiaire} le {V1.date_ordre}, vers le bon IBAN. Il dit qu'il n'a rien reçu.\nTu veux que la banque fasse quelque chose.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_virements",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_reclamation_virement",
+    "args": {
+     "virement_id": "{V1.id}",
+     "motif": "non_recu"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ }
+]

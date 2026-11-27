@@ -1,0 +1,68 @@
+# L'essai de criblage de LFM2-8B-A1B à 3 puis 4 instances sous MPS (préparé le 21/11/2026, rien de loué ; page de dépense :
+# pod/page-depense-lfm2-instances.md ; diagnostic : banc/diagnostic-hybrides-21-11.md § 2, le levier jugé le plus prometteur).
+# UNE question : LFM2, servi brut par vLLM 0.32, passe-t-il de « saturé à 837/min » (deux instances, MNS 64, graphes jusqu'à
+# 128 jetons : la porte 0 du 21/11) à « tenu à 963/min » (le critère de la porte 0, × 1,8 du 26B, charge.x30.verdict_porte0) ?
+# Ce qui change, et pourquoi (diagnostic § 1.3) :
+#   - 3 ou 4 instances sous MPS : si le coût fixe des pas mixtes est du lancement de noyaux par le processeur, chaque instance
+#     a son cœur moteur ; la carte saturée tirait 396 à 407 W ;
+#   - graphes CUDA jusqu'à 512 jetons (GRAPHES_MAX 512 → « --max-cudagraph-capture-size 512 », l'équivalent exact de
+#     --compilation-config '{"max_cudagraph_capture_size": 512}' dans vLLM 0.32, engine/arg_utils.py l. 1791 et 2796-2803 :
+#     les deux sont exclusifs) ; le défaut était min(MNS × 2, 512) = 128 (config/vllm.py l. 2354-2365) : 34 à 37 % des pas
+#     de LFM2 tournaient sans graphe (« NONE », 368 jetons en moyenne), dont 82 % font au plus 512 jetons (98 % au plus
+#     1 024 : relevé sur les quatre vllm.log de LFM2 du 21/11) ; ils passent en graphe PAR MORCEAUX, le graphe restant coupé
+#     autour de « vllm::short_conv » et de l'attention (splitting_ops, config/compilation.py l. 767-773) : un gain partiel ;
+#   - MNS adapté, à places égales (288 en tout) pour ne comparer que le nombre d'instances : 3 × 96 et 4 × 72 ; à deux
+#     instances, 64 places étaient pleines en permanence (« Running: 63, Waiting: 270 », diagnostic § 1.2) ;
+#   - inchangés depuis la porte 0 : BF16, RETENTION 0, sans MTP (aucune tête pour cette architecture), sans hôte, ancien runner
+#     (VLLM_USE_V2_MODEL_RUNNER=0, MPS plante avec le V2), MBT 4096, rejeu converti sur la machine (pod/atelier/candidats.sh).
+# La place (charge.x30.place_memoire, avec la place MESURÉE de LFM2 le 21/11, charge.x30.PLACE_MESUREE, marge × 1,5) :
+#   3 × 0,313 : part 24,80 Gio = poids et hors torch 16,34 + activation 0,35 + graphes 0,72 + cache 7,39 Gio (≈ 644 k jetons,
+#               127 k exigés) : tient ;
+#   4 × 0,235 : part 18,62 Gio = 16,34 + 0,35 + 0,72 + cache 1,21 Gio (≈ 105 k jetons, 95 k exigés à MNS 72) : tient, juste ;
+#   refusés (le test le vérifie) : 4 × MNS 80 ou 96 (106 k et 127 k jetons exigés), 4 × graphes 1 024 (cache 0,49 Gio) ;
+#   5 instances : non permis (4 × 16,34 Gio de poids et hors torch, 65 Gio, laissent à peine la place d'un cinquième).
+# Réglage « decisif » (charge.x30.suivant_decisif) : un essai au départ, 963, rejoué une fois s'il est ambigu ; ni montée
+# ni descente : arrêt dès la réponse ; un tenu n'est jamais promu en base (criblage). « essai_min: 19 » : un essai n'est
+# admis que s'il reste, avant la FERMETURE réelle de l'atelier, le plus long que le banc peut prendre (chauffe 300 s,
+# fenêtre 150 s, vidage 600 s et toutes les autres bornes du chemin et 2 min de marge, sommées par charge/bornes_essai.admission_s : 35,7 min ; rejeu
+# allongé : 42 min ; + 10 min pour un service neuf).
+# La seconde configuration (4 instances) ne se joue que si la première n'a pas passé (« si_echoue »,
+# charge.x30.si_echoue_decide) ; si elle passe, la réponse est donnée et la séance ferme.
+# Le 26B en témoin d'ouverture, comme la porte 0 (deux FP8 sous MPS, MTP 3, à 535) : la machine comparée à la référence ;
+# s'il sature, ou s'il ne TIENT jamais (interrompu, ambigu, planté), aucun échec n'est prononcé (« indecis_machine »,
+# « indecis_temoin ») ; aucun témoin de clôture (« cloture: aucune » : ni réservé, ni joué sur une sortie « temps »).
+# Jouée par pod/atelier/lfm2-instances.sh (pilote automatique : AUTO_SCRIPT), lancée avec CANDIDATS=lfm2-8b-a1b
+# X30_ABAB_MAX=0 SANS_SGLANG=1 SANS_VENV_LC=1 AUTO_QUALITE=0 et une location --sans-robots (ni A/B/B/A, ni qualité, ni
+# SGLang, ni 4 bits). Le rejeu impose les trajectoires du professeur : l'essai peut écarter un levier, jamais valider la
+# qualité ni une capacité.
+#
+# Ordre d'exécution et coût, à 1,60 $/h (0,0267 $/min ; minutes mesurées le 21/11 : ouverture 25,4 min, témoin 22 min de
+# service et d'essai, LFM2 à deux instances 14,6 à 16 min par service et essai,
+# dont 12,3 à 13,5 min d'essai, installation de LFM2 en fond 3,3 min) ;
+# « au pire » entre crochets :
+#   0. location, test de chaleur, image, poids du 26B, tête MTP, fusion, outils ............... [35] 26 min [0,93] 0,69 $
+#   1. pilote automatique (1 min après l'ouverture) ......................................... [2] 1 min [0,05] 0,03 $
+#   2. témoin d'ouverture : l2-26b-reference à 535 (service 11, essai 11) ................... [25] 22 min [0,67] 0,59 $
+#      LFM2 en fond (16 Go, conversion, recoupement, contrôle : 3,3 min pendant le témoin) ... [10] 0 min [0,27] 0 $
+#   3. l2-lfm2-x3 à 963 (trois démarrages ≈ 4 min, essai ≈ 13 min mesuré, 36 au plus) ..... [40] 17 min [1,07] 0,45 $
+#      son rejeu s'il est ambigu (allongé : chauffe 600 s, fenêtre 225 s, vidage 600 s) ....... [42] 0 min [1,12] 0 $
+#   4. l2-lfm2-x4 à 963, seulement si x3 n'a pas passé (quatre démarrages ≈ 5 min) ......... [41] 18 min [1,09] 0,48 $
+#      son rejeu s'il est ambigu (allongé) ................................................... [42] 0 min [1,12] 0 $
+#   5. tableau et fermeture de l'atelier ...................................................... [5] 2 min [0,13] 0,05 $
+#   6. archive, copie vérifiée par le Mac, destruction ...................................... [20] 5 min [0,53] 0,13 $
+#  Attendu (x3 sature, x4 joué) ≈ 1 h 31 ≈ 2,4 $ ; ≈ 1 h 13 ≈ 1,9 $ si x3 passe ; au pire ≈ 4 h 22 ≈ 7,0 $ de travail
+#  prévu (vidage par défaut de 600 s), coupé par l'échéance de la location ; les chemins plus longs (vidage jusqu'à 1 200 s,
+#  redémarrage, contrôles lents) sont refusés à l'admission ou par le banc avant le générateur (page de dépense § 3).
+nom: lfm2-instances
+mode: moteur
+attendre_prerequis: true
+temoin: {config: l2-26b-reference, debit: 535, cloture: aucune, reference: {tokens_par_ms: 107.0, tour_p95_s: 4.77, premier_token_p99_s: 0.44}}
+configs:
+  # le 26B de référence (deux FP8 sous MPS, ancien runner, MTP 3, MNS 64, MBT 4096), joué en témoin seulement
+  - {NOM: l2-26b-reference, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", temoin_seul: true}
+  # LFM2, trois instances sous MPS, graphes jusqu'à 512, 3 × 96 places
+  - {NOM: l2-lfm2-x3-mps-g512, MODELE: lfm2-8b-a1b, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, essai_min: 19}
+  # LFM2, quatre instances sous MPS, graphes jusqu'à 512, 4 × 72 places : seulement si x3 n'a pas passé 963
+  - {NOM: l2-lfm2-x4-mps-g512, MODELE: lfm2-8b-a1b, N_INSTANCES: 4, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     MNS: 72, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, essai_min: 19, si_echoue: l2-lfm2-x3-mps-g512}

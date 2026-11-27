@@ -1,0 +1,9 @@
+# Atelier ×N (19/11) : hf-kvfp8 refusé au démarrage : avec le cache FP8, vLLM 0.32 passe aux blocs de 128 et exige
+# « prefix_cache_retention_interval (32) … multiple of scheduler_block_size (128) ». Même levier, RETENTION 128 (seul
+# autre changement ; s'il gagne, la référence à RETENTION 128 sera jouée pour séparer les deux effets).
+nom: atelier-xn-kvfp8-r128
+mode: moteur
+depart: 535
+configs:
+  - {NOM: hf-kvfp8-r128, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, RETENTION: 128, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     ARGS_EN_PLUS: "--kv-cache-dtype fp8_e4m3", depart: 535, max_essais: 1}

@@ -1,0 +1,75 @@
+# La grille de l'atelier SGLang et 4 bits (préparée le 19/11/2026, rien de loué ; page de dépense :
+# pod/page-depense-sglang-w4.md, plafond mécanique 15 $ tout compris : louer_vast.py --seance x30 --plafond-seance 15).
+# Deux paris criblés en UNE séance H100, rangés par valeur de l'information, tous à 535/min (le palier tenu par la
+# référence le 19/11 : mps-runner, plafond-mps, atelier ×N), même graine par défaut, même trafic (trafic.json) :
+#   1. SGLang v0.5.23 comme moteur, même modèle fusionné, FP8 en ligne, MTP 3 (NEXTN promu FROZEN_KV_MTP avec la même
+#      tête google/gemma-4-26B-A4B-it-assistant épinglée), même rejeu en jetons, même contrôle du texte bloquant ;
+#   2. le 4 bits W4A16 (GPTQ, groupes de 32, calibré sur le développement : installer.sh, quantifier.py), deux puis
+#      trois instances sous MPS, MTP 3 ; repli MTP_K=0 ajouté d'office si le contrôle du texte casse (balayer.py,
+#      ajouter_sans_mtp, borné par X30_REPLI_MAX_ESSAIS=3).
+# Juste après le témoin d'ouverture, deux paires A/A de la référence à 615/min (aa_ouverture : chaque passage sur un
+# service neuf, une graine par paire, même trafic vérifié ; charge.x30.effet_ordre) : l'effet d'ordre du 19/11 a-t-il
+# disparu avec les corrections de de9a776 (état de départ, redémarrage après saturation) ?
+# La recherche du plafond (× 1,15 puis bissection à 3 %, départ 615) n'est jouée que pour un levier qui a tenu 535 AVEC
+# de la marge (si_marge : tour p95 ≤ 6,0 s et premier token p99 ≤ 1,2 s, charge.x30.marge_suffisante, écrit avant).
+# Les jetons par ms de calcul de SGLang ne sont pas mesurés (pas de crochets par pas comme sur vLLM) : SGLang et vLLM se
+# comparent sur le plafond, le tour p95 et le premier token p99 seulement (l'atelier du 19/11 : le plafond seul tranche).
+# Lancer avec la chauffe fixe du 19/11 (X30_MOTEUR_CHAUFFE_S=240, même trafic que la référence de ce jour), soit un essai
+# de ≈ 8 min (EST_ESSAI_MIN=9 pour les gardes de temps du balayage), X30_ABAB_MAX=0, ROBOTS_PLAFOND_USD=0.
+#
+# Ordre d'exécution et coût, à 1,75 $/h (0,029 $/min) ; « au pire » entre crochets :
+#   0. location, image, poids, tête MTP, fusion, outils ; venv SGLang en parallèle (≤ 25 min) ....... 40 min   1,17 $
+#   1. témoin d'ouverture : sw-reference à 535, graine du témoin (service 8 min, essai 8) ............. 16 min   0,47 $
+#   2. paires A/A d'ouverture : sw-reference à 615, 2 paires, 4 passages (service 8, essai 8 chacun) .. 64 min   1,87 $
+#      leur reprise, seulement si elles sont incomplètes ou inexploitables (sinon séance indécise) ....... [64] 0 min [1,87] 0 $
+#   3. sw-reference à 535 : la référence de la séance et la base confirmée (relancée si le dernier
+#      passage A/A a saturé) .................................................................. [16] 8 min [0,47] 0,23 $
+#   4. sw-sg-fp8x1 : SGLang, une instance, à 535 (chargement BF16 puis FP8, graphes de la cible et du
+#      brouillon ≈ 12 min, essai 8) ............................................................... 20 min   0,58 $
+#   5. sw-sg-fp8x2-mps : refusée AVANT démarrage par la place (le FP8 en ligne de SGLang charge d'abord
+#      48 Gio de BF16 ; il n'en reste que 42 pour la seconde instance) : sautée proprement ...............  1 min   0,03 $
+#   6. sw-sg-fp8x1-plafond (si_marge sw-sg-fp8x1) : relance 12 min, 3 essais au plus ................. 36 min   1,05 $
+#   7. la quantification W4A16 (bash pod/atelier/installer.sh : ≤ 120 min, attendu 45 à 90) ........ [120] 60 min [3,50] 1,75 $
+#   8. sw-w4x2-mps à 535 (service 8, essai 8) ......................................................... 16 min   0,47 $
+#   9. sw-w4x3-mps à 535 (service 10, essai 8) ........................................................ 18 min   0,53 $
+#      replis sans MTP, seulement si le texte casse avec MTP (2 × (service 8 + 3 essais)) ............ [64] 0 min [1,87] 0 $
+#  10. sw-w4x2-mps-plafond (si_marge sw-w4x2-mps) : relance 8, 3 essais au plus ...................... 32 min   0,93 $
+#  11. sw-w4x3-mps-plafond (si_marge sw-w4x3-mps) : relance 10, 3 essais au plus ..................... 34 min   0,99 $
+#  12. témoin de clôture (tourner --cloture : réservé par balayer.py, joué en dernier) ................. 16 min   0,47 $
+#  13. tableau, fermeture, archive, copie vérifiée, destruction ........................................ 20 min   0,58 $
+#  Location attendue ≈ 6 h 21 ≈ 11,1 $ ; au pire ≈ 9 h 37 ≈ 16,8 $ (coupée par l'échéance). Réserve déduite à la location : trafic ≈ 0,4 $, disque
+#  arrêté 48 h ≈ 1,6 $, robots 1,5 $ (non dépensés : aucune qualité au calme ici). Plafond mécanique 15 $ : la location
+#  s'arrête à ≈ 11,5 $ (échéance absolue, ≈ 6 h 34) : l'attendu y tient de justesse ; une quantification de plus de
+#  ≈ 75 min, ou les replis, ou la reprise des A/A, et les plafonds du 4 bits
+#  ne sont pas joués (balayer.py refuse ce qui ne finirait pas, le témoin de clôture gardé) ; rien ne dépasse 15 $.
+#  Aucun A/B/B/A (X30_ABAB_MAX=0, ≈ 2,3 $ chacun) : un levier au-dessus de 615 reste un meilleur provisoire, à confirmer
+#  dans une séance à part.
+nom: atelier-sglang-w4
+mode: moteur
+depart: 535
+temoin: {config: sw-reference, debit: 535, reference: {tokens_par_ms: 107.0, tour_p95_s: 4.77, premier_token_p99_s: 0.44}}
+aa_ouverture: {config: sw-reference, debit: 615, paires: 2}
+configs:
+  # la référence vLLM (deux FP8 sous MPS, ancien runner, MTP 3, MNS 64, MBT 4096) : témoin, paires A/A et base de la séance
+  - {NOM: sw-reference, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # SGLang : une instance sur toute la carte (part 0,94, cache ≈ 40 Gio), sans cache hiérarchique (non vérifié avec le MTP
+  # gelé et l'attention à fenêtre du Gemma 4), MNS 64 (sinon 48 d'office avec le MTP), MBT 4096 en préremplissage par morceaux
+  - {NOM: sw-sg-fp8x1, MOTEUR: sglang, N_INSTANCES: 1, MPS: 0, POIDS: fp8, MTP_K: 3, HOTE_GIO_TOTAL: 0,
+     depart: 535, max_essais: 1}
+  # SGLang, deux instances sous MPS : refusée par la place tant qu'il n'y a pas de FP8 sérialisé (dit, coût nul)
+  - {NOM: sw-sg-fp8x2-mps, MOTEUR: sglang, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, HOTE_GIO_TOTAL: 0,
+     depart: 535, max_essais: 1}
+  # le 4 bits : joué quand la quantification est faite (installer.sh), refusé si elle est déclarée indisponible
+  - {NOM: sw-w4x2-mps, N_INSTANCES: 2, MPS: 1, POIDS: w4a16, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  - {NOM: sw-w4x3-mps, N_INSTANCES: 3, MPS: 1, POIDS: w4a16, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # les plafonds, seulement pour un levier qui tient 535 avec de la marge. Celui de SGLang est joué AVANT la quantification
+  # (le balayage passe les configurations 4 bits qui l'attendent) : même coût total, la carte ne reste jamais vide
+  - {NOM: sw-sg-fp8x1-plafond, MOTEUR: sglang, N_INSTANCES: 1, MPS: 0, POIDS: fp8, MTP_K: 3, HOTE_GIO_TOTAL: 0,
+     depart: 615, max_essais: 3, si_marge: sw-sg-fp8x1}
+  - {NOM: sw-w4x2-mps-plafond, N_INSTANCES: 2, MPS: 1, POIDS: w4a16, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 615, max_essais: 3, si_marge: sw-w4x2-mps}
+  - {NOM: sw-w4x3-mps-plafond, N_INSTANCES: 3, MPS: 1, POIDS: w4a16, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 615, max_essais: 3, si_marge: sw-w4x3-mps}

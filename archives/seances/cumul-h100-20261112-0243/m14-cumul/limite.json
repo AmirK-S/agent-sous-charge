@@ -1,0 +1,36 @@
+{
+ "points_clients_h_tour_p95_s": [
+  [
+   11820.0,
+   8.295
+  ]
+ ],
+ "limite_tour_p95_10s": {
+  "limite": null,
+  "methode": "aucun palier validé"
+ },
+ "limite_tous_paliers": {
+  "limite": null,
+  "methode": "au-delà du plus haut débit mesuré (11820.0)"
+ },
+ "paliers": [
+  {
+   "debit_h": 11820.0,
+   "clients": 1951,
+   "valide": false,
+   "tour_p95_s": 8.295,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": false,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  }
+ ]
+}

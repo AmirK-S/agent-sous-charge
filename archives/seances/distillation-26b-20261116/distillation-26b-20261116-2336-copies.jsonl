@@ -1,0 +1,12 @@
+{"fichiers": 10, "octets": 3891, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-16T23:42:21"}
+{"fichiers": 10, "octets": 3891, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-16T23:47:40"}
+{"fichiers": 10, "octets": 3891, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-16T23:52:58"}
+{"fichiers": 10, "octets": 3891, "manquants": [], "differents": [], "identique": true, "duree_s": 2.7, "heure": "2026-11-16T23:58:16"}
+{"fichiers": 17, "octets": 66215, "manquants": [], "differents": [], "identique": true, "duree_s": 4.4, "heure": "2026-11-17T00:03:36"}
+{"fichiers": 26, "octets": 2973194, "manquants": [], "differents": ["m1-g31/qualite/journal.jsonl", "m1-g31/qualite/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 3.9, "heure": "2026-11-17T00:08:54"}
+{"fichiers": 31, "octets": 10236118, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.0, "heure": "2026-11-17T00:14:13"}
+{"fichiers": 31, "octets": 19503944, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.8, "heure": "2026-11-17T00:19:32"}
+{"fichiers": 34, "octets": 28895565, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 6.3, "heure": "2026-11-17T00:24:51"}
+{"fichiers": 34, "octets": 38133355, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 8.2, "heure": "2026-11-17T00:30:12"}
+{"fichiers": 51, "octets": 152010611, "manquants": [], "differents": [], "identique": true, "duree_s": 12.0, "heure": "2026-11-17T00:34:36"}
+{"fichiers": 51, "octets": 152010611, "manquants": [], "differents": [], "identique": true, "duree_s": 3.8, "heure": "2026-11-17T00:34:44"}

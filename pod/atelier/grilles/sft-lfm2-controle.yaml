@@ -1,0 +1,22 @@
+# Location 1 du plan du 22/11, phase 2 : le CONTRÔLE TECHNIQUE de LFM2-8B-A1B brut (page : pod/page-depense-sft-lfm2.md ;
+# enchaînement : pod/atelier/sft-lfm2.sh). Diagnostic seulement, aucune porte éliminatoire sur la vitesse
+# (banc/relecture-plan-sol-22-11.md § 2) : un LFM2 brut lent avec suffix ne condamne pas le LFM2 entraîné.
+# Ce que la grille tranche :
+#   - le témoin SANS spéculation, avec le routeur multi-processus (ROUTEUR_PROCESSUS, 6 par défaut : mesures/routeur-local-21-11.md),
+#     sinon le gain du routeur et celui de suffix ne se séparent pas ;
+#   - suffix à k = 4 (SUFFIX_K, charge.x30.spec_suffix ; k ≤ 6 : banc/speculation-lfm2-22-11.md § 1.2) : démarrage, justesse
+#     (le contrôle du texte de servir.sh, bloquant, sur CHAQUE instance : quatre réponses connues, une à une puis ensemble),
+#     acceptation, jetons par pas et débit, relevés par charge.sft_lfm2 bilan sur la FENÊTRE seulement (relevés /metrics du
+#     routeur au début et à la fin de la fenêtre), après une chauffe d'au moins 300 s (X30_MOTEUR_CHAUFFE_S=300 pour toute la
+#     séance, témoin compris : le retard de chauffe de suffix par instance, banc/suffix-par-moteur-22-11.md).
+# Configuration de l'essai LFM2 du 21/11 (3 × MNS 96, graphes jusqu'à 512, ancien runner sous MPS, BF16, sans hôte) ; un essai
+# à 963/min chacun, rejoué une fois s'il est ambigu (decisif) ; les deux sont joués, quoi qu'il arrive au premier.
+# suffix attend arctic-inference (pod/atelier/sft-lfm2.sh, en fond ; prerequis : suffix.fait ou suffix.incompatible).
+nom: sft-lfm2-controle
+mode: moteur
+attendre_prerequis: true
+configs:
+  - {NOM: s2-lfm2-x3-brut, MODELE: lfm2-8b-a1b, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, essai_min: 19}
+  - {NOM: s2-lfm2-x3-suffix4, MODELE: lfm2-8b-a1b, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, SUFFIX_K: 4, RETENTION: 0,
+     HOTE_GIO_TOTAL: 0, MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, essai_min: 19}

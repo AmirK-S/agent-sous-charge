@@ -1,0 +1,195 @@
+{
+ "journal": "/workspace/seance/temoin/p272/journal.jsonl",
+ "seance": {
+  "debut_mur": 1794891291.668167,
+  "graine": 7301117,
+  "empreinte": null,
+  "banc": {
+   "nom": "aucun (rejeu sans robots)",
+   "variante": []
+  },
+  "robot": {
+   "type": "rejeu",
+   "enregistrement": "/workspace/seance/rejeu/conversations.jsonl",
+   "empreinte": "da184db34a86cea7",
+   "conversations": 400,
+   "appels": 2609,
+   "prefixe_commun": 6123,
+   "prompt_moyen": 6854.1,
+   "generes_moyen": 67.6,
+   "gabarit_sha256": "c86277cb70c34ab61aa7d17619cd227961e130a310dc70d57fff97055ff0a20b",
+   "mots": "/workspace/seance/rejeu/journal-enregistrement.jsonl",
+   "latences_robot": 1782,
+   "latence_mediane_s": 1.322,
+   "sel_chiffres": [
+    236771,
+    236770,
+    236778,
+    236800,
+    236812,
+    236810,
+    236825,
+    236832,
+    236828,
+    236819
+   ],
+   "sel_base": 7139058,
+   "sel_longueur": 7,
+   "priorite": false,
+   "delai_outil_s": 0.3,
+   "melange": null
+  },
+  "depot": ""
+ },
+ "paliers": [
+  {
+   "palier": 0,
+   "debit_par_min": 272.0,
+   "debit_par_heure": 15720.0,
+   "fenetre": [
+    122.3167,
+    422.3175
+   ],
+   "chauffe_s": 120.1,
+   "clients": 1310,
+   "clients_par_heure_prevue": 1310,
+   "accord_fenetre": true,
+   "resultats": {
+    "finie": 1195,
+    "non_finie": 115
+   },
+   "finies": 1195,
+   "reussies": 0,
+   "graves": 0,
+   "pannes": {
+    "nombre": 115,
+    "taux": 0.0878,
+    "fourchette_95": [
+     0.073,
+     0.1044
+    ],
+    "note": "règle à compter sur les deux séances réunies (I2)"
+   },
+   "instrument": 0,
+   "tours": {
+    "nombre": 4306,
+    "p50_s": 1.67,
+    "p95_s": 5.097,
+    "max_s": 7.042,
+    "raccroches": 0
+   },
+   "premier_token": {
+    "appels": 8219,
+    "depassements": 0,
+    "toleres": 61,
+    "appels_minimum": 459,
+    "p99_observe_s": 0.619,
+    "p50_s": 0.202
+   },
+   "temps_par_token": {
+    "moyenne_s": 0.0111,
+    "p99_s": 0.0181,
+    "note": "diagnostic (M2)"
+   },
+   "appels_par_tour": {
+    "1": 1840,
+    "2": 1313,
+    "3": 884,
+    "4": 251,
+    "5": 18
+   },
+   "derive": {
+    "tour_p95_s": {
+     "moitie_1": 4.965,
+     "moitie_2": 5.157,
+     "borne": 5.958,
+     "tenu": true
+    },
+    "attente": {
+     "moitie_1": 1.087,
+     "moitie_2": 1.08,
+     "borne": 2.087,
+     "tenu": true
+    },
+    "kv": {
+     "moitie_1": 0.197,
+     "moitie_2": 0.227,
+     "borne": 0.237,
+     "tenu": true
+    },
+    "age_attente_s": {
+     "moitie_1": 0.212,
+     "moitie_2": 0.235,
+     "borne": 0.462,
+     "tenu": true
+    }
+   },
+   "carte": {
+    "frequence_chauffe": 1980.0,
+    "frequence_fenetre": 1980.0,
+    "baisse_frequence": 0.0,
+    "bridage_vu": "0x0",
+    "ralentissements": {},
+    "temperature_max_c": 52.0,
+    "releves_fenetre": 300,
+    "simulee": false
+   },
+   "generateur": {
+    "retard_envoi_p99_s": 0.0115,
+    "retard_envoi_max_s": 0.6799,
+    "mesures": 12650,
+    "robot_en_retard": 0,
+    "robots_a_l_heure": {
+     "premiers_tours": 1304,
+     "en_retard": 0,
+     "part": 0.0,
+     "max_s": 0.0,
+     "somme_s": 0,
+     "effet": 0.0,
+     "sans_objet_rejeu": true
+    },
+    "cpu_generateur_moyen": 31.5,
+    "cpu_generateur_max": 177.8,
+    "retard_boucle_p99_s": 0.2488,
+    "cpu_modele_moyen": 89.4
+   },
+   "orphelines": {
+    "exces_consecutifs_max": 1,
+    "secondes_avec_exces": 25
+   },
+   "little": {
+    "L_mesure": 585.15,
+    "lambda_W": 587.28,
+    "ecart": -0.004
+   },
+   "cache": {
+    "tokens_prefixe_partage": 6112,
+    "premiers_appels": 1310,
+    "part_au_dela_du_prefixe": 0.0
+   },
+   "file_lot": {
+    "file_moyenne": 1.08,
+    "lot_moyen": 21.37
+   },
+   "tokens": {
+    "entree_moy": 6824.3,
+    "cache_moy": 6665.2,
+    "generes_moy": 67.0
+   },
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": false,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   },
+   "valide": false,
+   "a_rejouer": false
+  }
+ ]
+}

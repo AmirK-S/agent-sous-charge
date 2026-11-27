@@ -1,0 +1,8 @@
+# Atelier ×N (19/11) : xn-mbt8192 a tenu 615, saturé 707 deux fois, puis saturé 659 SUR LE MÊME SERVICE, juste après ces
+# saturations (le motif de contamination de plafond-mps). Même configuration, autre NOM : un service NEUF, 659 une fois.
+nom: atelier-xn-plafond-frais
+mode: moteur
+depart: 659
+configs:
+  - {NOM: xn-mbt8192-f, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MBT: 8192, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 659, max_essais: 1}

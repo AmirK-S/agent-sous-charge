@@ -1,0 +1,1 @@
+--script pod/campagne-h100.sh --nom campagne-h100-20261116-1350-a --periode 300 --loueur vast --id 60925875 --hote root@[IP] --port-ssh 46267 --cle ~/.ssh/runpod_ed25519 --envoyer ~/.cache/agent-sous-charge/graines/officielle.json=graines/officielle.json --env ORDRE=reference\,finale\ CAPACITE_MESURER=1\ DEBITS_FINALE=grille:174\,185\,195\,205\,215\,226\,236 

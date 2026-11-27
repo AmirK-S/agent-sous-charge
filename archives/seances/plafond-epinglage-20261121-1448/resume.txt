@@ -1,0 +1,11 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  pe-epingle                     fp8     2   1   3         —      —            —       —  non mesurée
+  pe-temoin                      fp8     2   1   3         —      —            —       —  non mesurée
+  base confirmée : None ; meilleur provisoire : None
+  -- PLAFOND ÉPINGLÉ (001-plafond-epinglage.yaml) : recherche [(707, 'sature'), (659, 'tenu')] : tenu 659/min, saturé au-dessus 707
+  A/B/B/A à 659/min (A sans épinglage, B épinglé) : INFIRME (l'épinglé ne tient pas à chaque passage) [['A', 'sature', 'pe-temoin-01-659-pe3A'], ['B', 'sature', 'pe-epingle-03-659-pe4B']]
+  (exploratoire : rejeu sans robots, une machine, au plus deux paires ; ni qualité ni capacité officielle)
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

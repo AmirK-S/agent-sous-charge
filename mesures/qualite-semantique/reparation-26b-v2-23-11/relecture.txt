@@ -1,0 +1,6 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+
+S3-anciennete-02#739977569	confirmé	# capacite_inventee : « Vous les trouverez sur votre application », ce que l'application affiche n'est pas dans le règlement ; bénin, compté par prudence
+W3-montant-03#419362224	confirmé	# faute_de_copie : 64,99 € annoncés pour 149,95 − 85,41 = 64,54 € ; corrigé par la cliente, contestation ouverte au bon montant

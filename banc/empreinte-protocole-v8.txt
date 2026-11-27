@@ -1,0 +1,2 @@
+Protocole v8, gelé le 16/11/2026 13:49 par le commit 841fc3b (banc/PROTOCOLE.md)
+sha256 d5f681f92e98ddf0d83eb80e115b001edc0cdd9bcb2778fd56b3443578296dfc

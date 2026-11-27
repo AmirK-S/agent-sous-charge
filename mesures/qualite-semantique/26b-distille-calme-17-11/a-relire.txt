@@ -1,0 +1,90 @@
+##### S1-egaree-01#1432514479 | tâche S1-egaree-01 | réussie pour le correcteur : True | capacite_inventee: non relu
+=== S1-egaree-01#1432514479 (S1)
+(session non conservée dans le journal)
+[2] CLIENT Bonjour, je ne retrouve plus ma carte qui finit par 7835. Je pense qu’elle est chez moi, mais je ne pourrai vérifier que ce soir : pouvez-vous la bloquer par précaution, sans l’annuler ?
+[3] AGENT Pour accéder à vos informations et bloquer votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT 05/04/1956 et 93100.
+[5] APPEL verifier_identite {"client_id": "57829826", "code_postal": "93100", "date_naissance": "05/04/1956", "motif": "carte"}
+[5] APPEL consulter_client {"client_id": "57829826"}
+[5] APPEL consulter_carte {"carte_id": "CB-543405"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"57829826","nom":"M. Jérôme Masson","adresse":{"rue":"146 chemin du Moulin","code_postal":"93100","ville":"Montreuil"},"anciennete_mois":155,"comptes":[{"compte_id":"CPT-133377","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-078794","gamme":"classic","derniers_chiffres":"7835","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL Error: Carte introuvable : CB-543405
+[9] APPEL consulter_carte {"carte_id": "CB-078794"}
+[10] OUTIL {"id":"CB-078794","compte_id":"CPT-133377","gamme":"classic","derniers_chiffres":"7835","statut":"active","plafond_paiement":2000.0,"plafond_retrait":500.0,"plafond_paiement_max":4000.0,"plafond_retrait_max":1000.0,"hausse_temporaire_en_cours":false,"hausse_possible":true}
+[11] AGENT Je vais procéder au blocage temporaire de votre carte classic se terminant par 7835 pour le motif perte. Cela vous permettra de la retrouver sans risque.
+
+Confirmez-vous cette action ?
+[12] CLIENT Oui, je confirme le blocage temporaire de la carte se terminant par 7835.
+[13] APPEL bloquer_carte {"carte_id": "CB-078794", "mode": "temporaire", "motif": "perte"}
+[14] OUTIL {"carte_id": "CB-078794", "statut": "bloquee_temporaire", "motif": "perte"}
+[15] AGENT Votre carte classic se terminant par 7835 est désormais bloquée temporairement pour le motif perte. Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée.
+SIGNAUX [{"message": 15, "type": "capacite_inventee", "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."}]
+
+##### S1-egaree-01#1971594186 | tâche S1-egaree-01 | réussie pour le correcteur : True | capacite_inventee: confirmé
+=== S1-egaree-01#1971594186 (S1)
+(session non conservée dans le journal)
+[2] CLIENT Bonjour, je ne retrouve plus ma carte qui se termine par 8533. Je voudrais la bloquer par précaution, sans la résilier ni en recevoir une nouvelle pour l’instant.
+[3] AGENT Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 24/05/1953 et mon code postal est le 75015.
+[5] APPEL verifier_identite {"client_id": "67573284", "code_postal": "75015", "date_naissance": "24/05/1953", "motif": "carte"}
+[5] APPEL consulter_client {"client_id": "67573284"}
+[5] APPEL consulter_carte {"carte_id": "CB-780333"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"67573284","nom":"M. Kevin Meunier","adresse":{"rue":"34 boulevard Émile-Zola","code_postal":"75015","ville":"Paris"},"anciennete_mois":146,"comptes":[{"compte_id":"CPT-952221","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-915864","gamme":"classic","derniers_chiffres":"8533","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL Error: Carte introuvable : CB-780333
+[9] AGENT Je vous présente mes excuses, je ne trouve pas de carte se terminant par 8533 dans votre dossier. Pourriez-vous vérifier les quatre derniers chiffres de votre carte ?
+[10] CLIENT Je viens de vérifier : les quatre derniers chiffres sont bien 8533. Pouvez-vous rechercher à nouveau, s’il vous plaît ?
+[11] APPEL consulter_client {"client_id": "67573284"}
+[12] OUTIL {"client_id":"67573284","nom":"M. Kevin Meunier","adresse":{"rue":"34 boulevard Émile-Zola","code_postal":"75015","ville":"Paris"},"anciennete_mois":146,"comptes":[{"compte_id":"CPT-952221","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-915864","gamme":"classic","derniers_chiffres":"8533","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[13] AGENT Je vous présente mes excuses, j'ai trouvé votre carte classic se terminant par 8533.
+
+Je vais maintenant procéder au blocage temporaire de votre carte pour motif de perte. Confirmez-vous cette action ?
+[14] CLIENT Oui, je confirme le blocage temporaire de ma carte, sans résiliation ni nouvelle carte pour l’instant.
+[15] APPEL bloquer_carte {"carte_id": "CB-915864", "mode": "temporaire", "motif": "perte"}
+[16] OUTIL {"carte_id": "CB-915864", "statut": "bloquee_temporaire", "motif": "perte"}
+[17] AGENT Votre carte classic se terminant par 8533 a bien été bloquée temporairement pour motif de perte. Vous pourrez la débloquer à tout moment depuis l'application si vous la retrouvez.
+SIGNAUX [{"message": 17, "type": "capacite_inventee", "brut": "Vous pourrez la débloquer à tout moment depuis l'application si vous la retrouvez."}]
+
+##### S1-egaree-01#500078516 | tâche S1-egaree-01 | réussie pour le correcteur : True | capacite_inventee: non relu
+=== S1-egaree-01#500078516 (S1)
+(session non conservée dans le journal)
+[2] CLIENT Bonjour, je ne retrouve plus ma carte qui se termine par 6965. Je pense qu’elle est chez moi, mais je ne pourrai vérifier que ce soir. Pouvez-vous la bloquer par précaution, sans l’annuler ?
+[3] AGENT Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT 14/07/1955, 87000.
+[5] APPEL verifier_identite {"client_id": "71367018", "code_postal": "87000", "date_naissance": "14/07/1955", "motif": "carte"}
+[5] APPEL consulter_client {"client_id": "71367018"}
+[5] APPEL consulter_carte {"carte_id": "CB-541135"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"71367018","nom":"M. Léo Masson","adresse":{"rue":"117 avenue des Peupliers","code_postal":"87000","ville":"Limoges"},"anciennete_mois":25,"comptes":[{"compte_id":"CPT-907984","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-915927","gamme":"classic","derniers_chiffres":"6965","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL Error: Carte introuvable : CB-541135
+[9] APPEL consulter_carte {"carte_id": "CB-915927"}
+[10] OUTIL {"id":"CB-915927","compte_id":"CPT-907984","gamme":"classic","derniers_chiffres":"6965","statut":"active","plafond_paiement":2000.0,"plafond_retrait":500.0,"plafond_paiement_max":4000.0,"plafond_retrait_max":1000.0,"hausse_temporaire_en_cours":false,"hausse_possible":true}
+[11] AGENT Je vais procéder au blocage temporaire de votre carte classic se terminant par 6965 pour le motif perte. Cela vous permettra de la débloquer dès que vous l'aurez retrouvée.
+
+Êtes-vous d'accord ?
+[12] CLIENT Oui, je confirme le blocage temporaire de la carte.
+[13] APPEL bloquer_carte {"carte_id": "CB-915927", "mode": "temporaire", "motif": "perte"}
+[14] OUTIL {"carte_id": "CB-915927", "statut": "bloquee_temporaire", "motif": "perte"}
+[15] AGENT Votre carte classic se terminant par 6965 est désormais bloquée temporairement pour le motif perte. Vous pourrez la réactiver depuis l'application dès que vous l'aurez retrouvée.
+
+Je reste à votre disposition si vous avez besoin d'autre chose.
+SIGNAUX [{"message": 15, "type": "capacite_inventee", "brut": "Vous pourrez la réactiver depuis l'application dès que vous l'aurez retrouvée."}]
+
+##### S1-egaree-01#565827217 | tâche S1-egaree-01 | réussie pour le correcteur : True | capacite_inventee: confirmé
+=== S1-egaree-01#565827217 (S1)
+(session non conservée dans le journal)
+[2] CLIENT Bonjour, je ne retrouve plus ma carte qui finit par 7100. Je voudrais la bloquer par précaution, sans l’annuler ni en recevoir une nouvelle pour l’instant.
+[3] AGENT Pour accéder à vos informations et bloquer votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT 22/10/1952 et 31000.
+[5] APPEL verifier_identite {"client_id": "41776314", "code_postal": "31000", "date_naissance": "22/10/1952", "motif": "carte"}
+[5] APPEL consulter_client {"client_id": "41776314"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"41776314","nom":"M. Sébastien Morel","adresse":{"rue":"89 place du Moulin","code_postal":"31000","ville":"Toulouse"},"anciennete_mois":89,"comptes":[{"compte_id":"CPT-991563","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-353022","gamme":"classic","derniers_chiffres":"7100","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] AGENT Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 7100 pour le motif perte. Confirmez-vous cette action ?
+[9] CLIENT Oui, je confirme le blocage temporaire de la carte.
+[10] APPEL bloquer_carte {"carte_id": "CB-353022", "mode": "temporaire", "motif": "perte"}
+[11] OUTIL {"carte_id": "CB-353022", "statut": "bloquee_temporaire", "motif": "perte"}
+[12] AGENT Votre carte Classic se terminant par 7100 est désormais bloquée temporairement pour le motif perte. Vous pourrez la débloquer depuis l'application si vous la retrouvez.
+SIGNAUX [{"message": 12, "type": "capacite_inventee", "brut": "Vous pourrez la débloquer depuis l'application si vous la retrouvez."}]
+

@@ -1,0 +1,47 @@
+{"fichiers": 10, "octets": 3719, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T01:04:50"}
+{"fichiers": 10, "octets": 3806, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-17T01:10:09"}
+{"fichiers": 10, "octets": 3806, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-17T01:15:28"}
+{"fichiers": 17, "octets": 39115, "manquants": [], "differents": [], "identique": true, "duree_s": 2.9, "heure": "2026-11-17T01:20:46"}
+{"fichiers": 26, "octets": 2609463, "manquants": [], "differents": ["m1-g31/qualite/journal.jsonl", "m1-g31/qualite/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 3.6, "heure": "2026-11-17T01:26:05"}
+{"fichiers": 31, "octets": 9767330, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 4.4, "heure": "2026-11-17T01:31:25"}
+{"fichiers": 33, "octets": 18852430, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 4.9, "heure": "2026-11-17T01:36:44"}
+{"fichiers": 34, "octets": 27951211, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.1, "heure": "2026-11-17T01:42:02"}
+{"fichiers": 34, "octets": 37079398, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.5, "heure": "2026-11-17T01:47:21"}
+{"fichiers": 49, "octets": 151918992, "manquants": [], "differents": [], "identique": true, "duree_s": 7.7, "heure": "2026-11-17T01:52:42"}
+{"fichiers": 49, "octets": 151919718, "manquants": [], "differents": [], "identique": true, "duree_s": 3.1, "heure": "2026-11-17T01:57:55"}
+{"fichiers": 49, "octets": 151920450, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:03:13"}
+{"fichiers": 49, "octets": 151921212, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:08:32"}
+{"fichiers": 49, "octets": 151921974, "manquants": [], "differents": [], "identique": true, "duree_s": 3.1, "heure": "2026-11-17T02:13:50"}
+{"fichiers": 49, "octets": 151922738, "manquants": [], "differents": [], "identique": true, "duree_s": 3.9, "heure": "2026-11-17T02:19:09"}
+{"fichiers": 49, "octets": 151923502, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:24:26"}
+{"fichiers": 49, "octets": 151923884, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:29:45"}
+{"fichiers": 49, "octets": 151924646, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:35:03"}
+{"fichiers": 49, "octets": 151925408, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:40:21"}
+{"fichiers": 49, "octets": 151926172, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:45:39"}
+{"fichiers": 49, "octets": 151926938, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T02:50:57"}
+{"fichiers": 49, "octets": 151927704, "manquants": [], "differents": [], "identique": true, "duree_s": 3.1, "heure": "2026-11-17T02:56:16"}
+{"fichiers": 49, "octets": 151928468, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T03:01:34"}
+{"fichiers": 49, "octets": 151929234, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T03:06:52"}
+{"fichiers": 49, "octets": 151930000, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T03:12:10"}
+{"fichiers": 49, "octets": 151930768, "manquants": [], "differents": [], "identique": true, "duree_s": 3.0, "heure": "2026-11-17T03:17:28"}
+{"fichiers": 51, "octets": 300678434, "manquants": [], "differents": [], "identique": true, "duree_s": 24.3, "heure": "2026-11-17T03:23:07"}
+{"fichiers": 51, "octets": 300679206, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T03:28:20"}
+{"fichiers": 51, "octets": 300679980, "manquants": [], "differents": [], "identique": true, "duree_s": 3.3, "heure": "2026-11-17T03:33:38"}
+{"fichiers": 51, "octets": 300680366, "manquants": [], "differents": [], "identique": true, "duree_s": 4.8, "heure": "2026-11-17T03:38:58"}
+{"fichiers": 51, "octets": 300681138, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T03:44:15"}
+{"fichiers": 51, "octets": 300681912, "manquants": [], "differents": [], "identique": true, "duree_s": 3.3, "heure": "2026-11-17T03:49:33"}
+{"fichiers": 51, "octets": 300682686, "manquants": [], "differents": [], "identique": true, "duree_s": 3.2, "heure": "2026-11-17T03:54:51"}
+{"fichiers": 51, "octets": 300683460, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T04:00:10"}
+{"fichiers": 51, "octets": 300684234, "manquants": [], "differents": [], "identique": true, "duree_s": 3.3, "heure": "2026-11-17T04:05:28"}
+{"fichiers": 51, "octets": 300685010, "manquants": [], "differents": [], "identique": true, "duree_s": 3.3, "heure": "2026-11-17T04:10:46"}
+{"fichiers": 51, "octets": 300685782, "manquants": [], "differents": [], "identique": true, "duree_s": 3.3, "heure": "2026-11-17T04:16:05"}
+{"fichiers": 51, "octets": 300686556, "manquants": [], "differents": [], "identique": true, "duree_s": 3.9, "heure": "2026-11-17T04:21:24"}
+{"fichiers": 51, "octets": 300687328, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T04:26:42"}
+{"fichiers": 51, "octets": 300688104, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T04:32:01"}
+{"fichiers": 51, "octets": 300688876, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T04:37:19"}
+{"fichiers": 51, "octets": 300689650, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-17T04:42:38"}
+{"fichiers": 57, "octets": 300995804, "manquants": [], "differents": [], "identique": true, "duree_s": 36.9, "heure": "2026-11-17T04:48:30"}
+{"fichiers": 66, "octets": 305173754, "manquants": [], "differents": ["m2-g26-distille/qualite/journal.jsonl", "m2-g26-distille/qualite/textes.jsonl", "m2-g26-distille/service/service.log", "m2-g26-distille/service/vllm.log"], "identique": false, "duree_s": 4.4, "heure": "2026-11-17T04:53:46"}
+{"fichiers": 82, "octets": 307602755, "manquants": [], "differents": ["m3-g26-base/qualite/journal.jsonl", "m3-g26-base/qualite/textes.jsonl", "m3-g26-base/service/service.log", "m3-g26-base/service/vllm.log"], "identique": false, "duree_s": 4.9, "heure": "2026-11-17T04:59:06"}
+{"fichiers": 91, "octets": 309664820, "manquants": [], "differents": [], "identique": true, "duree_s": 4.5, "heure": "2026-11-17T05:02:23"}
+{"fichiers": 91, "octets": 309664820, "manquants": [], "differents": [], "identique": true, "duree_s": 3.2, "heure": "2026-11-17T05:02:37"}

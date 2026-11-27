@@ -1,0 +1,205 @@
+{
+ "journal": "/workspace/seance/atelier/essais/pe-epingle-02-659-pe2R/journal.jsonl",
+ "seance": {
+  "debut_mur": 1795272823.7920039,
+  "graine": 7310311,
+  "empreinte": null,
+  "banc": {
+   "nom": "aucun (rejeu sans robots)",
+   "variante": []
+  },
+  "robot": {
+   "type": "rejeu",
+   "enregistrement": "/workspace/rejeu/conversations.jsonl",
+   "empreinte": "da184db34a86cea7",
+   "conversations": 400,
+   "appels": 2609,
+   "prefixe_commun": 6123,
+   "prompt_moyen": 6854.1,
+   "generes_moyen": 67.6,
+   "gabarit_sha256": "c86277cb70c34ab61aa7d17619cd227961e130a310dc70d57fff97055ff0a20b",
+   "mots": "/workspace/rejeu/journal-enregistrement.jsonl",
+   "latences_robot": 1782,
+   "latence_mediane_s": 1.322,
+   "sel_chiffres": [
+    236771,
+    236770,
+    236778,
+    236800,
+    236812,
+    236810,
+    236825,
+    236832,
+    236828,
+    236819
+   ],
+   "sel_base": 4319744,
+   "sel_longueur": 7,
+   "priorite": false,
+   "delai_outil_s": 0.3,
+   "melange": null,
+   "generateur": {
+    "travailleurs": 4,
+    "pids": [
+     12240,
+     12241,
+     12242,
+     12243
+    ],
+    "boucle": "uvloop",
+    "gc_gele": 50097
+   }
+  },
+  "depot": ""
+ },
+ "paliers": [
+  {
+   "palier": 0,
+   "debit_par_min": 659.0,
+   "debit_par_heure": 38964.0,
+   "fenetre": [
+    365.1834,
+    665.1837
+   ],
+   "chauffe_s": 360.0,
+   "clients": 3247,
+   "clients_par_heure_prevue": 3247,
+   "accord_fenetre": true,
+   "resultats": {
+    "finie": 3247
+   },
+   "finies": 3247,
+   "reussies": 0,
+   "graves": 0,
+   "pannes": {
+    "nombre": 0,
+    "taux": 0.0,
+    "fourchette_95": [
+     0.0,
+     0.0011
+    ],
+    "note": "règle à compter sur les deux séances réunies (I2)"
+   },
+   "instrument": 0,
+   "tours": {
+    "nombre": 11168,
+    "p50_s": 1.925,
+    "p95_s": 6.063,
+    "max_s": 22.145,
+    "raccroches": 0
+   },
+   "premier_token": {
+    "appels": 21127,
+    "depassements": 139,
+    "toleres": 177,
+    "appels_minimum": 459,
+    "p99_observe_s": 1.052,
+    "p50_s": 0.276
+   },
+   "temps_par_token": {
+    "moyenne_s": 0.0126,
+    "p99_s": 0.0233,
+    "note": "diagnostic (M2)"
+   },
+   "appels_par_tour": {
+    "1": 4777,
+    "2": 3533,
+    "3": 2192,
+    "4": 622,
+    "5": 44
+   },
+   "derive": {
+    "tour_p95_s": {
+     "moitie_1": 6.156,
+     "moitie_2": 5.862,
+     "borne": 7.387,
+     "tenu": true
+    },
+    "attente": {
+     "moitie_1": 4.58,
+     "moitie_2": 3.727,
+     "borne": 5.58,
+     "tenu": true
+    },
+    "kv": {
+     "moitie_1": 0.599,
+     "moitie_2": 0.551,
+     "borne": 0.718,
+     "tenu": true
+    },
+    "age_attente_s": {
+     "moitie_1": 0.374,
+     "moitie_2": 0.336,
+     "borne": 0.624,
+     "tenu": true
+    }
+   },
+   "carte": {
+    "frequence_chauffe": 1973.3,
+    "frequence_fenetre": 1963.8,
+    "baisse_frequence": 0.0048,
+    "bridage_vu": "0x4",
+    "ralentissements": {},
+    "temperature_max_c": 60.0,
+    "releves_fenetre": 300,
+    "simulee": false
+   },
+   "generateur": {
+    "retard_envoi_p99_s": 0.0027,
+    "retard_envoi_max_s": 0.0612,
+    "mesures": 64655,
+    "robot_en_retard": 0,
+    "robots_a_l_heure": {
+     "premiers_tours": 3261,
+     "en_retard": 0,
+     "part": 0.0,
+     "max_s": 0.0,
+     "somme_s": 0,
+     "effet": 0.0,
+     "sans_objet_rejeu": true
+    },
+    "cpu_generateur_moyen": 67.6,
+    "cpu_generateur_max": 264.3,
+    "retard_boucle_p99_s": 0.001,
+    "cpu_modele_moyen": 153.9
+   },
+   "orphelines": {
+    "exces_consecutifs_max": 0,
+    "secondes_avec_exces": 0
+   },
+   "little": {
+    "L_mesure": 1536.59,
+    "lambda_W": 1519.32,
+    "ecart": 0.011
+   },
+   "cache": {
+    "tokens_prefixe_partage": 6112,
+    "premiers_appels": 3247,
+    "part_au_dela_du_prefixe": 0.0
+   },
+   "file_lot": {
+    "file_moyenne": 4.15,
+    "lot_moyen": 65.91
+   },
+   "tokens": {
+    "entree_moy": 6858.7,
+    "cache_moy": 6690.5,
+    "generes_moy": 67.4
+   },
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   },
+   "valide": true,
+   "a_rejouer": false
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+{"shm_libre_octets": 134217728000, "memoire_octets": 734469816320, "mode": "simple", "raison": "connecteur simple imposé (HOTE_CONNECTEUR=simple ; /dev/shm 125 Gio libres) : VLLM_USE_SIMPLE_KV_OFFLOAD=1", "hote_gio": 400}

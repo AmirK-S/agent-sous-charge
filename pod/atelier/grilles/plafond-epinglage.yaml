@@ -1,0 +1,50 @@
+# Le plafond de la base AVEC l'épinglage de la jonction, puis sa confirmation A/B/B/A contre la base sans épinglage
+# (préparée le 21/11/2026, rien de loué ; page de dépense : pod/page-depense-plafond-epinglage.md ; règles écrites avant :
+# charge/plafond_epinglage.py, tests : charge/tests/test_plafond_epinglage.py). Suite de mesures/porte0-epinglage-21-11.md :
+# à 615/min, les deux passages épinglés tiennent sans chute du cache (0 s contre 118, 60 et 68 s aux témoins) ; c'était un
+# criblage du mécanisme, pas une capacité.
+#
+# La base : deux instances FP8 sous MPS, ancien runner (VLLM_USE_V2_MODEL_RUNNER=0), MTP 3, MNS 64, MBT 4096, u 0,47 (les
+# réglages de epinglage-jonction.yaml, vérifiés égaux par le test). Deux bras qui ne diffèrent QUE par la jonction
+# (refusé sinon) : T = AGENT_JONCTION=6112 (compteurs seuls : la base sans épinglage), E = AGENT_EPINGLER_PREFIXE=6112.
+# Chaque passage (charge/jonction_essai.py, passage) : service neuf, chauffe connue, contrôle STRICT des deux moteurs avant
+# l'essai (pids lus dans les journaux, vivants, relevés récents, préfixe bancaire du rejeu ; E : 511 blocs 64 × 5 + 191,
+# acquisition confirmée ; T : rien d'épinglé) et après (relevé postérieur à la fenêtre, E acquis avant la fenêtre, pertes
+# de jonction ≤ 1 % des requêtes au préfixe) ; chauffe 360 s fixe, fenêtre 300 s (posées par le code, reprise comprise).
+# AUCUNE condition « si_tient » : l'ordre suit des règles écrites avant (le code les refuse dans cette grille).
+#
+# Ordre, écrit avant :
+#   recherche (E seul, graine 7310311) : 707 ; puis 813 (× 1,15) s'il tient, 659 (bissection entre le 615 du criblage et
+#     707) s'il sature ; 2 passages (un ambigu est rejoué une fois, dans ce compte) ;
+#   A/B/B/A au palier D = le plus haut tenu par E (615 si aucun) : A1 = T, B1 = E (graine 7310521), B2 = E, A2 = T (graine
+#     7310522), même trafic vérifié dans chaque paire ; arrêt dès que le verdict est acquis : un B saturé (infirmé), un
+#     ambigu ou un plantage (indécis) ; A1 saturé avec B1 et B2 tenus : A2 s'il reste le temps, sinon « signal_abb » (A/B/B, pas un A/B/B/A) ;
+#   arrêt de tout : service qui ne démarre pas, contrôle de la jonction raté, pertes en E > 1 %, plantage en recherche,
+#     temps (un passage n'est lancé que s'il finit avant la fermeture de l'atelier, fermeture de 5 min comprise).
+#
+# Minutes par passage : 23,4 à 23,6 mesurées le 21/11 (relance du service 6,2, chauffe connue et contrôles 0,5, vidage
+# 0,5, chauffe et fenêtre 11, fin d'essai 5,5), comptées 25. Ouverture : 25,4 min mesurées le 21/11 (de la facturation à
+# « ATELIER OUVERT », test de chaleur compris), comptées 26. Copie et destruction : ≈ 2 min le 21/11, comptées 5.
+#
+# Ordre d'exécution et coût à 1,60 $/h (0,0267 $/min ; louer_vast.py --plafond 1.61) ; « au pire » entre crochets :
+#   0. location, test de chaleur, image, poids du 26B, tête MTP, fusion, outils ............................. [35] 26 min [0,93] 0,69 $
+#   1. pilote automatique (1 min), moteurs arrêtés et vérifiés, carte libre et ≤ 70 °C ........................ [7] 2 min [0,19] 0,05 $
+#   2. recherche 1 : E à 707 ...................................................................................... 25 min   0,67 $
+#   3. recherche 2 : E à 813 si 707 tient, à 659 s'il sature ..................................................... 25 min   0,67 $
+#   4. A/B/B/A au palier D : A1 (T), B1 (E), B2 (E) ............................................................... 75 min   2,00 $
+#   5. A2 (T), s'il reste le temps : ne tient pas dans le crédit, coupé par la fermeture .......................... [25] 0 min [0,67] 0 $
+#   6. tableau et fermeture de l'atelier .......................................................................... [5] 2 min [0,13] 0,05 $
+#   7. archive, copie vérifiée par le Mac, destruction ............................................................ [20] 5 min [0,53] 0,13 $
+#  Attendu ≈ 2 h 40 ≈ 4,3 $ (5 passages) ; ≈ 3,6 $ si B1 sature (4 passages) ; au pire ≈ 3 h 37 ≈ 5,8 $ de travail prévu,
+#  COUPÉ : la machine est détruite avant 6,50 $ tout compris (location ≤ 6,50 $ moins la réserve, ≈ 4,85 $).
+# Lancée avec AUTO_SCRIPT=pod/atelier/plafond-epinglage.sh SANS_SGLANG=1 SANS_VENV_LC=1 AUTO_QUALITE=0 X30_ABAB_MAX=0
+# (ni qualité, ni SGLang, ni 4 bits ; louer_vast.py --sans-robots impose ROBOTS_PLAFOND_USD=0).
+nom: plafond-epinglage
+mode: moteur
+plafond_epingle: {temoin: pe-temoin, epingle: pe-epingle, depart: 707, pas: 1.15, bas_connu: 615, recherche_max: 2,
+                  graine_recherche: 7310311, graines_abab: [7310521, 7310522], longueur: 6112, pertes_max: 0.01}
+configs:
+  - {NOM: pe-temoin, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MNS: 64, MBT: 4096, U_INSTANCE: 0.47,
+     ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0 AGENT_JONCTION=6112"}
+  - {NOM: pe-epingle, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MNS: 64, MBT: 4096, U_INSTANCE: 0.47,
+     ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0 AGENT_EPINGLER_PREFIXE=6112"}

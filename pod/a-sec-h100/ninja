@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Faux ninja (répétitions à sec) : posé dans le venv par l'étape « ninja » de pod/seance-commune.sh.
+[ "${1:-}" = --version ] && { echo 1.11.1.git.kitware.jobserver-1; exit 0; }
+exit 0

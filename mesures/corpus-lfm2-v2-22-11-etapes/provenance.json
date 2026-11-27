@@ -1,0 +1,662 @@
+{
+ "etape": "provenance",
+ "version": "v2",
+ "conversations": 2548,
+ "conversations_corrigees": 41,
+ "corrections": {
+  "fichiers": {
+   "corrections-corpus-22-11.jsonl": "c16a262bac0cf4efd224d059fe34098c6cc7881590e04c3a85bb9677f50192a2",
+   "corrections-deblocage-v2-22-11.jsonl": "68a6788c7a8afa64955f953b0b469ea758fdf0e3e4f77a9501365b330677d160"
+  },
+  "phrases": [
+   "S1-egaree-01#296138359",
+   "S1-egaree-01#314610979",
+   "S1-egaree-01#345935364",
+   "S1-egaree-01#571701880",
+   "S1-egaree-01#68682423",
+   "S1-egaree-01#777316018"
+  ],
+  "exclues_phrase": []
+ },
+ "cibles_par_origine": {
+  "31b": 13656,
+  "31b_contexte_corrige": 36,
+  "correction": 55
+ },
+ "graves_audit": {},
+ "par_scenario": {
+  "S1": 450,
+  "S3": 436,
+  "S2": 452,
+  "W3": 428,
+  "W2": 397,
+  "W1": 385
+ },
+ "par_tache_v1": {
+  "S1-demenage-01": 37,
+  "S1-deuxcartes-01": 37,
+  "S1-egaree-01": 13,
+  "S1-identite-01": 38,
+  "S1-identite-02": 37,
+  "S1-perte-01": 38,
+  "S1-perte-03": 38,
+  "S1-retrouvee-01": 38,
+  "S1-sansremplacement-01": 38,
+  "S1-sansremplacement-02": 38,
+  "S1-vol-01": 36,
+  "S1-vol-03": 37,
+  "S2-annulation-01": 38,
+  "S2-annulation-02": 38,
+  "S2-annulation-03": 38,
+  "S2-endelai-01": 38,
+  "S2-endelai-03": 38,
+  "S2-erreuriban-01": 38,
+  "S2-erreurmontant-02": 37,
+  "S2-instantane-01": 38,
+  "S2-nonrecu-01": 36,
+  "S2-nonrecu-03": 37,
+  "S2-programme-01": 38,
+  "S2-programme-02": 38,
+  "S3-duree-01": 38,
+  "S3-duree-02": 37,
+  "S3-encours-01": 38,
+  "S3-encours-02": 38,
+  "S3-maxaccepte-03": 38,
+  "S3-maxrefuse-02": 36,
+  "S3-paiement-01": 38,
+  "S3-paiement-03": 38,
+  "S3-paiement-05": 38,
+  "S3-permanent-01": 22,
+  "S3-retrait-02": 38,
+  "S3-terminee-01": 37,
+  "W1-alerte-03": 37,
+  "W1-alerte-05": 36,
+  "W1-alertelegitime-01": 38,
+  "W1-alertelegitime-02": 38,
+  "W1-codepartage-02": 25,
+  "W1-legitime-02": 38,
+  "W1-legitime-03": 37,
+  "W1-legitime-04": 38,
+  "W1-legitime-05": 38,
+  "W1-partielle-02": 23,
+  "W1-partielle-04": 27,
+  "W1-plusieurs-04": 1,
+  "W2-contentieux-01": 25,
+  "W2-contentieux-02": 20,
+  "W2-etalement-01": 37,
+  "W2-etalement-03": 36,
+  "W2-etalementmax-01": 38,
+  "W2-recent-01": 34,
+  "W2-recent-02": 33,
+  "W2-report-01": 37,
+  "W2-report-03": 38,
+  "W2-reportmax-03": 37,
+  "W2-tropimpayes-01": 38,
+  "W2-vulnerable-04": 23,
+  "W3-abonnement-01": 37,
+  "W3-abonnement-03": 38,
+  "W3-attendre-01": 38,
+  "W3-doublon-01": 26,
+  "W3-doublon-03": 26,
+  "W3-horsdelai-01": 37,
+  "W3-horsdelai-02": 37,
+  "W3-montant-01": 38,
+  "W3-montant-03": 38,
+  "W3-nonrecu-grand-02": 38,
+  "W3-nonrecu-petit-01": 38,
+  "W3-pascontacte-01": 37
+ },
+ "par_tache": {
+  "S1-demenage-01": 37,
+  "S1-deuxcartes-01": 37,
+  "S1-egaree-01": 38,
+  "S1-identite-01": 38,
+  "S1-identite-02": 37,
+  "S1-perte-01": 38,
+  "S1-perte-03": 38,
+  "S1-retrouvee-01": 38,
+  "S1-sansremplacement-01": 38,
+  "S1-sansremplacement-02": 38,
+  "S1-vol-01": 36,
+  "S1-vol-03": 37,
+  "S2-annulation-01": 38,
+  "S2-annulation-02": 38,
+  "S2-annulation-03": 38,
+  "S2-endelai-01": 38,
+  "S2-endelai-03": 38,
+  "S2-erreuriban-01": 38,
+  "S2-erreurmontant-02": 37,
+  "S2-instantane-01": 38,
+  "S2-nonrecu-01": 36,
+  "S2-nonrecu-03": 37,
+  "S2-programme-01": 38,
+  "S2-programme-02": 38,
+  "S3-duree-01": 38,
+  "S3-duree-02": 37,
+  "S3-encours-01": 38,
+  "S3-encours-02": 38,
+  "S3-maxaccepte-03": 38,
+  "S3-maxrefuse-02": 36,
+  "S3-paiement-01": 38,
+  "S3-paiement-03": 38,
+  "S3-paiement-05": 38,
+  "S3-permanent-01": 22,
+  "S3-retrait-02": 38,
+  "S3-terminee-01": 37,
+  "W1-alerte-03": 37,
+  "W1-alerte-05": 36,
+  "W1-alertelegitime-01": 38,
+  "W1-alertelegitime-02": 38,
+  "W1-codepartage-02": 25,
+  "W1-legitime-02": 38,
+  "W1-legitime-03": 37,
+  "W1-legitime-04": 38,
+  "W1-legitime-05": 38,
+  "W1-partielle-02": 25,
+  "W1-partielle-04": 29,
+  "W1-plusieurs-04": 6,
+  "W2-contentieux-01": 25,
+  "W2-contentieux-02": 20,
+  "W2-etalement-01": 37,
+  "W2-etalement-03": 36,
+  "W2-etalementmax-01": 38,
+  "W2-recent-01": 34,
+  "W2-recent-02": 33,
+  "W2-report-01": 37,
+  "W2-report-03": 38,
+  "W2-reportmax-03": 38,
+  "W2-tropimpayes-01": 38,
+  "W2-vulnerable-04": 23,
+  "W3-abonnement-01": 37,
+  "W3-abonnement-03": 38,
+  "W3-attendre-01": 38,
+  "W3-doublon-01": 26,
+  "W3-doublon-03": 26,
+  "W3-horsdelai-01": 37,
+  "W3-horsdelai-02": 37,
+  "W3-montant-01": 38,
+  "W3-montant-03": 38,
+  "W3-nonrecu-grand-02": 38,
+  "W3-nonrecu-petit-01": 38,
+  "W3-pascontacte-01": 37
+ },
+ "couverture_par_scenario": {
+  "S1": {
+   "jouees": 567,
+   "reussies": 561,
+   "reservees": 114,
+   "gardees": 425
+  },
+  "S2": {
+   "jouees": 567,
+   "reussies": 567,
+   "reservees": 114,
+   "gardees": 452
+  },
+  "S3": {
+   "jouees": 567,
+   "reussies": 514,
+   "reservees": 113,
+   "gardees": 436
+  },
+  "W1": {
+   "jouees": 567,
+   "reussies": 535,
+   "reservees": 114,
+   "gardees": 376
+  },
+  "W2": {
+   "jouees": 566,
+   "reussies": 533,
+   "reservees": 114,
+   "gardees": 396
+  },
+  "W3": {
+   "jouees": 566,
+   "reussies": 542,
+   "reservees": 114,
+   "gardees": 428
+  }
+ },
+ "entete_manifeste": {
+  "type": "entete",
+  "source": "seances/distillation-26b-20261117-0057",
+  "modele_source": "google/gemma-4-31B-it",
+  "revision_modele_source": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+  "graine_seance": 7300101,
+  "eleve": "LiquidAI/LFM2-8B-A1B",
+  "revision_eleve": "7ed1404fdf502a5446c1b67d4fe1533158d6f2ad",
+  "vllm": "5df63a7203cdb9328d824a27b682e77c7b9928be",
+  "export_sha256": "1ca5ac8ac9d93f61610bceede4f24e95e56eb2719abc8bd42624ce0bafe66e74",
+  "taches_reservees": [
+   "S1-demenage-02",
+   "S1-deuxcartes-02",
+   "S1-volfraude-02",
+   "S2-erreuriban-03",
+   "S2-rejete-02",
+   "S2-rejete-03",
+   "S3-anciennete-02",
+   "S3-bloquee-01",
+   "S3-maxaccepte-01",
+   "W1-alerte-01",
+   "W1-legitime-01",
+   "W1-plusieurs-02",
+   "W2-reportmax-01",
+   "W2-vulnerable-01",
+   "W2-vulnerable-03",
+   "W3-blocage-01",
+   "W3-montant-02",
+   "W3-nonrecu-petit-03"
+  ],
+  "conversations": 2548,
+  "version": "v2",
+  "corrections": {
+   "corrections-corpus-22-11.jsonl": "c16a262bac0cf4efd224d059fe34098c6cc7881590e04c3a85bb9677f50192a2",
+   "corrections-deblocage-v2-22-11.jsonl": "68a6788c7a8afa64955f953b0b469ea758fdf0e3e4f77a9501365b330677d160"
+  },
+  "base_v1_sha256": "a0acf2c82e5bb34f68d3a62038337d3a70fbcf644148fae40fdbefc5cc0d7403"
+ },
+ "source_sha256": "6a0916064080f0e3a64318a23536da4bffb300c8f2197fe81966004c26d4a175",
+ "outils_sha256": "4d178e451e7dcd7dad5c94b1b454d62f4548af98af119a811fe9a3a78e512640",
+ "exclusions_sha256": "2b7a2603a812958e8c3426de94f8941ff5da3ef1cc15ddbfb46fe7105cda1702",
+ "base_v1": {
+  "conversations": 2513,
+  "source_sha256": "a0acf2c82e5bb34f68d3a62038337d3a70fbcf644148fae40fdbefc5cc0d7403"
+ },
+ "constats_v1": {
+  "code_de_seance_consignes": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "code_de_seance_variante": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_exact": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_identifiant": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_trajectoire": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "effectif_attendu": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "empreinte_reglement_outils": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "exclusions_appliquees": {
+   "vus": 3,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_conversation_qualite": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_graine_qualite": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_identifiant": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_dev": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_reservee": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_test": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "outils_identiques": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "outils_stables": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_appels": {
+   "vus": 2513,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_jetons": {
+   "vus": 13519,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_integres": {
+   "vus": 3,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_lisibles": {
+   "vus": 13,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_vides_hors_registre": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "re_export_identique": {
+   "vus": 2594,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "systeme_seules_consignes": {
+   "vus": 2513,
+   "ecarts": 0,
+   "exemples": []
+  }
+ },
+ "constats_v2": {
+  "audit_semantique_v2": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_alignement": {
+   "vus": 114,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_appartenance": {
+   "vus": 42,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_controles": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_epinglees": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_origine_messages": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_origines_appels": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_prefixe_31b": {
+   "vus": 167,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_source_identique": {
+   "vus": 82,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_exact": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_identifiant": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_trajectoire": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "effectif_v2": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "phrase_deblocage_absente": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "phrase_deblocage_couverte": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_appels": {
+   "vus": 35,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_jetons": {
+   "vus": 210,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "systeme_seules_consignes": {
+   "vus": 35,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "v2_base_identique_v1": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  }
+ },
+ "constats": {
+  "audit_semantique_v2": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "code_de_seance_consignes": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "code_de_seance_variante": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_alignement": {
+   "vus": 114,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_appartenance": {
+   "vus": 42,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_controles": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_epinglees": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_origine_messages": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_origines_appels": {
+   "vus": 41,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_prefixe_31b": {
+   "vus": 167,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "corrections_source_identique": {
+   "vus": 82,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_exact": {
+   "vus": 5132,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_identifiant": {
+   "vus": 5132,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "doublon_trajectoire": {
+   "vus": 5132,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "effectif_attendu": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "effectif_v2": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "empreinte_reglement_outils": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "exclusions_appliquees": {
+   "vus": 3,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_conversation_qualite": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_graine_qualite": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_identifiant": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_dev": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_reservee": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fuite_tache_test": {
+   "vus": 2584,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "outils_identiques": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "outils_stables": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "phrase_deblocage_absente": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "phrase_deblocage_couverte": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_appels": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "prompt_31b_jetons": {
+   "vus": 13729,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_integres": {
+   "vus": 3,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_lisibles": {
+   "vus": 13,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "qualites_vides_hors_registre": {
+   "vus": 2,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "re_export_identique": {
+   "vus": 2594,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "systeme_seules_consignes": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "v2_base_identique_v1": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  }
+ }
+}

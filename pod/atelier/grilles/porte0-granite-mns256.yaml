@@ -1,0 +1,11 @@
+# Ajoutée en séance le 21/11/2026 vers 4 h 30 par l'orchestrateur (location commune porte0-epinglage-20261121-0237).
+# Raison : à 963 et 837/min, Granite émet 62 jetons par pas pour MNS 64 (tokens_emis_par_pas 62,2) : sans MTP, une
+# conversation donne au plus un jeton par pas, le lot est donc plafonné par MNS 64, le réglage du 26B. Avec 2,3 M jetons de
+# cache par instance, le plafond de 64 n'est pas une limite de la carte. Un seul essai décisif à 963 (le critère de la
+# porte), MNS 256, MBT 8192 ; LFM2 n'est pas concerné (34 jetons par pas, sous 64). ≈ 15 min, ≈ 0,4 $, dans l'enveloppe.
+nom: porte0-granite-mns256
+mode: moteur
+attendre_prerequis: true
+configs:
+  - {NOM: p0-granite-x2-mps-mns256, MODELE: granite-4.0-h-tiny, N_INSTANCES: 2, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0,
+     HOTE_GIO_TOTAL: 0, MNS: 256, MBT: 8192, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, max_essais: 1}

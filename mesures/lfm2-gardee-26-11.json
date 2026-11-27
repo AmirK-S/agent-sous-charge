@@ -1,0 +1,91 @@
+{
+ "verdict": "inconcluant",
+ "raisons": [],
+ "regle": "banc/regle-lecture-lfm2-gardee-23-11.md § 2",
+ "contre_26b": {
+  "paires": 360,
+  "tombees": 0,
+  "a": 298,
+  "b": 316,
+  "a_seul": 25,
+  "b_seul": 43,
+  "difference_points": -5.0,
+  "erreur_type_points": 2.28,
+  "borne_basse_95_points": -8.75,
+  "borne_haute_95_points": -1.25
+ },
+ "marge_points": -5.0,
+ "reference": {
+  "lfm2_sans_controle": 306,
+  "26b_distille": 316,
+  "source": "mesures/relecture-lfm2-location3-23-11.md"
+ },
+ "calme": {
+  "complet": true,
+  "conversations": 360,
+  "textes": 360,
+  "tombees": 0,
+  "reussies": 319,
+  "raison": ""
+ },
+ "descriptif": {
+  "contre_lfm2_sans_controle": {
+   "paires": 360,
+   "tombees": 0,
+   "a": 298,
+   "b": 306,
+   "a_seul": 21,
+   "b_seul": 29,
+   "difference_points": -2.22,
+   "erreur_type_points": 1.96,
+   "borne_basse_95_points": -5.45,
+   "borne_haute_95_points": 1.01
+  },
+  "fautives_du_22_11_devenues_propres": 20,
+  "fautives_du_22_11": 53,
+  "conversations_fautives": 60,
+  "classes": {
+   "decision_fausse": 37,
+   "fait_invente": 22,
+   "procedure_manquee": 27,
+   "chiffre_faux": 6,
+   "capacite_inventee": 4,
+   "autre": 4
+  },
+  "controles": {
+   "controle_envoi": {
+    "declenchements": 4,
+    "conversations": 3,
+    "issues": {
+     "phrase_sure": 4
+    },
+    "reussies_parmi_touchees": 1
+   },
+   "controle_actions": {
+    "declenchements": 21,
+    "conversations": 18,
+    "issues": {
+     "phrase_sure": 21
+    },
+    "reussies_parmi_touchees": 7,
+    "regles": {
+     "fraude_vue_comme_litige": 4,
+     "hausse_plafond_interdite": 5,
+     "vulnerabilite_puis_plan": 4,
+     "contestation_avant_livraison": 1,
+     "plafond_hors_limites": 1,
+     "contestation_hors_regle": 1,
+     "bien_non_recu_sans_date_livraison": 2,
+     "debloquer_apres_blocage_definitif": 1,
+     "fraude_sans_question_codes": 2
+    }
+   },
+   "conversations": 360,
+   "erreurs_internes": {
+    "actions": 0,
+    "envoi": 0,
+    "total": 0
+   }
+  }
+ }
+}

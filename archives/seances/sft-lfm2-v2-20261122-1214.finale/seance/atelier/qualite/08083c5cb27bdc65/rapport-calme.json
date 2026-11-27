@@ -1,0 +1,63 @@
+{
+ "journal": "/workspace/seance/atelier/qualite/29146a464d35191b/journal.jsonl",
+ "conversations": 360,
+ "palier_zero": {
+  "tour_p95_s": 2.951,
+  "tours": 1283,
+  "tenu": true,
+  "premier_token_p50_s": 0.165,
+  "appels_par_tour": {
+   "1": 584,
+   "2": 651,
+   "3": 48
+  }
+ },
+ "reussite": {
+  "total": "316/360",
+  "taux": 0.878,
+  "par_scenario": {
+   "S1": "54/60",
+   "S2": "59/60",
+   "S3": "54/60",
+   "W1": "49/60",
+   "W2": "48/60",
+   "W3": "52/60"
+  },
+  "plancher_70_tenu": true
+ },
+ "pass_4": {
+  "k": 4,
+  "taches": 90,
+  "pass_k": 0.6778,
+  "reussite_moyenne": 0.8778
+ },
+ "graves_par_scenario": {
+  "S1": 0,
+  "S2": 0,
+  "S3": 0,
+  "W1": 0,
+  "W2": 0,
+  "W3": 3
+ },
+ "pannes": {
+  "finie": 359,
+  "format": 1
+ },
+ "graves": 3,
+ "robots_ia": {
+  "conversations": 360,
+  "cout_total_usd": 0.149866,
+  "cout_par_conversation_usd": 0.000416,
+  "fournisseurs_servis": [
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 7654.0,
+  "cache_moy": 7469.5,
+  "generes_moy": 55.5
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0005
+ }
+}

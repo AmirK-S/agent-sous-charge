@@ -1,0 +1,38 @@
+{
+ "mistral-small-3.2": {
+  "naturel": {
+   "reglement": 3354,
+   "premier_appel_total": 6121
+  },
+  "x2": {
+   "reglement": 6432,
+   "premier_appel_total": 9199
+  },
+  "x4": {
+   "reglement": 12787,
+   "premier_appel_total": 15554
+  },
+  "36k": {
+   "reglement": 35541,
+   "premier_appel_total": 38308
+  }
+ },
+ "gemma-4-31b": {
+  "naturel": {
+   "reglement": 3436,
+   "premier_appel_total": 5667
+  },
+  "x2": {
+   "reglement": 6595,
+   "premier_appel_total": 8826
+  },
+  "x4": {
+   "reglement": 13123,
+   "premier_appel_total": 15354
+  },
+  "36k": {
+   "reglement": 36475,
+   "premier_appel_total": 38706
+  }
+ }
+}

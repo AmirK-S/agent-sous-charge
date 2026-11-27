@@ -1,0 +1,13 @@
+# Deuxième relecture de l'atelier ×30 (commit 20ca9ee) par Sol (gpt-6.1-sol, lecture seule), 18/11/2026
+
+NON
+
+- **P0 — `pod/louer_vast.py:279`, `charge/pod/fin_machine.sh:106` — plafond de 20 $ non garanti.** Sans Mac pendant plus de 48 h, le disque continue d’être facturé. Si l’API refuse l’arrêt, quatre heures supplémentaires sont tentées, puis le script abandonne en laissant potentiellement tourner l’instance. Documenter la récupération obligatoire ne borne pas ces dépenses. **Correction :** sauvegarde indépendante vérifiée puis destruction avant épuisement de la réserve ; mécanisme d’arrêt effectif avec marge financière couvrant ses délais et ses échecs.
+
+- **P0 — `pod/atelier/verrou.py:41`, `pod/atelier/commun.sh:83` — acquisition toujours concurrente possible.** A crée le répertoire puis est suspendu avant d’écrire son PID. B voit un verrou sans PID, le considère mort et le remplace. A reprend : les deux commandes peuvent obtenir le verrou et agir sur la carte. La récupération d’un verrou mort présente aussi une course entre contrôle et renommage. **Correction :** verrou noyau partagé entre Bash et Python, conservé pendant toute l’opération, avec transmission contrôlée aux appels imbriqués.
+
+- **P0 — `charge/x30.py:588` — qualité absolument mauvaise déclarée tenue.** Reproduction en mémoire : 360 passages identiques, tous échoués des deux côtés ⇒ `verdict="tenue"`, IC95 `[0,0]`. Aucun seuil absolu ni validation du palier zéro n’intervient. **Correction :** exiger un niveau absolu acceptable fixé avant l’essai et un calme valide, en plus de la comparaison appariée.
+
+- **P0 — `charge/x30.py:719`, `pod/atelier/qualite_calme.sh:23` — qualité transférée entre configurations.** Un calme W4A16 réussi avec MTP 3 valide automatiquement une autre configuration W4A16 avec MTP 4 ; un rapport existant empêche même sa nouvelle mesure. **Correction :** indexer les rapports et leur validation par empreinte complète du service ; exiger celle du candidat.
+
+- **P0 — `charge/x30.py:722`, `charge/x30.py:751` — confirmation attachée au nom, pas au débit.** Reproduction : base confirmée à 650/min ; passages A à 700/min successivement saturé puis tenu ⇒ conclusion « ×30 atteignable », malgré l’absence de confirmation à 700. Le tableau absorbe les passages A/B et retient le dernier état. **Correction :** conclure sur le débit effectivement confirmé, lié à l’empreinte et aux passages de confirmation ; conserver les débits supplémentaires comme provisoires.

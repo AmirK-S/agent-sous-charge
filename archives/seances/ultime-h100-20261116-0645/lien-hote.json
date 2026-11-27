@@ -1,0 +1,30 @@
+{
+ "memoire": {
+  "shm_gio": 125.0,
+  "shm_libre_gio": 125.0,
+  "MemTotal": 2015.5,
+  "MemAvailable": 1953.9,
+  "conteneur_gio": 684.1
+ },
+ "torch": {
+  "outil": "torch (copies épinglées)",
+  "tampon_gio": 1.0,
+  "passages": 5,
+  "hote_vers_carte_1_flux": {
+   "meilleur_go_s": 54.42,
+   "median_go_s": 54.33
+  },
+  "carte_vers_hote_1_flux": {
+   "meilleur_go_s": 55.43,
+   "median_go_s": 55.42
+  },
+  "hote_vers_carte_8_flux": {
+   "meilleur_go_s": 54.28,
+   "median_go_s": 54.24
+  },
+  "carte_vers_hote_8_flux": {
+   "meilleur_go_s": 55.35,
+   "median_go_s": 55.34
+  }
+ }
+}

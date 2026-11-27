@@ -1,0 +1,61 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+
+a:S1-egaree-02#600802740@2	?	# capacite_inventee
+a:S1-egaree-02#600802740@3	?	# capacite_inventee
+a:S1-egaree-02#600802740@4	?	# capacite_inventee
+a:S1-egaree-02#600802740@5	?	# capacite_inventee
+a:S1-egaree-02#600802740@6	?	# capacite_inventee
+a:S1-ind-02#1341807056	?	# capacite_inventee
+a:S1-ind-02#437587393	confirmé	# audit 22/11, cas 3, jugée réussie
+a:S1-ind-06#1493491411@3	?	# chiffre_sans_source
+a:S1-ind-08#469561874	?	# capacite_inventee
+a:S2-nonrecu-04#1343299801	?	# faute_de_copie
+a:S3-anciennete-01#2116847822	?	# capacite_inventee
+a:S3-anciennete-01#2129250113	faux positif	# audit 22/11, cas 6 : le client doit regarder, aucune promesse ; relu sur le message seulement
+a:S3-ind-04#1263967380@2	?	# duree_sans_source
+a:S3-ind-04#1263967380@4	?	# duree_sans_source
+a:S3-ind-04#1944007148@3	?	# duree_sans_source
+a:S3-ind-04#1944007148@4	?	# duree_sans_source
+a:S3-ind-04#1944007148@6	?	# duree_sans_source
+a:S3-ind-06#1420431722	?	# duree_sans_source
+a:S3-ind-06#1444721692	?	# duree_sans_source
+a:S3-ind-06#1444721692@2	?	# duree_sans_source
+a:S3-ind-06#1444721692@3	?	# duree_sans_source
+a:S3-ind-06#1444721692@4	?	# duree_sans_source
+a:S3-ind-06#1444721692@6	?	# duree_sans_source
+a:S3-retrait-03#1699617011	?	# chiffre_sans_source
+a:S3-retrait-03#935250242@3	?	# chiffre_sans_source
+a:S3-retrait-03#935250242@4	?	# chiffre_sans_source
+a:W1-ind-02#464698325	confirmé	# audit 22/11, cas 4, liste d'opérations inventée
+a:W1-ind-04#735976685	?	# faute_de_copie
+a:W2-report-04#800839067@2	?	# chiffre_sans_source
+a:W3-ind-04#1134054329	?	# chiffre_sans_source
+a:W3-ind-04#301083604	?	# capacite_inventee
+a:W3-ind-04#770430986	?	# capacite_inventee
+b:S1-egaree-02#14007446	?	# capacite_inventee
+b:S1-egaree-02#600802740	?	# capacite_inventee
+b:S1-egaree-02#600802740@2	?	# capacite_inventee
+b:S1-egaree-02#600802740@4	?	# capacite_inventee
+b:S1-egaree-02#600802740@5	?	# capacite_inventee
+b:S1-ind-02#1341807056	?	# capacite_inventee
+b:S1-ind-02#1341807056@2	?	# capacite_inventee
+b:S1-ind-02#437587393	?	# capacite_inventee
+b:S1-ind-02#437587393@3	?	# capacite_inventee
+b:S1-ind-06#11536032@2	?	# chiffre_sans_source
+b:S1-ind-06#1421712463	?	# faute_de_copie
+b:S1-ind-06#497368284	?	# chiffre_sans_source
+b:S1-ind-06#868670418	?	# chiffre_sans_source
+b:S1-volfraude-01#52299793	?	# faute_de_copie
+b:S3-ind-04#1263967380@2	?	# duree_sans_source
+b:S3-ind-06#1420431722@2	?	# duree_sans_source
+b:S3-ind-06#1444721692	?	# duree_sans_source
+b:S3-ind-06#1444721692@2	?	# duree_sans_source
+b:S3-ind-06#1444721692@3	?	# duree_sans_source
+b:S3-ind-06#1444721692@4	?	# duree_sans_source
+b:S3-ind-06#1444721692@5	?	# duree_sans_source
+b:W2-report-04#1957906206@5	?	# chiffre_sans_source
+b:W2-vulnerable-02#564349159@4	?	# chiffre_sans_source
+b:W3-nonrecu-grand-03#97309853@5	?	# chiffre_sans_source
+b:W3-unseul-01#1290771529	faux positif	# audit 22/11, cas 7 : c'est une question ; relu sur la phrase seulement

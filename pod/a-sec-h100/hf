@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Faux `hf` : note le téléchargement demandé (dépôt, révision, exclusions) sans rien télécharger.
+# FAUX_HF_FIGE=1 : un téléchargement qui ne progresse plus (la surveillance de l'installation doit l'arrêter).
+# (location 2 du 22/11) FAUX_HF_GEMMA_TOKENIZER=<dossier> : « download google/gemma-4-26B-A4B-it --revision R --exclude
+# *.safetensors » (installer.sh, SFT_SANS_26B=1) recopie les fichiers de ce dossier (le tokenizer local du Mac, sans
+# poids) dans l'instantané de $HF_HOME, comme le vrai `hf` ; sans la variable, rien n'est écrit (comportement d'avant).
+echo "hf $*" >> "${FAUX_ARGS:-/dev/null}"
+[ "${FAUX_HF_FIGE:-}" = 1 ] && [ "${1:-}" = download ] && exec sleep 3600
+if [ -n "${FAUX_HF_GEMMA_TOKENIZER:-}" ] && [ "${1:-}" = download ] && [ "${2:-}" = google/gemma-4-26B-A4B-it ]; then
+  rev=""; excl=""; prec=""
+  for a in "$@"; do [ "$prec" = --revision ] && rev="$a"; [ "$prec" = --exclude ] && excl="$a"; prec="$a"; done
+  if [ -n "$rev" ] && [ "$excl" = "*.safetensors" ] && [ -n "${HF_HOME:-}" ]; then
+    d="$HF_HOME/hub/models--google--gemma-4-26B-A4B-it/snapshots/$rev"; mkdir -p "$d"
+    for f in "$FAUX_HF_GEMMA_TOKENIZER"/*; do case "$f" in *.safetensors) ;; *) cp "$f" "$d/" ;; esac; done
+  fi
+fi
+exit 0

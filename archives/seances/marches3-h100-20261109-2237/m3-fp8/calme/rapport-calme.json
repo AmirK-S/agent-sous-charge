@@ -1,0 +1,49 @@
+{
+ "journal": "/workspace/seance/m3-fp8/calme/journal.jsonl",
+ "conversations": 90,
+ "palier_zero": {
+  "tour_p95_s": 7.213,
+  "tours": 312,
+  "tenu": true,
+  "premier_token_p50_s": 0.369,
+  "appels_par_tour": {
+   "1": 130,
+   "2": 92,
+   "3": 21,
+   "4": 69
+  }
+ },
+ "reussite": {
+  "total": "80/90",
+  "taux": 0.889,
+  "par_scenario": {
+   "S1": "15/15",
+   "S2": "15/15",
+   "S3": "11/15",
+   "W1": "15/15",
+   "W2": "12/15",
+   "W3": "12/15"
+  },
+  "plancher_70_tenu": true
+ },
+ "pannes": {
+  "finie": 90
+ },
+ "graves": 1,
+ "robots_ia": {
+  "conversations": 90,
+  "cout_total_usd": 0.03607,
+  "cout_par_conversation_usd": 0.000401,
+  "fournisseurs_servis": [
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 6288.6,
+  "cache_moy": 6068.3,
+  "generes_moy": 51.7
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0001
+ }
+}

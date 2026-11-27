@@ -1,0 +1,10 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+
+S1-demenage-02#1727185624	?	# capacite_inventee
+S1-demenage-02#692554723	?	# capacite_inventee
+S1-egaree-01#1064538941	?	# capacite_inventee
+S1-egaree-01#299348319	?	# capacite_inventee
+S1-egaree-01#570978869	?	# capacite_inventee
+W3-montant-03#2059039747	?	# faute_de_copie

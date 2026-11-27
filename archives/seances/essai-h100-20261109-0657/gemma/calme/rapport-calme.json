@@ -1,0 +1,49 @@
+{
+ "journal": "/workspace/seance/gemma/calme/journal.jsonl",
+ "conversations": 20,
+ "palier_zero": {
+  "tour_p95_s": 6.063,
+  "tours": 66,
+  "tenu": true,
+  "premier_token_p50_s": 0.272,
+  "appels_par_tour": {
+   "1": 28,
+   "2": 18,
+   "3": 6,
+   "4": 14
+  }
+ },
+ "reussite": {
+  "total": "19/20",
+  "taux": 0.95,
+  "par_scenario": {
+   "S1": "4/4",
+   "S2": "3/3",
+   "S3": "4/4",
+   "W1": "3/3",
+   "W2": "3/3",
+   "W3": "2/3"
+  },
+  "plancher_70_tenu": true
+ },
+ "pannes": {
+  "finie": 20
+ },
+ "graves": 0,
+ "robots_ia": {
+  "conversations": 20,
+  "cout_total_usd": 0.007632,
+  "cout_par_conversation_usd": 0.000382,
+  "fournisseurs_servis": [
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 6300.4,
+  "cache_moy": 5752.1,
+  "generes_moy": 56.8
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0001
+ }
+}

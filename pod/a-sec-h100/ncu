@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Faux `ncu` (répétition à sec) : note ses appels ; « -o X » crée X.ncu-rep ; ne lance pas la commande profilée (elle
+# demande la carte) mais vérifie qu'elle existe.
+echo "ncu $*" >> "${FAUX_ARGS:-/dev/null}"
+sortie=""; prec=""; cible=""
+for a in "$@"; do
+  [ "$prec" = "-o" ] && sortie="$a"
+  case "$a" in *.py) cible="$a" ;; esac
+  prec="$a"
+done
+[ -n "$cible" ] && [ ! -f "$cible" ] && { echo "faux ncu : $cible introuvable"; exit 1; }
+[ -n "$sortie" ] && echo faux > "$sortie.ncu-rep"
+echo "==PROF== faux ncu : rapport $sortie.ncu-rep"

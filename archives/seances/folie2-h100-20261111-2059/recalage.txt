@@ -1,0 +1,1 @@
+recalage : moteur non rejouée ; mtp non rejouée ; finale non rejouée ; cumul non rejouée ; officiel-bf16-f1 11820.0 (sans référence robots ; ×None sur la finale rejouée, ×1.0946 sur la finale des robots) ; g26-deux 22200.0 (sans référence robots ; ×None sur la finale rejouée, ×2.0559 sur la finale des robots) ; classement à faire avec l'autre machine

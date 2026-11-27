@@ -1,0 +1,1 @@
+--script pod/campagne-h100.sh --a-sec ~/.cache/agent-sous-charge/a-sec-campagne/20261116-132153/machine-d --nom refus-4 --periode 5 --envoyer ~/.cache/agent-sous-charge/a-sec-campagne/20261116-132153/graines/officielle.json=graines/officielle.json --env DEBITS_FINALE=A_CALCULER 

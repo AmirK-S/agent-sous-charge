@@ -1,0 +1,15 @@
+{
+ "ok": true,
+ "instances": {
+  "http://[IP]:8001": {
+   "drainage_s": 0.0,
+   "tentatives": 1,
+   "succes": true,
+   "route": "/flush_cache",
+   "http": 200,
+   "reponse": "Cache flushed.\nPlease check backend logs for more details. (When there are running or waiting requests, the operation will not be performed.)\n"
+  }
+ },
+ "t": 1795143217.519,
+ "moteur": "sglang"
+}

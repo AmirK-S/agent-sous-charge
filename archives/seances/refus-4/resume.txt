@@ -1,0 +1,4 @@
+== hôte : connecteur simple imposé (HOTE_CONNECTEUR=simple ; /dev/shm 300 Gio libres) : VLLM_USE_SIMPLE_KV_OFFLOAD=1
+== référence : sautée (ÉCHEC : le service ne démarre pas (voir ~/.cache/agent-sous-charge/a-sec-campagne/20261110-114020/machine-d/seance/m1-reference/service/vllm.log))
+== finale : sautée (ÉCHEC : le service ne démarre pas (voir ~/.cache/agent-sous-charge/a-sec-campagne/20261110-114020/machine-d/seance/m2-finale/service/vllm.log))
+== capacite-robots.json : [{"fournisseur": "openai,azure,amazon-bedrock", "paliers": [[5.0, 46, 46, 0.053, 0.065], [10.0, 106, 106, 0.053, 0.061]], "cout": 0.0}]

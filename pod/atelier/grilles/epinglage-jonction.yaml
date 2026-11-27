@@ -1,0 +1,48 @@
+# L'essai alterné de l'épinglage de la jonction du préfixe commun (préparé le 20/11/2026, rien de loué ; rapport :
+# banc/epinglage-jonction-20-11.md ; relecture de Sol : banc/relecture-epinglage-sol-20-11.md). Page de dépense commune
+# avec la porte 0 du moonshot et nouveau oui écrit d'Amir AVANT toute location.
+#
+# Ce qui est joué (charge/jonction_essai.py, appelé par balayer.py pour une grille qui a « alterne ») : la référence à
+# 615/min, deux instances FP8 sous MPS, ancien runner, MTP 3, une seule graine (7310311 : celle des essais 06 et 07 du
+# 20/11, dont les épisodes sont connus), chaque passage sur un service neuf, chauffe 360 s, fenêtre 300 s (posées par
+# charge/jonction_essai.py lui-même, durees_essai, reprise comprise). Deux bras qui ne diffèrent QUE par la
+# variable de la jonction (refusé sinon, valider_alterne) :
+#   T : AGENT_JONCTION=6112 (compteurs seuls) ; E : AGENT_EPINGLER_PREFIXE=6112 (compteurs et épinglage).
+# Ordre T E E T, puis T E seulement si le mécanisme est observable. Arrêts (écrits avant) : panne du crochet ou contrôle
+# raté (chauffe connue, empreinte du préfixe bancaire, deux moteurs vivants, 511 blocs 64 × 5 + 191, acquisition
+# confirmée avant la fenêtre) ; premier témoin sans falaise ; après T E E T, pertes de jonction en E > 1 % ou aucun témoin
+# avec une falaise. Verdict : temps en chute dans la fenêtre, pertes de jonction, tour p95, premier token p50 et p99,
+# expirations (appels annulés, tours en erreur), stabilité (dérives du palier), classe. Résultat EXPLORATOIRE (deux puis
+# trois paires ; trois gains sur trois : p = 0,125 au test des signes unilatéral), jamais une confirmation de capacité.
+#
+# Dans la même location que la porte 0 (Sol, 20/11) : cette grille s'ajoute APRÈS celle de la porte 0 (balayer.py
+# ajouter), jouée en séquence ; avant le premier passage, servir.sh arreter (processus, ports, mémoire de la carte, démon
+# MPS vérifiés), puis la carte libre (< 2 048 Mio) et refroidie (≤ 70 °C, 5 min d'attente au plus) ; banc_moteur.py
+# refait à chaque essai l'état de départ (mémoire de l'hôte comprise) et la garde thermique. Installation et poids du
+# 26B mutualisés ; jamais deux charges en même temps.
+#
+# Minutes par passage, mesurées sur la séance sglang-w4 du 20/11 (essais 06 à 09 : 12,6 min d'essai à 240 + 150 s,
+# 6,6 min de relance du service entre deux essais) et ramenées à 360 + 300 s :
+#   relance du service (arrêt vérifié, démarrage, graphes, contrôle du texte) ........................ 6,6 min
+#   chauffe connue et contrôle des deux moteurs (3 requêtes par instance, relevés) .................... 0,5 min
+#   vidage du cache et état de départ (drainage, remise à zéro carte et hôte, mémoire, processus) ...... 0,5 min
+#   chauffe 360 s + fenêtre 300 s ...................................................................... 11,0 min
+#   fin de l'essai (conversations en cours finies, vidage jusqu'à 439 s au plus, export, analyse, contrôle) 6,0 min
+#   soit ≈ 24,6 min, compté 25 min (X30_ALTERNE_PASSAGE_MIN : garde de temps avant chaque passage).
+# À 1,75 $/h (0,029 $/min) :
+#   arrêt de la porte 0, carte au repos ....................................................... 1 à 6 min    0,03 à 0,18 $
+#   T E E T : 4 × 25 min ............................................................................ 100 min   2,92 $
+#   T E (seulement si le mécanisme est observable) .................................................. [50] min [1,46] $
+#   tableau et arrêt ...................................................................................  5 min   0,15 $
+#   soit ≈ 1 h 50 à 2 h 40 de carte, ≈ 3,2 à 4,7 $ de calcul ; à ajouter hors de cette grille : la copie de l'archive
+#   (≈ 10 min, 0,3 $), le disque arrêté pendant la vérification (≈ 1,6 $ sur 48 h) et la marge d'arrêt de la location.
+nom: epinglage-jonction
+mode: moteur
+depart: 615
+alterne: {temoin: jt-temoin, epingle: jt-epingle, debit: 615, graine: 7310311, ordre: [T, E, E, T], suite: [T, E],
+          longueur: 6112, pertes_max: 0.01, chute_min_temoin_s: 5.0}
+configs:
+  - {NOM: jt-temoin, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0 AGENT_JONCTION=6112",
+     depart: 615, max_essais: 1}
+  - {NOM: jt-epingle, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0 AGENT_EPINGLER_PREFIXE=6112",
+     depart: 615, max_essais: 1}

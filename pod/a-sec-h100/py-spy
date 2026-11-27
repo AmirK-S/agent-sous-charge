@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Faux `py-spy` (répétition à sec de la clôture) : note ses appels ; « record … -o X » écrit un échantillon « raw »
+# plausible (deux fils : la boucle du cœur moteur et le fil des sockets) après une courte attente ; « dump » imprime
+# une pile. FAUX_PYSPY_REFUS=1 : comme un conteneur qui interdit ptrace.
+# (atelier ×30, 18/11) « record … -- commande » : py-spy PARENT de la commande (il écrit son échantillon puis devient la
+# commande : exec) ; FAUX_PYSPY_ETRANGER_REFUS=1 : comme Vast (ptrace refusé sur un processus étranger, permis en parent).
+echo "py-spy $*" >> "${FAUX_ARGS:-/dev/null}"
+[ "${FAUX_PYSPY_REFUS:-}" = 1 ] && { echo "Error: Failed to suspend process (ptrace refusé, faux)" >&2; exit 1; }
+parent=0; case " $* " in *" -- "*) parent=1 ;; esac
+[ "${FAUX_PYSPY_ETRANGER_REFUS:-}" = 1 ] && [ "$parent" = 0 ] && { echo "Error: Permission denied (os error 13) (faux)" >&2; exit 1; }
+if [ "${1:-}" = record ] && [ "$parent" = 1 ]; then
+  sortie=""; prec=""; cmd=(); vu=0
+  for a in "$@"; do
+    if [ "$vu" = 1 ]; then cmd+=("$a"); continue; fi
+    [ "$a" = -- ] && { vu=1; continue; }
+    [ "$prec" = "-o" ] && sortie="$a"; prec="$a"
+  done
+  echo "thread (0x1);<module> (vllm/v1/engine/core.py:1);run_busy_loop (vllm/v1/engine/core.py:900) 10" > "$sortie"
+  exec "${cmd[@]}"
+fi
+case "${1:-}" in
+  dump) echo "Thread 0x1 (active): \"MainThread\""; echo "    run_busy_loop (vllm/v1/engine/core.py:900)"
+        case " $* " in *" --native "*) echo "    cudaStreamSynchronize (libcudart.so.12)" ;; esac; exit 0 ;;
+  record)
+    sortie=""; duree=1; prec=""
+    for a in "$@"; do [ "$prec" = "-o" ] && sortie="$a"; [ "$prec" = "--duration" ] && duree="$a"; prec="$a"; done
+    sleep "$(python3 -c "print(min(2, $duree))")"
+    {
+      echo "thread (0x1);<module> (vllm/v1/engine/core.py:1);run_busy_loop (vllm/v1/engine/core.py:900);step_with_batch_queue (vllm/v1/engine/core.py:420);schedule (vllm/v1/core/sched/scheduler.py:300) $((duree * 30))"
+      echo "thread (0x1);<module> (vllm/v1/engine/core.py:1);run_busy_loop (vllm/v1/engine/core.py:900);step_with_batch_queue (vllm/v1/engine/core.py:420);execute_model (vllm/v1/executor/abstract.py:80) $((duree * 12))"
+      echo "thread (0x2);run (threading.py:1000);process_input_sockets (vllm/v1/engine/core.py:1200) $((duree * 4))"
+      # --native : les piles descendent dans les bibliothèques (ici, l'attente de la carte)
+      case " $* " in *" --native "*) echo "thread (0x1);<module> (vllm/v1/engine/core.py:1);run_busy_loop (vllm/v1/engine/core.py:900);execute_model (vllm/v1/executor/abstract.py:80);cudaStreamSynchronize (libcudart.so.12) $((duree * 10))" ;; esac
+    } > "$sortie"
+    exit 0 ;;
+  *) exit 2 ;;
+esac

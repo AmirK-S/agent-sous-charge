@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Faux `nvidia-cuda-mps-control` (répétition à sec de la clôture). Comme le vrai, il trouve son démon par
+# CUDA_MPS_PIPE_DIRECTORY (à défaut, un répertoire par défaut : ici $W/nvidia-mps-defaut, /tmp/nvidia-mps pour le vrai) :
+# « -d » démarre le démon ($CUDA_MPS_PIPE_DIRECTORY/faux-demon), « quit » sur l'entrée arrête celui de CE répertoire.
+# Un appelant qui a perdu ses variables (un $(…), relecture de Sol P0-3) ne voit donc pas le bon démon, et les instances
+# ne deviennent pas clientes (pod/a-sec-h100/vllm, faux-smi-mps). FAUX_MPS_ABSENT=1 : un conteneur sans les droits.
+echo "nvidia-cuda-mps-control $* (CUDA_MPS_PIPE_DIRECTORY=${CUDA_MPS_PIPE_DIRECTORY:-})" >> "${FAUX_ARGS:-/dev/null}"
+TUBES="${CUDA_MPS_PIPE_DIRECTORY:-${W:-/tmp}/nvidia-mps-defaut}"
+if [ "${1:-}" = -d ]; then
+  if [ "${FAUX_MPS_ABSENT:-}" = 1 ]; then echo "An instance of this daemon is already running or permission denied (faux)" >&2; exit 1; fi
+  mkdir -p "$TUBES"; touch "$TUBES/faux-demon"
+  # comme le vrai : le journal du démon dans CUDA_MPS_LOG_DIRECTORY (control.log ; server.log au premier client)
+  [ -n "${CUDA_MPS_LOG_DIRECTORY:-}" ] && mkdir -p "$CUDA_MPS_LOG_DIRECTORY" \
+    && echo "[$(date '+%Y-%m-%d %H:%M:%S')] INFO Control daemon started (faux)" >> "$CUDA_MPS_LOG_DIRECTORY/control.log"
+  exit 0
+fi
+read -r commande
+case "$commande" in
+  quit) rm -f "$TUBES/faux-demon"; exit 0 ;;
+  get_server_list) [ -f "$TUBES/faux-demon" ] && echo 4242; exit 0 ;;
+  *) exit 0 ;;
+esac

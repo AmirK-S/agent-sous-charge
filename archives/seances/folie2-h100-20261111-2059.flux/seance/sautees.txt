@@ -1,0 +1,1 @@
+2b 31B + FP8 du cache, rétention 128

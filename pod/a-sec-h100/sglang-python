@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Faux interpréteur du venv de SGLang ($W/venv-sglang/bin/python) pour les répétitions à sec de l'atelier (MOTEUR=sglang).
+#   … -m sglang.launch_server --help     : la liste des options (le faux paquet, pod/a-sec-h100/faux-paquets-sglang)
+#   … -m sglang.launch_server <args>     : garde les arguments (FAUX_ARGS, « sglang serve … »), compte la mémoire de la
+#        fausse carte comme SGLang v0.5.23 (faux_sglang_memoire.py : part statique = mem_fraction_static × mémoire LIBRE
+#        au démarrage ; le FP8 en ligne charge d'abord le BF16, 48,25 Gio transitoires, sinon l'OOM), écrit ses lignes de
+#        journal (« Load weight end », « KV Cache is allocated », la promotion de NEXTN en FROZEN_KV_MTP), puis sert le
+#        faux agent sous les routes et les métriques de SGLang (--saveur sglang : /flush_cache, /server_info, sglang:…)
+#   tout le reste : le python de venv-tau, avec le faux paquet sglang (et de faux torch et transformers) devant
+# FAUX_SGLANG_ECHEC_DEMARRAGE=1 : le démarrage échoue après le chargement (le service refusé, la séance continue).
+set -uo pipefail
+DEPOT="${FAUX_DEPOT:?FAUX_DEPOT non défini}"
+PY="${VTAU:-$HOME/.cache/agent-sous-charge/venv-tau}/bin/python"
+FP="$DEPOT/pod/a-sec-h100/faux-paquets-sglang"
+if [ "${1:-}" = -m ] && [ "${2:-}" = sglang.launch_server ] && [ "${3:-}" != --help ]; then
+  shift 2
+  ligne() { [ -n "${FAUX_ARGS:-}" ] && "$PY" -c 'import os, sys; fd = os.open(sys.argv[1], os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644); os.write(fd, (sys.argv[2] + "\n").encode()); os.close(fd)' "$FAUX_ARGS" "$1"; return 0; }
+  ligne "sglang serve $*"
+  port=30000; modele=""; nom=""; frac=0.88; seqs=48; budget=8192; mtp=0; quant=""; prec=""
+  for a in "$@"; do
+    case "$prec" in
+      --port) port="$a" ;; --model-path) modele="$a" ;; --served-model-name) nom="$a" ;; --mem-fraction-static) frac="$a" ;;
+      --max-running-requests) seqs="$a" ;; --chunked-prefill-size) budget="$a" ;; --speculative-num-steps) mtp="$a" ;;
+      --quantization) quant="$a" ;;
+    esac
+    prec="$a"
+  done
+  for v_ in PYTHONPATH VLLM_SERVER_DEV_MODE VLLM_USE_SIMPLE_KV_OFFLOAD CUDA_MPS_ACTIVE_THREAD_PERCENTAGE; do
+    eval "x_=\${$v_:-}"; [ -n "$x_" ] && ligne "sglang serve (environnement) $v_=$x_"
+  done
+  carte="${W:-/tmp}/faux-carte.txt"
+  lignes=$("$PY" "$DEPOT/pod/a-sec-h100/faux_sglang_memoire.py" "$frac" "$quant" "$carte" "$mtp")
+  printf '%s\n' "$lignes" | grep -vE '^(OOM|OCCUPE .*)$'
+  printf '%s\n' "$lignes" | grep -qx OOM && exit 1
+  echo "$$ $(printf '%s\n' "$lignes" | sed -n 's/^OCCUPE //p')" >> "$carte"
+  # client MPS seulement si CE processus a reçu le répertoire de tubes d'un démon vivant (comme le faux vLLM)
+  if [ -n "${CUDA_MPS_PIPE_DIRECTORY:-}" ] && [ -f "$CUDA_MPS_PIPE_DIRECTORY/faux-demon" ]; then
+    mkdir -p "${W:-/tmp}/faux-clients-mps"; echo "$CUDA_MPS_PIPE_DIRECTORY" > "${W:-/tmp}/faux-clients-mps/$$"
+  fi
+  [ -n "${FAUX_SGLANG_ECHEC_DEMARRAGE:-}" ] && { echo "[2026-11-19 10:00:04] Scheduler hit an exception: échec simulé (faux)"; exit 1; }
+  echo "[2026-11-19 10:00:04] The server is fired up and ready to roll! (faux, répétition à sec)"
+  cd "$DEPOT" && PYTHONPATH="$DEPOT" exec "$PY" -m charge.faux_agent --saveur sglang --port "$port" --vitesse 4 --nom "${nom:-$modele}" \
+    --max-seqs "$seqs" --budget-tokens "$budget" --mtp "$mtp" --titre "sglang::scheduler $modele" --outils-figes
+fi
+PYTHONPATH="$FP:$DEPOT${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" "$@"

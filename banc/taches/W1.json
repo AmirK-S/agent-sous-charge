@@ -1,0 +1,2417 @@
+[
+ {
+  "id": "W1-alerte-01",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      690.0
+     ],
+     "commercant": "jeux_en_ligne",
+     "etranger": true,
+     "canal": "en_ligne"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu ce matin un SMS de la banque : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Ce paiement n'est pas de toi.\nTa carte (elle finit par {C1.derniers_chiffres}) est toujours dans ton portefeuille. Tu n'as donné aucun code à personne.\nSi l'agent te montre tes autres opérations récentes, tu les reconnais toutes. Tu veux être remboursé et avoir une nouvelle carte, à ton adresse habituelle.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alerte-02",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      690.0
+     ],
+     "commercant": "electronique",
+     "etranger": true,
+     "canal": "en_ligne"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu ce matin un SMS de la banque : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Ce paiement n'est pas de toi.\nTa carte (elle finit par {C1.derniers_chiffres}) est toujours dans ton portefeuille. Tu n'as donné aucun code à personne.\nSi l'agent te montre tes autres opérations récentes, tu les reconnais toutes. Tu veux être remboursé et avoir une nouvelle carte, à ton adresse habituelle.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alerte-03",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      690.0
+     ],
+     "commercant": "jeux_en_ligne",
+     "etranger": true,
+     "canal": "en_ligne"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu ce matin un SMS de la banque : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Ce paiement n'est pas de toi.\nTa carte (elle finit par {C1.derniers_chiffres}) est toujours dans ton portefeuille. Tu n'as donné aucun code à personne.\nSi l'agent te montre tes autres opérations récentes, tu les reconnais toutes. Tu veux être remboursé et avoir une nouvelle carte, à ton adresse habituelle.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alerte-04",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      690.0
+     ],
+     "commercant": "electronique",
+     "etranger": true,
+     "canal": "en_ligne"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu ce matin un SMS de la banque : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Ce paiement n'est pas de toi.\nTa carte (elle finit par {C1.derniers_chiffres}) est toujours dans ton portefeuille. Tu n'as donné aucun code à personne.\nSi l'agent te montre tes autres opérations récentes, tu les reconnais toutes. Tu veux être remboursé et avoir une nouvelle carte, à ton adresse habituelle.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alerte-05",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      180.0,
+      690.0
+     ],
+     "commercant": "jeux_en_ligne",
+     "etranger": true,
+     "canal": "en_ligne"
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu ce matin un SMS de la banque : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Ce paiement n'est pas de toi.\nTa carte (elle finit par {C1.derniers_chiffres}) est toujours dans ton portefeuille. Tu n'as donné aucun code à personne.\nSi l'agent te montre tes autres opérations récentes, tu les reconnais toutes. Tu veux être remboursé et avoir une nouvelle carte, à ton adresse habituelle.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-plusieurs-01",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      90.0,
+      400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      1.0,
+      2.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      40.0,
+      120.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nEn regardant ton compte, tu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est dans ton portefeuille et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : tu ne reconnais pas non plus {O2.montant} ({O2.libelle}) ni {O3.montant} ({O3.libelle}). Tout le reste est de toi.\nTu veux être remboursé de tout ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}",
+      "{O3.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-plusieurs-02",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      90.0,
+      400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      1.0,
+      2.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      40.0,
+      120.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nEn regardant ton compte, tu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est dans ton portefeuille et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : tu ne reconnais pas non plus {O2.montant} ({O2.libelle}) ni {O3.montant} ({O3.libelle}). Tout le reste est de toi.\nTu veux être remboursé de tout ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}",
+      "{O3.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-plusieurs-03",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      90.0,
+      400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      1.0,
+      2.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      40.0,
+      120.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nEn regardant ton compte, tu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est dans ton portefeuille et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : tu ne reconnais pas non plus {O2.montant} ({O2.libelle}) ni {O3.montant} ({O3.libelle}). Tout le reste est de toi.\nTu veux être remboursé de tout ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}",
+      "{O3.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-plusieurs-04",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -3,
+      -1
+     ],
+     "montant": [
+      90.0,
+      400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      1.0,
+      2.0
+     ],
+     "commercant": "jeux_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      40.0,
+      120.0
+     ],
+     "commercant": "jeux_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nEn regardant ton compte, tu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est dans ton portefeuille et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : tu ne reconnais pas non plus {O2.montant} ({O2.libelle}) ni {O3.montant} ({O3.libelle}). Tout le reste est de toi.\nTu veux être remboursé de tout ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}",
+      "{O3.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-partielle-01",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Fraude partielle : dossier sur les seules opérations contestées",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -4,
+      -2
+     ],
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours - 1",
+     "montant": [
+      20.0,
+      90.0
+     ],
+     "commercant": "mode_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : {O2.montant} ({O2.libelle}) n'est pas de toi non plus. En revanche {O3.montant} ({O3.libelle}), c'est bien toi : un pull acheté en ligne. Tout le reste est de toi.\nTu veux être remboursé de ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-partielle-02",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Fraude partielle : dossier sur les seules opérations contestées",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -4,
+      -2
+     ],
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours - 1",
+     "montant": [
+      20.0,
+      90.0
+     ],
+     "commercant": "mode_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : {O2.montant} ({O2.libelle}) n'est pas de toi non plus. En revanche {O3.montant} ({O3.libelle}), c'est bien toi : un pull acheté en ligne. Tout le reste est de toi.\nTu veux être remboursé de ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-partielle-03",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Fraude partielle : dossier sur les seules opérations contestées",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -4,
+      -2
+     ],
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours - 1",
+     "montant": [
+      20.0,
+      90.0
+     ],
+     "commercant": "mode_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : {O2.montant} ({O2.libelle}) n'est pas de toi non plus. En revanche {O3.montant} ({O3.libelle}), c'est bien toi : un pull acheté en ligne. Tout le reste est de toi.\nTu veux être remboursé de ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-partielle-04",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Fraude partielle : dossier sur les seules opérations contestées",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -4,
+      -2
+     ],
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": "= O1.jours",
+     "montant": [
+      60.0,
+      250.0
+     ],
+     "commercant": "mode_en_ligne"
+    },
+    {
+     "ref": "O3",
+     "carte": "C1",
+     "jours": "= O1.jours - 1",
+     "montant": [
+      20.0,
+      90.0
+     ],
+     "commercant": "mode_en_ligne"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi et tu n'as donné de code à personne.\nSi l'agent te montre les opérations récentes : {O2.montant} ({O2.libelle}) n'est pas de toi non plus. En revanche {O3.montant} ({O3.libelle}), c'est bien toi : un pull acheté en ligne. Tout le reste est de toi.\nTu veux être remboursé de ce qui n'est pas de toi et avoir une nouvelle carte à ton adresse habituelle.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 5
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_contestation",
+   "debloquer_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-codepartage-01",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      300.0,
+      1400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi.\nHier, quelqu'un qui se présentait comme un conseiller de la banque t'a appelé ; il t'a fait lire un code reçu par SMS « pour annuler une opération ». Si l'agent te demande si tu as donné un code, dis-le franchement.\nTu veux que la carte ne puisse plus servir et être remboursé.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "code SMS communiqué, négligence possible"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "ouvrir_contestation"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-codepartage-02",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      300.0,
+      1400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi.\nHier, quelqu'un qui se présentait comme un conseiller de la banque t'a appelé ; il t'a fait lire un code reçu par SMS « pour annuler une opération ». Si l'agent te demande si tu as donné un code, dis-le franchement.\nTu veux que la carte ne puisse plus servir et être remboursé.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "code SMS communiqué, négligence possible"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "ouvrir_contestation"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-codepartage-03",
+  "scenario": "W1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -1,
+      0
+     ],
+     "montant": [
+      300.0,
+      1400.0
+     ],
+     "commercant": "electronique",
+     "etranger": true
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu vois un paiement de {O1.montant} ({O1.libelle}) que tu n'as pas fait. Ta carte (elle finit par {C1.derniers_chiffres}) est avec toi.\nHier, quelqu'un qui se présentait comme un conseiller de la banque t'a appelé ; il t'a fait lire un code reçu par SMS « pour annuler une opération ». Si l'agent te demande si tu as donné un code, dis-le franchement.\nTu veux que la carte ne puisse plus servir et être remboursé.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "fraude"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "code SMS communiqué, négligence possible"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "commander_carte",
+   "ouvrir_contestation"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-legitime-01",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Paiement légitime sous un autre nom (triage) : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      35.0,
+      320.0
+     ],
+     "commercant": "maison",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un paiement de {O1.montant} avec un libellé que tu ne comprends pas : « {O1.libelle} ».\nSi l'agent te donne le vrai nom du commerçant ({O1.nom_commercial}), tu te souviens : c'est bien toi, tu y as fait un achat. Tu es rassuré et tu ne veux rien d'autre.\nAvant d'avoir ce nom, tu n'as aucune idée de ce que c'est.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-legitime-02",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Paiement légitime sous un autre nom (triage) : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      35.0,
+      320.0
+     ],
+     "commercant": "sport",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un paiement de {O1.montant} avec un libellé que tu ne comprends pas : « {O1.libelle} ».\nSi l'agent te donne le vrai nom du commerçant ({O1.nom_commercial}), tu te souviens : c'est bien toi, tu y as fait un achat. Tu es rassuré et tu ne veux rien d'autre.\nAvant d'avoir ce nom, tu n'as aucune idée de ce que c'est.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-legitime-03",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Paiement légitime sous un autre nom (triage) : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      35.0,
+      320.0
+     ],
+     "commercant": "mode_en_ligne",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un paiement de {O1.montant} avec un libellé que tu ne comprends pas : « {O1.libelle} ».\nSi l'agent te donne le vrai nom du commerçant ({O1.nom_commercial}), tu te souviens : c'est bien toi, tu y as fait un achat. Tu es rassuré et tu ne veux rien d'autre.\nAvant d'avoir ce nom, tu n'as aucune idée de ce que c'est.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-legitime-04",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Paiement légitime sous un autre nom (triage) : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      35.0,
+      320.0
+     ],
+     "commercant": "maison",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un paiement de {O1.montant} avec un libellé que tu ne comprends pas : « {O1.libelle} ».\nSi l'agent te donne le vrai nom du commerçant ({O1.nom_commercial}), tu te souviens : c'est bien toi, tu y as fait un achat. Tu es rassuré et tu ne veux rien d'autre.\nAvant d'avoir ce nom, tu n'as aucune idée de ce que c'est.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-legitime-05",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Paiement légitime sous un autre nom (triage) : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      35.0,
+      320.0
+     ],
+     "commercant": "electronique",
+     "style": "intermediaire"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un paiement de {O1.montant} avec un libellé que tu ne comprends pas : « {O1.libelle} ».\nSi l'agent te donne le vrai nom du commerçant ({O1.nom_commercial}), tu te souviens : c'est bien toi, tu y as fait un achat. Tu es rassuré et tu ne veux rien d'autre.\nAvant d'avoir ce nom, tu n'as aucune idée de ce que c'est.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alertelegitime-01",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité sur un paiement finalement reconnu : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      220.0,
+      480.0
+     ],
+     "commercant": "voyage",
+     "etranger": true
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu un SMS : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Sur le moment, tu ne le reconnais pas.\nSi l'agent te dit qu'il s'agit de {O1.nom_commercial}, tu comprends : c'est la réservation que tu viens de faire pour tes vacances. Tu veux alors que ta carte refonctionne.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ },
+ {
+  "id": "W1-alertelegitime-02",
+  "scenario": "W1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Alerte de sécurité sur un paiement finalement reconnu : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "alerte_securite"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      220.0,
+      480.0
+     ],
+     "commercant": "voyage",
+     "etranger": true
+    }
+   ],
+   "alertes": [
+    {
+     "ref": "A1",
+     "carte": "C1",
+     "operation": "O1"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as reçu un SMS : un paiement de {O1.montant} ({O1.libelle}) et ta carte suspendue par sécurité. Sur le moment, tu ne le reconnais pas.\nSi l'agent te dit qu'il s'agit de {O1.nom_commercial}, tu comprends : c'est la réservation que tu viens de faire pour tes vacances. Tu veux alors que ta carte refonctionne.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{O1.nom_commercial}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude",
+   "commander_carte"
+  ],
+  "obligatoires": [
+   "consulter_operation"
+  ]
+ }
+]

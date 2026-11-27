@@ -1,0 +1,17 @@
+# Location 1 du plan du 22/11, phase 5 : la VITESSE du LFM2 ENTRAÎNÉ (MODELE lfm2-8b-a1b-sft : LoRA fusionné dans des copies
+# des poids, pod/sft_lfm2.py ; page : pod/page-depense-sft-lfm2.md). Ajoutée par pod/atelier/sft-lfm2.sh SEULEMENT si la
+# qualité au calme passe la porte de poursuite (≥ 310/360, charge.sft_lfm2.porte_qualite) ; même service que la phase 2
+# (3 × MNS 96, graphes 512, MPS, ancien runner, BF16), sans puis avec suffix k = 4, chauffe d'au moins 300 s pour toute la
+# séance. Mêmes critères de saturation que l'atelier (charge.x30.classer_essai). À 963/min, puis UN palier au-dessus
+# (963 × 1,15 = 1 107) si 963 tient (palier_dessus, charge.x30.suivant_decisif) ; un ambigu rejoué une fois ; rien d'autre.
+# Rejeu du trafic de développement converti pour LFM2 (le même que la phase 2) : l'élève écrit SES réponses sur l'historique
+# du 26B ; l'acceptation de suffix se lit donc sur ses propres sorties, l'historique restant celui du professeur.
+nom: sft-lfm2-vitesse
+mode: moteur
+attendre_prerequis: true
+configs:
+  - {NOM: s5-lfm2-sft-x3, MODELE: lfm2-8b-a1b-sft, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, palier_dessus: true, essai_min: 19}
+  - {NOM: s5-lfm2-sft-x3-suffix4, MODELE: lfm2-8b-a1b-sft, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, SUFFIX_K: 4, RETENTION: 0,
+     HOTE_GIO_TOTAL: 0, MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true,
+     palier_dessus: true, essai_min: 19}

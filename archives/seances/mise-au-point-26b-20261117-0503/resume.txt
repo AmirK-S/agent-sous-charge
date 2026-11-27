@@ -1,0 +1,8 @@
+== mise au point de la v9 (pod/mise-au-point-26b.sh)
+  bras témoin (gabarit actuel) : paliers [[300, 'valide'], [360, 'rejete'], [315, 'rejete']] ; genou 300/min (valeur)
+  bras corrigé : paliers [[300, 'valide'], [315, 'valide']] ; genou 315/min ; gain au genou 0.05
+  qualité (corrigé contre actuel, appariée) : 180 passages, 158 contre 176, écart -10.0 points
+  règle : gabarit corrigé retenu s'il gagne au moins 3 % au genou (genou corrigé ≥ 1.03 × genou du témoin) sans perdre plus de 1 point de qualité (appariée, au moins 90% des 180 passages), gabarit vérifié actif ; L_FINALE = genou retenu × 0.95
+  RETENU : gabarit « actuel » (qualité -10.00 points < -1)
+  L_FINALE = 285 (genou retenu 300 × 0,95) ; grille v9 [242, 257, 271, 285, 299, 314, 328]
+  non joués faute de temps : aucun

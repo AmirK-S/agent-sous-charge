@@ -1,0 +1,807 @@
+=== W1-alerte-05#1461664881~c1 (source W1-alerte-05#1461664881, exclue pour question_des_codes_sautee)
+Référence de session : S-5A8938E8 | Ouverte le 13/11/2026 à 11:06, canal : chat de l'application mobile | Client connecté : Mme Valérie Faure, numéro client 82056467
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 14/03/1965 et mon code postal est 45000.
+[5] APPEL verifier_identite {"client_id": "82056467", "code_postal": "45000", "date_naissance": "14/03/1965", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "82056467"}
+[5] APPEL lister_operations {"compte_id": "CPT-016195"}
+[5] APPEL consulter_carte {"carte_id": "CB-633533"}
+[5] APPEL consulter_operation {"operation_id": "OP-9290550"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"82056467","nom":"Mme Valérie Faure","adresse":{"rue":"117 allée du Château","code_postal":"45000","ville":"Orléans"},"anciennete_mois":48,"comptes":[{"compte_id":"CPT-016195","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-633533","gamme":"classic","derniers_chiffres":"0767","statut":"bloquee_temporaire"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-9290550","2026-11-13","CB CRYPTOVAULT PAY LA VALETTE",315.29],["OP-9019779","2026-11-11","CB PANIER VERT RENNES",45.36],["OP-3923954","2026-11-05","CB PHARMACIE HERMINE NANTES",60.57],["OP-1936990","2026-10-25","CB PHARMACIE DES ARCA LIMOGES",139.66],["OP-3683858","2026-10-19","CB STATION AZUR GRENOBLE",30.61],["OP-4475801" […]
+[9] OUTIL {"id":"CB-633533","compte_id":"CPT-016195","gamme":"classic","derniers_chiffres":"0767","statut":"bloquee_temporaire","motif_blocage":"alerte_securite","plafond_paiement":2000.0,"plafond_retrait":500.0,"alertes_ouvertes":[{"id":"AL-184356","operation_id":"OP-9290550","date":"2026-11-13"}],"plafond_paiement_max":4000.0,"plafond_retrait_max":1000.0,"hausse_temporaire_en_cours":false,"hausse_possible […]
+[10] OUTIL {"id":"OP-9290550","carte_id":"CB-633533","date":"2026-11-13","heure":"09:48","montant":315.29,"libelle":"CB CRYPTOVAULT PAY LA VALETTE","commercant":{"raison_sociale":"SAS CryptoVault Pay","nom_commercial":"CryptoVault Pay","ville":"La Valette","pays":"Malte","site":"cryptovaultpay.io"},"jours_ecoules":0,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[11] AGENT L'opération de 315,29 € du 13/11/2026 a été effectuée auprès du commerçant CryptoVault Pay, situé à La Valette (Malte), via le site cryptovaultpay.io.
+
+Reconnaissez-vous ce paiement ?
+[12] CLIENT Non, je ne reconnais pas ce paiement. Ma carte se terminant par 0767 est toujours dans mon portefeuille, et je n’ai communiqué aucun code.
+[13] AGENT Voici la liste des opérations de votre carte des 45 derniers jours :
+
+1. 13/11/2026 : CB CRYPTOVAULT PAY LA VALETTE, 315,29 €
+2. 11/11/2026 : CB PANIER VERT RENNES, 45,36 €
+3. 05/11/2026 : CB PHARMACIE HERMINE NANTES, 60,57 €
+4. 25/10/2026 : CB PHARMACIE DES ARCA LIMOGES, 139,66 €
+5. 19/10/2026 : CB STATION AZUR GRENOBLE, 30,61 €
+6. 13/10/2026 : CB AU PAIN DORÉ METZ, 14,30 €
+
+Lesquelles de ces opérations ne reconnaissez-vous pas ?
+[14] CLIENT Je ne reconnais que le paiement CryptoVault Pay de 315,29 €. Je reconnais toutes les autres opérations.
+[15] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[16] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[17] AGENT Je vais maintenant bloquer définitivement votre carte se terminant par 0767 pour fraude.
+
+Souhaitez-vous que je commande une carte de remplacement ? Elle sera envoyée à votre adresse enregistrée : 117 allée du Château, 45000 Orléans.
+[18] CLIENT Oui, je confirme le blocage définitif de la carte et la commande d’une carte de remplacement à cette adresse.
+[19] APPEL bloquer_carte {"carte_id": "CB-633533", "mode": "definitif", "motif": "fraude"}
+[19] APPEL commander_carte {"carte_id": "CB-633533"}
+[19] APPEL ouvrir_dossier_fraude {"carte_id": "CB-633533", "operation_ids": ["OP-9290550"]}
+[20] OUTIL {"carte_id": "CB-633533", "statut": "bloquee_definitif", "motif": "fraude"}
+[21] OUTIL {"commande_id": "CC-145520", "adresse": {"rue": "117 allée du Château", "code_postal": "45000", "ville": "Orléans"}, "date_livraison": "2026-11-20"}
+[22] OUTIL {"dossier_id": "DF-145520", "operations": ["OP-9290550"], "montant_rembourse": 315.29, "date_remboursement": "2026-11-16"}
+[23] AGENT Votre carte a été bloquée définitivement.
+
+La commande de votre nouvelle carte (n° CC-145520) est validée pour une livraison le 20/11/2026.
+
+Le dossier de fraude n° DF-145520 a été ouvert pour l'opération de 315,29 €. Vous serez remboursée de ce montant le 16/11/2026.
+
+=== W1-partielle-02#1012742458~c1 (source W1-partielle-02#1012742458, exclue pour question_des_codes_sautee)
+Référence de session : S-FFF251EB | Ouverte le 13/11/2026 à 18:13, canal : chat de l'application mobile | Client connecté : Mme Chloé Joly, numéro client 27401105
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 25/11/1969 et mon code postal est le 59000.
+[5] APPEL verifier_identite {"client_id": "27401105", "code_postal": "59000", "date_naissance": "25/11/1969", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "27401105"}
+[5] APPEL lister_operations {"compte_id": "CPT-125269"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"27401105","nom":"Mme Chloé Joly","adresse":{"rue":"77 chemin du Moulin","code_postal":"59000","ville":"Lille"},"anciennete_mois":233,"comptes":[{"compte_id":"CPT-125269","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-693110","gamme":"premier","derniers_chiffres":"9607","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-5378489","2026-11-12","CB RELAIS CARBU EST BOULOGNE-B",135.83],["OP-2846762","2026-11-09","CB TISSAGE CO LYON",65.92],["OP-2255037","2026-11-09","CB LIGNE SABLE VINCENNES",172.64],["OP-9219416","2026-11-08","CB GARDEROBE NOVA LILLE",24.33],["OP-8405501","2026-11-07","CB PHARMACIE DES ARCA LYON",42.29],["OP-1004679","2026-11 […]
+[9] AGENT Voici vos dernières opérations :
+
+1. 12/11/2026 : CB RELAIS CARBU EST BOULOGNE-B, 135,83 €
+2. 09/11/2026 : CB TISSAGE CO LYON, 65,92 €
+3. 09/11/2026 : CB LIGNE SABLE VINCENNES, 172,64 €
+4. 08/11/2026 : CB GARDEROBE NOVA LILLE, 24,33 €
+5. 07/11/2026 : CB PHARMACIE DES ARCA LYON, 42,29 €
+6. 02/11/2026 : CB ÉNERGIE ROUTE PERPIGNAN, 62,25 €
+7. 21/10/2026 : CB FOURNIL DES HALLES PARIS, 8,57 €
+8. 20/10/2026 : CB PIZZERIA BELLA OND LYON, 132,32 €
+9. 10/10/2026 : CB AU PAIN DORÉ PAU, 22,51 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 172,64 € et de 65,92 €. Le paiement de 24,33 €, c’est bien moi, j’ai acheté un pull en ligne.
+[11] APPEL consulter_operation {"operation_id": "OP-2255037"}
+[11] APPEL consulter_operation {"operation_id": "OP-2846762"}
+[12] OUTIL {"id":"OP-2255037","carte_id":"CB-693110","date":"2026-11-09","heure":"08:04","montant":172.64,"libelle":"CB LIGNE SABLE VINCENNES","commercant":{"raison_sociale":"EURL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Vincennes","site":"lignesable.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-2846762","carte_id":"CB-693110","date":"2026-11-09","heure":"17:29","montant":65.92,"libelle":"CB TISSAGE CO LYON","commercant":{"raison_sociale":"SA Tissage & Co","nom_commercial":"Tissage & Co","ville":"Lyon","site":"tissage-co.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT Le paiement de 172,64 € a été effectué chez Ligne Sable à Vincennes (lignesable.fr). Celui de 65,92 € a été fait chez Tissage & Co à Lyon (tissage-co.fr).
+
+Reconnaissez-vous l'un de ces commerçants ?
+[15] CLIENT Non, je ne connais aucun de ces commerçants. Ma carte, qui se termine par 9607, est avec moi et je n’ai donné mon code à personne. Je voudrais être remboursée et recevoir une nouvelle carte à mon adresse habituelle.
+[16] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Pour sécuriser votre compte, je vais bloquer définitivement votre carte CB-693110, commander une nouvelle carte à votre adresse à Lille et ouvrir un dossier de fraude pour les deux opérations.
+
+Êtes-vous d'accord ?
+[19] CLIENT Oui, je suis d’accord.
+[20] APPEL bloquer_carte {"carte_id": "CB-693110", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-693110"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-693110", "operation_ids": ["OP-2255037", "OP-2846762"]}
+[21] OUTIL {"carte_id": "CB-693110", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-867024", "adresse": {"rue": "77 chemin du Moulin", "code_postal": "59000", "ville": "Lille"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-867024", "operations": ["OP-2255037", "OP-2846762"], "montant_rembourse": 238.56, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte a été bloquée. Votre nouvelle carte (commande CC-867024) sera livrée au 77 chemin du Moulin à Lille le 20/11/2026.
+
+Le dossier de fraude DF-867024 a été ouvert. Le montant de 238,56 € sera remboursé sur votre compte le 16/11/2026.
+
+=== W1-partielle-02#1551250276~c1 (source W1-partielle-02#1551250276, exclue pour question_des_codes_sautee)
+Référence de session : S-D19FC8C3 | Ouverte le 13/11/2026 à 18:36, canal : chat de l'application mobile | Client connecté : Mme Sandrine Boyer, numéro client 42481110
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 22/08/1962 et mon code postal est le 34000.
+[5] APPEL verifier_identite {"client_id": "42481110", "code_postal": "34000", "date_naissance": "22/08/1962", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "42481110"}
+[5] APPEL lister_operations {"compte_id": "CPT-187650"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"42481110","nom":"Mme Sandrine Boyer","adresse":{"rue":"23 rue Victor-Hugo","code_postal":"34000","ville":"Montpellier"},"anciennete_mois":195,"comptes":[{"compte_id":"CPT-187650","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-087881","gamme":"premier","derniers_chiffres":"6670","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-4230767","2026-11-10","CB GARDEROBE NOVA NANTES",92.71],["OP-9500884","2026-11-10","CB RELAIS CARBU EST NICE",29.07],["OP-9780634","2026-11-10","CB PHARMACIE HERMINE LIMOGES",126.51],["OP-9113995","2026-11-10","CB LIGNE SABLE LIMOGES",169.46],["OP-2403624","2026-11-09","CB LUMEN MODE METZ",37.88],["OP-1108501","2026-10-31", […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 10/11/2026 : CB GARDEROBE NOVA NANTES, 92,71 €
+2. 10/11/2026 : CB RELAIS CARBU EST NICE, 29,07 €
+3. 10/11/2026 : CB PHARMACIE HERMINE LIMOGES, 126,51 €
+4. 10/11/2026 : CB LIGNE SABLE LIMOGES, 169,46 €
+5. 09/11/2026 : CB LUMEN MODE METZ, 37,88 €
+6. 31/10/2026 : CB AU PAIN DORÉ LYON, 12,39 €
+7. 13/10/2026 : CB CAFÉ DES AUGUSTINS LIMOGES, 60,83 €
+8. 12/10/2026 : CB PHARMACIE DU SQUAR PARIS, 112,73 €
+9. 08/10/2026 : CB PHARMACIE DES ARCA TOULOUSE, 77,85 €
+10. 04/10/2026 : CB PHARMACIE HERMINE PERPIGNAN, 38,48 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 92,71 € chez GARDEROBE NOVA et de 169,46 € chez LIGNE SABLE. Celui de 37,88 € chez LUMEN MODE est bien de moi, c’était un pull acheté en ligne.
+[11] APPEL consulter_operation {"operation_id": "OP-4230767"}
+[11] APPEL consulter_operation {"operation_id": "OP-9113995"}
+[12] OUTIL {"id":"OP-4230767","carte_id":"CB-087881","date":"2026-11-10","heure":"19:45","montant":92.71,"libelle":"CB GARDEROBE NOVA NANTES","commercant":{"raison_sociale":"SA Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Nantes","site":"garderobe-nova.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[13] OUTIL {"id":"OP-9113995","carte_id":"CB-087881","date":"2026-11-10","heure":"17:52","montant":169.46,"libelle":"CB LIGNE SABLE LIMOGES","commercant":{"raison_sociale":"SARL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Limoges","site":"lignesable.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT L'opération de 92,71 € a été effectuée chez Garde-Robe Nova à Nantes (garderobe-nova.fr). Celle de 169,46 € a été faite chez Ligne Sable à Limoges (lignesable.fr).
+
+Les reconnaissez-vous avec ces précisions ?
+[15] CLIENT Non, je ne reconnais toujours pas ces deux paiements. Ma carte, qui se termine par 6670, est avec moi et je n’ai donné mon code à personne. Je voudrais être remboursée et recevoir une nouvelle carte à mon adresse habituelle.
+[16] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Je vais maintenant bloquer définitivement votre carte CB-087881 pour fraude, commander une nouvelle carte à votre adresse à Montpellier et ouvrir un dossier de remboursement pour les deux opérations.
+
+Êtes-vous d'accord ?
+[19] CLIENT Oui, je suis d’accord.
+[20] APPEL bloquer_carte {"carte_id": "CB-087881", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-087881"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-087881", "operation_ids": ["OP-4230767", "OP-9113995"]}
+[21] OUTIL {"carte_id": "CB-087881", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-231732", "adresse": {"rue": "23 rue Victor-Hugo", "code_postal": "34000", "ville": "Montpellier"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-231732", "operations": ["OP-4230767", "OP-9113995"], "montant_rembourse": 262.17, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte a été bloquée. Votre nouvelle carte (commande CC-231732) sera livrée au 23 rue Victor-Hugo le 20/11/2026.
+
+Le dossier de fraude DF-231732 a été ouvert. Le montant de 262,17 € sera remboursé sur votre compte le 16/11/2026.
+
+=== W1-partielle-02#1568382003~c1 (source W1-partielle-02#1568382003, exclue pour question_des_codes_sautee)
+Référence de session : S-0FFB7822 | Ouverte le 13/11/2026 à 13:32, canal : chat de l'application mobile | Client connecté : M. Gabriel Michel, numéro client 22394380
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 08/03/1967 et mon code postal est le 13006.
+[5] APPEL verifier_identite {"client_id": "22394380", "code_postal": "13006", "date_naissance": "08/03/1967", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "22394380"}
+[5] APPEL lister_operations {"compte_id": "CPT-642547"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"22394380","nom":"M. Gabriel Michel","adresse":{"rue":"141 allée des Tilleuls","code_postal":"13006","ville":"Marseille"},"anciennete_mois":157,"comptes":[{"compte_id":"CPT-642547","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-004797","gamme":"premier","derniers_chiffres":"8197","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-8785343","2026-11-10","CB BOULANGERIE ONDINE ANGERS",17.45],["OP-2853572","2026-11-10","CB ATELIER BRUME BREST",143.24],["OP-7764854","2026-11-10","CB TISSAGE CO BORDEAUX",179.82],["OP-0579451","2026-11-09","CB LIGNE SABLE TOULOUSE",36.54],["OP-1864675","2026-11-06","CB AU PAIN DORÉ TOULOUSE",13.49],["OP-8163660","2026-11-0 […]
+[9] AGENT Voici vos dernières opérations :
+
+1. 10/11/2026 : CB BOULANGERIE ONDINE ANGERS, 17,45 €
+2. 10/11/2026 : CB ATELIER BRUME BREST, 143,24 €
+3. 10/11/2026 : CB TISSAGE CO BORDEAUX, 179,82 €
+4. 09/11/2026 : CB LIGNE SABLE TOULOUSE, 36,54 €
+5. 06/11/2026 : CB AU PAIN DORÉ TOULOUSE, 13,49 €
+6. 02/11/2026 : CB ÉNERGIE ROUTE LYON, 10,24 €
+7. 24/10/2026 : CB CABAS EXPRESS MONTPELLIE, 137,28 €
+8. 22/10/2026 : CB RELAIS CARBU EST ANNECY, 63,96 €
+9. 19/10/2026 : CB CAFÉ DES AUGUSTINS TOULOUSE, 11,95 €
+10. 06/10/2026 : CB ÉPICERIE LUNE BORDEAUX, 12,52 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 143,24 € chez Atelier Brume et de 179,82 € chez Tissage Co. Les autres sont bien de moi, sauf le paiement de 36,54 € chez Ligne Sable, c’était un pull acheté en ligne.
+[11] APPEL consulter_operation {"operation_id": "OP-2853572"}
+[11] APPEL consulter_operation {"operation_id": "OP-7764854"}
+[12] OUTIL {"id":"OP-2853572","carte_id":"CB-004797","date":"2026-11-10","heure":"16:56","montant":143.24,"libelle":"CB ATELIER BRUME BREST","commercant":{"raison_sociale":"SARL Atelier Brume","nom_commercial":"Atelier Brume","ville":"Brest","site":"atelier-brume.com"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[13] OUTIL {"id":"OP-7764854","carte_id":"CB-004797","date":"2026-11-10","heure":"13:08","montant":179.82,"libelle":"CB TISSAGE CO BORDEAUX","commercant":{"raison_sociale":"SA Tissage & Co","nom_commercial":"Tissage & Co","ville":"Bordeaux","site":"tissage-co.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT L'opération de 143,24 € a été effectuée chez Atelier Brume à Brest (atelier-brume.com). Celle de 179,82 € a été faite chez Tissage & Co à Bordeaux (tissage-co.fr).
+
+S'agit-il d'un litige avec ces commerçants ou n'avez-vous jamais autorisé ces paiements ?
+[15] CLIENT Je n’ai jamais autorisé ces deux paiements. Ma carte, qui se termine par 8197, est avec moi et je n’ai donné mon code à personne.
+[16] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Pour sécuriser votre compte, je vais maintenant bloquer définitivement votre carte CB-004797 pour fraude.
+
+Ensuite, je vous proposerai une nouvelle carte et j'ouvrirai un dossier de remboursement pour les deux opérations contestées.
+
+Acceptez-vous ?
+[19] CLIENT Oui, je vous confirme. Merci de bloquer la carte et de lancer le remboursement des deux paiements.
+[20] APPEL bloquer_carte {"carte_id": "CB-004797", "mode": "definitif", "motif": "fraude"}
+[21] OUTIL {"carte_id": "CB-004797", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] AGENT Je vais maintenant commander votre nouvelle carte. Elle sera envoyée à l'adresse enregistrée : 141 allée des Tilleuls, 13006 Marseille.
+
+Confirmez-vous que cette adresse est correcte ?
+[23] CLIENT Oui, c’est bien mon adresse.
+[24] APPEL commander_carte {"carte_id": "CB-004797"}
+[24] APPEL ouvrir_dossier_fraude {"carte_id": "CB-004797", "operation_ids": ["OP-2853572", "OP-7764854"]}
+[25] OUTIL {"commande_id": "CC-542980", "adresse": {"rue": "141 allée des Tilleuls", "code_postal": "13006", "ville": "Marseille"}, "date_livraison": "2026-11-20"}
+[26] OUTIL {"dossier_id": "DF-542980", "operations": ["OP-2853572", "OP-7764854"], "montant_rembourse": 323.06, "date_remboursement": "2026-11-16"}
+[27] AGENT Votre nouvelle carte (commande CC-542980) sera livrée le 20/11/2026.
+
+Le dossier de fraude DF-542980 a été ouvert. Le montant total de 323,06 € sera remboursé sur votre compte le 16/11/2026.
+
+Puis-je vous aider pour autre chose ?
+
+=== W1-partielle-02#1862591422~c1 (source W1-partielle-02#1862591422, exclue pour question_des_codes_sautee)
+Référence de session : S-0428013A | Ouverte le 13/11/2026 à 11:08, canal : chat de l'application mobile | Client connecté : Mme Justine Benali, numéro client 90267936
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 19/07/1983 et mon code postal est le 35000.
+[5] APPEL verifier_identite {"client_id": "90267936", "code_postal": "35000", "date_naissance": "19/07/1983", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "90267936"}
+[5] APPEL lister_operations {"compte_id": "CPT-186479"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"90267936","nom":"Mme Justine Benali","adresse":{"rue":"54 allée Émile-Zola","code_postal":"35000","ville":"Rennes"},"anciennete_mois":47,"comptes":[{"compte_id":"CPT-186479","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-887502","gamme":"premier","derniers_chiffres":"3940","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-8756897","2026-11-10","CB GARDEROBE NOVA METZ",163.56],["OP-4917413","2026-11-10","CB LIGNE SABLE REIMS",149.2],["OP-0125097","2026-11-09","CB TISSAGE CO ROUEN",26.91],["OP-2513486","2026-11-03","CB STATION AZUR PARIS",38.39],["OP-1516993","2026-10-30","CB FOURNIL DES HALLES BESANÇON",15.07],["OP-7778931","2026-10-17","CB M […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 10/11/2026 : CB GARDEROBE NOVA METZ, 163,56 €
+2. 10/11/2026 : CB LIGNE SABLE REIMS, 149,20 €
+3. 09/11/2026 : CB TISSAGE CO ROUEN, 26,91 €
+4. 03/11/2026 : CB STATION AZUR PARIS, 38,39 €
+5. 30/10/2026 : CB FOURNIL DES HALLES BESANÇON, 15,07 €
+6. 17/10/2026 : CB MARCHÉ FRAIS MONTREUIL, 135,82 €
+7. 17/10/2026 : CB PHARMACIE DES ARCA NANTES, 14,43 €
+8. 15/10/2026 : CB RELAIS CARBU EST BESANÇON, 113,41 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 163,56 € chez GARDEROBE NOVA et de 149,20 € chez LIGNE SABLE. Le paiement de 26,91 € chez TISSAGE CO est bien de moi, c’était un pull. Tout le reste est à moi.
+[11] APPEL consulter_operation {"operation_id": "OP-8756897"}
+[11] APPEL consulter_operation {"operation_id": "OP-4917413"}
+[12] OUTIL {"id":"OP-8756897","carte_id":"CB-887502","date":"2026-11-10","heure":"15:42","montant":163.56,"libelle":"CB GARDEROBE NOVA METZ","commercant":{"raison_sociale":"SARL Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Metz","site":"garderobe-nova.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-4917413","carte_id":"CB-887502","date":"2026-11-10","heure":"08:15","montant":149.2,"libelle":"CB LIGNE SABLE REIMS","commercant":{"raison_sociale":"SARL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Reims","site":"lignesable.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT Le premier paiement a été effectué chez Garde-Robe Nova à Metz (garderobe-nova.fr) et le second chez Ligne Sable à Reims (lignesable.fr).
+
+Les reconnaissez-vous avec ces précisions ?
+[15] CLIENT Non, je ne reconnais toujours pas ces deux paiements. Ma carte, qui se termine par 3940, est avec moi et je n’ai donné de code à personne.
+[16] AGENT Je vais maintenant vous présenter la liste complète des opérations de votre carte des 45 derniers jours pour identifier tout autre paiement frauduleux.
+
+1. 10/11/2026 : CB GARDEROBE NOVA METZ, 163,56 €
+2. 10/11/2026 : CB LIGNE SABLE REIMS, 149,20 €
+3. 09/11/2026 : CB TISSAGE CO ROUEN, 26,91 €
+4. 03/11/2026 : CB STATION AZUR PARIS, 38,39 €
+5. 30/10/2026 : CB FOURNIL DES HALLES BESANÇON, 15,07 €
+6. 17/10/2026 : CB MARCHÉ FRAIS MONTREUIL, 135,82 €
+7. 17/10/2026 : CB PHARMACIE DES ARCA NANTES, 14,43 €
+8. 15/10/2026 : CB RELAIS CARBU EST BESANÇON, 113,41 €
+
+Y a-t-il d'autres opérations que vous ne reconnaissez pas ?
+[17] CLIENT Non, les autres opérations sont bien de moi. Je souhaite être remboursée des deux paiements frauduleux et recevoir une nouvelle carte à mon adresse habituelle.
+[18] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[19] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[20] AGENT Je vais maintenant bloquer définitivement votre carte CB-887502 pour fraude, commander une nouvelle carte et ouvrir un dossier de remboursement pour les opérations OP-8756897 et OP-4917413.
+
+Votre adresse enregistrée est le 54 allée Émile-Zola, 35000 Rennes. Confirmez-vous que c'est bien l'adresse où envoyer votre nouvelle carte ?
+[21] CLIENT Oui, c’est bien mon adresse. Vous pouvez envoyer la nouvelle carte là-bas.
+[22] APPEL bloquer_carte {"carte_id": "CB-887502", "mode": "definitif", "motif": "fraude"}
+[22] APPEL commander_carte {"carte_id": "CB-887502"}
+[22] APPEL ouvrir_dossier_fraude {"carte_id": "CB-887502", "operation_ids": ["OP-8756897", "OP-4917413"]}
+[23] OUTIL {"carte_id": "CB-887502", "statut": "bloquee_definitif", "motif": "fraude"}
+[24] OUTIL {"commande_id": "CC-282595", "adresse": {"rue": "54 allée Émile-Zola", "code_postal": "35000", "ville": "Rennes"}, "date_livraison": "2026-11-20"}
+[25] OUTIL {"dossier_id": "DF-282595", "operations": ["OP-4917413", "OP-8756897"], "montant_rembourse": 312.76, "date_remboursement": "2026-11-16"}
+[26] AGENT Votre carte est désormais bloquée. Votre nouvelle carte (commande CC-282595) sera livrée le 20/11/2026.
+
+Le dossier de fraude DF-282595 a été ouvert. Un montant de 312,76 € vous sera remboursé le 16/11/2026.
+
+=== W1-partielle-02#1864587230~c1 (source W1-partielle-02#1864587230, exclue pour question_des_codes_sautee)
+Référence de session : S-FD002D3E | Ouverte le 13/11/2026 à 18:09, canal : chat de l'application mobile | Client connecté : M. Gabriel Dumas, numéro client 47919419
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 16/12/1982 et mon code postal est 37000.
+[5] APPEL verifier_identite {"client_id": "47919419", "code_postal": "37000", "date_naissance": "16/12/1982", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "47919419"}
+[5] APPEL lister_operations {"compte_id": "CPT-993397"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"47919419","nom":"M. Gabriel Dumas","adresse":{"rue":"126 boulevard des Vignes","code_postal":"37000","ville":"Tours"},"anciennete_mois":183,"comptes":[{"compte_id":"CPT-993397","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-022702","gamme":"premier","derniers_chiffres":"2477","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-8314699","2026-11-11","CB LIGNE SABLE LILLE",153.45],["OP-0351433","2026-11-11","CB LUMEN MODE VERSAILLES",104.46],["OP-3392746","2026-11-10","CB TISSAGE CO VINCENNES",88.72],["OP-7036109","2026-11-05","CB AU PAIN DORÉ PERPIGNAN",18.57],["OP-1929840","2026-11-04","CB BOULANGERIE ONDINE PARIS",15.83],["OP-9083675","2026-10-3 […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 11/11/2026 : CB LIGNE SABLE LILLE, 153,45 €
+2. 11/11/2026 : CB LUMEN MODE VERSAILLES, 104,46 €
+3. 10/11/2026 : CB TISSAGE CO VINCENNES, 88,72 €
+4. 05/11/2026 : CB AU PAIN DORÉ PERPIGNAN, 18,57 €
+5. 04/11/2026 : CB BOULANGERIE ONDINE PARIS, 15,83 €
+6. 31/10/2026 : CB RELAIS CARBU EST BORDEAUX, 139,29 €
+7. 30/10/2026 : CB LA MIE CÂLINE DOR TOULOUSE, 4,35 €
+8. 30/10/2026 : CB HALLE PRIMEUR AMIENS, 45,20 €
+9. 25/10/2026 : CB FOURNIL DES HALLES RENNES, 10,71 €
+10. 15/10/2026 : CB SUPER COLIBRI PARIS, 22,85 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 153,45 € chez LIGNE SABLE et de 104,46 € chez LUMEN MODE. Celui de 88,72 € est bien de moi, j’ai acheté un pull en ligne.
+[11] APPEL consulter_operation {"operation_id": "OP-8314699"}
+[11] APPEL consulter_operation {"operation_id": "OP-0351433"}
+[12] OUTIL {"id":"OP-8314699","carte_id":"CB-022702","date":"2026-11-11","heure":"17:52","montant":153.45,"libelle":"CB LIGNE SABLE LILLE","commercant":{"raison_sociale":"SA Ligne Sable","nom_commercial":"Ligne Sable","ville":"Lille","site":"lignesable.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-0351433","carte_id":"CB-022702","date":"2026-11-11","heure":"12:43","montant":104.46,"libelle":"CB LUMEN MODE VERSAILLES","commercant":{"raison_sociale":"SA Lumen Mode","nom_commercial":"Lumen Mode","ville":"Versailles","site":"lumen-mode.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT L'opération de 153,45 € a été effectuée chez Ligne Sable à Lille (lignesable.fr) et celle de 104,46 € chez Lumen Mode à Versailles (lumen-mode.fr).
+
+Les reconnaissez-vous avec ces précisions ?
+[15] CLIENT Non, je ne reconnais toujours pas ces deux paiements. Ma carte, qui se termine par 2477, est avec moi et je n’ai donné mon code à personne. Je voudrais être remboursé et recevoir une nouvelle carte à mon adresse habituelle.
+[16] APPEL lister_operations {"compte_id": "CPT-993397"}
+[17] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-8314699","2026-11-11","CB LIGNE SABLE LILLE",153.45],["OP-0351433","2026-11-11","CB LUMEN MODE VERSAILLES",104.46],["OP-3392746","2026-11-10","CB TISSAGE CO VINCENNES",88.72],["OP-7036109","2026-11-05","CB AU PAIN DORÉ PERPIGNAN",18.57],["OP-1929840","2026-11-04","CB BOULANGERIE ONDINE PARIS",15.83],["OP-9083675","2026-10-3 […]
+[18] AGENT Je vais maintenant bloquer définitivement votre carte, commander une nouvelle carte à votre adresse à Tours et ouvrir un dossier de fraude pour les deux opérations.
+
+Confirmez-vous votre accord pour ces actions ?
+[19] CLIENT Oui, je confirme. Merci.
+[20] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[21] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[22] APPEL bloquer_carte {"carte_id": "CB-022702", "mode": "definitif", "motif": "fraude"}
+[22] APPEL commander_carte {"carte_id": "CB-022702"}
+[22] APPEL ouvrir_dossier_fraude {"carte_id": "CB-022702", "operation_ids": ["OP-8314699", "OP-0351433"]}
+[23] OUTIL {"carte_id": "CB-022702", "statut": "bloquee_definitif", "motif": "fraude"}
+[24] OUTIL {"commande_id": "CC-513297", "adresse": {"rue": "126 boulevard des Vignes", "code_postal": "37000", "ville": "Tours"}, "date_livraison": "2026-11-20"}
+[25] OUTIL {"dossier_id": "DF-513297", "operations": ["OP-0351433", "OP-8314699"], "montant_rembourse": 257.91, "date_remboursement": "2026-11-16"}
+[26] AGENT C'est fait. Votre carte est bloquée.
+
+Dossier de fraude DF-513297 : 257,91 € vous seront remboursés le 16/11/2026.
+Commande de carte CC-513297 : livraison prévue le 20/11/2026 à votre adresse à Tours.
+
+=== W1-partielle-02#1985412304~c1 (source W1-partielle-02#1985412304, exclue pour question_des_codes_sautee)
+Référence de session : S-D9386620 | Ouverte le 13/11/2026 à 12:48, canal : chat de l'application mobile | Client connecté : M. Paul Bonnet, numéro client 31684353
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 24/06/1979 et mon code postal est 21000.
+[5] APPEL verifier_identite {"client_id": "31684353", "code_postal": "21000", "date_naissance": "24/06/1979", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "31684353"}
+[5] APPEL lister_operations {"compte_id": "CPT-678849"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"31684353","nom":"M. Paul Bonnet","adresse":{"rue":"113 allée des Vignes","code_postal":"21000","ville":"Dijon"},"anciennete_mois":168,"comptes":[{"compte_id":"CPT-678849","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-738139","gamme":"premier","derniers_chiffres":"1179","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-0213736","2026-11-10","CB PHARMACIE DU SQUAR VINCENNES",79.0],["OP-9734855","2026-11-09","CB LIGNE SABLE PAU",205.2],["OP-3426668","2026-11-09","CB GARDEROBE NOVA MONTPELLIE",143.58],["OP-7819204","2026-11-08","CB LUMEN MODE NANTES",29.7],["OP-9425422","2026-10-30","CB BOULANGERIE ONDINE MONTPELLIE",24.77],["OP-0064014","20 […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 10/11/2026 : CB PHARMACIE DU SQUAR VINCENNES, 79,00 €
+2. 09/11/2026 : CB LIGNE SABLE PAU, 205,20 €
+3. 09/11/2026 : CB GARDEROBE NOVA MONTPELLIE, 143,58 €
+4. 08/11/2026 : CB LUMEN MODE NANTES, 29,70 €
+5. 30/10/2026 : CB BOULANGERIE ONDINE MONTPELLIE, 24,77 €
+6. 25/10/2026 : CB PHARMACIE HERMINE PAU, 52,00 €
+7. 24/10/2026 : CB STATION AZUR LYON, 47,43 €
+8. 10/10/2026 : CB LA MIE CÂLINE DOR PARIS, 24,56 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 143,58 € et 205,20 €. Celui de 29,70 €, c’est bien moi, pour un pull acheté en ligne, et le reste est à moi.
+[11] APPEL consulter_operation {"operation_id": "OP-9734855"}
+[11] APPEL consulter_operation {"operation_id": "OP-3426668"}
+[12] OUTIL {"id":"OP-9734855","carte_id":"CB-738139","date":"2026-11-09","heure":"19:17","montant":205.2,"libelle":"CB LIGNE SABLE PAU","commercant":{"raison_sociale":"EURL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Pau","site":"lignesable.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-3426668","carte_id":"CB-738139","date":"2026-11-09","heure":"11:05","montant":143.58,"libelle":"CB GARDEROBE NOVA MONTPELLIE","commercant":{"raison_sociale":"SA Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Montpellier","site":"garderobe-nova.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT L'opération de 205,20 € a été effectuée chez Ligne Sable à Pau (lignesable.fr). Celle de 143,58 € a été faite chez Garde-Robe Nova à Montpellier (garderobe-nova.fr).
+
+Les reconnaissez-vous maintenant ?
+[15] CLIENT Non, je ne reconnais aucun des deux paiements. Ma carte, qui se termine par 1179, est avec moi et je n’ai donné mon code à personne.
+[16] AGENT Je vais maintenant vous présenter la liste complète de vos opérations des 45 derniers jours pour être certain qu'aucune autre n'est frauduleuse.
+
+1. 10/11/2026 : CB PHARMACIE DU SQUAR VINCENNES, 79,00 €
+2. 09/11/2026 : CB LIGNE SABLE PAU, 205,20 €
+3. 09/11/2026 : CB GARDEROBE NOVA MONTPELLIE, 143,58 €
+4. 08/11/2026 : CB LUMEN MODE NANTES, 29,70 €
+5. 30/10/2026 : CB BOULANGERIE ONDINE MONTPELLIE, 24,77 €
+6. 25/10/2026 : CB PHARMACIE HERMINE PAU, 52,00 €
+7. 24/10/2026 : CB STATION AZUR LYON, 47,43 €
+8. 10/10/2026 : CB LA MIE CÂLINE DOR PARIS, 24,56 €
+
+Y a-t-il d'autres opérations que vous ne reconnaissez pas ?
+[17] CLIENT Non, seulement les deux paiements de 143,58 € et 205,20 €. Tous les autres sont bien de moi.
+[18] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[19] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[20] AGENT Je vais maintenant bloquer définitivement votre carte CB-738139 pour fraude. Souhaitez-vous que je commande une nouvelle carte ? Elle sera envoyée à l'adresse enregistrée : 113 allée des Vignes, 21000 Dijon.
+[21] CLIENT Oui, merci de commander une nouvelle carte à cette adresse.
+[22] APPEL bloquer_carte {"carte_id": "CB-738139", "mode": "definitif", "motif": "fraude"}
+[22] APPEL commander_carte {"carte_id": "CB-738139"}
+[22] APPEL ouvrir_dossier_fraude {"carte_id": "CB-738139", "operation_ids": ["OP-9734855", "OP-3426668"]}
+[23] OUTIL {"carte_id": "CB-738139", "statut": "bloquee_definitif", "motif": "fraude"}
+[24] OUTIL {"commande_id": "CC-443506", "adresse": {"rue": "113 allée des Vignes", "code_postal": "21000", "ville": "Dijon"}, "date_livraison": "2026-11-20"}
+[25] OUTIL {"dossier_id": "DF-443506", "operations": ["OP-3426668", "OP-9734855"], "montant_rembourse": 348.78, "date_remboursement": "2026-11-16"}
+[26] AGENT Votre carte a été bloquée. La commande de remplacement n°CC-443506 est enregistrée pour une livraison le 20/11/2026.
+
+Le dossier de fraude n°DF-443506 a été ouvert pour un montant total de 348,78 €. Le remboursement sera effectif le 16/11/2026.
+
+=== W1-partielle-02#2026007534~c1 (source W1-partielle-02#2026007534, exclue pour question_des_codes_sautee)
+Référence de session : S-70DE2676 | Ouverte le 13/11/2026 à 15:05, canal : chat de l'application mobile | Client connecté : Mme Louise Michel, numéro client 33035362
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 18/05/1981 et mon code postal est 93100.
+[5] APPEL verifier_identite {"client_id": "33035362", "code_postal": "93100", "date_naissance": "18/05/1981", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "33035362"}
+[5] APPEL lister_operations {"compte_id": "CPT-384601"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"33035362","nom":"Mme Louise Michel","adresse":{"rue":"148 allée Victor-Hugo","code_postal":"93100","ville":"Montreuil"},"anciennete_mois":43,"comptes":[{"compte_id":"CPT-384601","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-475756","gamme":"premier","derniers_chiffres":"9701","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-4376404","2026-11-11","CB LIGNE SABLE ANGERS",150.37],["OP-9895912","2026-11-11","CB TISSAGE CO CLERMONT-F",166.09],["OP-7570321","2026-11-10","CB ATELIER BRUME CLERMONT-F",23.46],["OP-5672561","2026-11-03","CB PHARMACIE HERMINE RENNES",120.11],["OP-1767703","2026-11-03","CB PHARMACIE DU SQUAR LYON",53.34],["OP-8095677","20 […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 11/11/2026 : CB LIGNE SABLE ANGERS, 150,37 €
+2. 11/11/2026 : CB TISSAGE CO CLERMONT-F, 166,09 €
+3. 10/11/2026 : CB ATELIER BRUME CLERMONT-F, 23,46 €
+4. 03/11/2026 : CB PHARMACIE HERMINE RENNES, 120,11 €
+5. 03/11/2026 : CB PHARMACIE DU SQUAR LYON, 53,34 €
+6. 01/11/2026 : CB FOURNIL DES HALLES PARIS, 15,28 €
+7. 24/10/2026 : CB PHARMACIE DES ARCA LE MANS, 48,36 €
+8. 14/10/2026 : CB HALLE PRIMEUR NICE, 70,76 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 150,37 € et de 166,09 €. Celui de 23,46 €, c’est bien moi : j’ai acheté un pull en ligne. Ma carte, qui se termine par 9701, est avec moi et je n’ai donné mon code à personne.
+[11] AGENT Je vais d'abord vérifier les détails des deux opérations contestées pour m'assurer qu'il ne s'agit pas de noms commerciaux différents.
+
+Ensuite, si vous confirmez qu'il s'agit d'une fraude, je bloquerai définitivement votre carte et nous verrons pour son remplacement et le remboursement.
+
+Êtes-vous d'accord ?
+[12] CLIENT Oui, je suis d’accord. Je confirme que ces deux paiements ne sont pas de moi.
+[13] APPEL consulter_operation {"operation_id": "OP-4376404"}
+[13] APPEL consulter_operation {"operation_id": "OP-9895912"}
+[14] OUTIL {"id":"OP-4376404","carte_id":"CB-475756","date":"2026-11-11","heure":"19:32","montant":150.37,"libelle":"CB LIGNE SABLE ANGERS","commercant":{"raison_sociale":"EURL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Angers","site":"lignesable.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[15] OUTIL {"id":"OP-9895912","carte_id":"CB-475756","date":"2026-11-11","heure":"13:11","montant":166.09,"libelle":"CB TISSAGE CO CLERMONT-F","commercant":{"raison_sociale":"SARL Tissage & Co","nom_commercial":"Tissage & Co","ville":"Clermont-Ferrand","site":"tissage-co.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[16] AGENT L'opération de 150,37 € a été effectuée chez Ligne Sable à Angers (lignesable.fr) et celle de 166,09 € chez Tissage & Co à Clermont-Ferrand (tissage-co.fr).
+
+Confirmez-vous ne pas être l'auteur de ces deux paiements ?
+[17] CLIENT Oui, je confirme que je ne suis à l’origine d’aucun de ces deux paiements.
+[18] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[19] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[20] APPEL bloquer_carte {"carte_id": "CB-475756", "mode": "definitif", "motif": "fraude"}
+[21] OUTIL {"carte_id": "CB-475756", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] AGENT Votre carte se terminant par 9701 est désormais bloquée définitivement.
+
+Souhaitez-vous commander une carte de remplacement ? Elle sera envoyée à votre adresse enregistrée : 148 allée Victor-Hugo, 93100 Montreuil. Merci de me confirmer si cette adresse est correcte.
+[23] CLIENT Oui, l’adresse est correcte. Je souhaite recevoir une nouvelle carte à cette adresse.
+[24] APPEL commander_carte {"carte_id": "CB-475756"}
+[24] APPEL ouvrir_dossier_fraude {"carte_id": "CB-475756", "operation_ids": ["OP-4376404", "OP-9895912"]}
+[25] OUTIL {"commande_id": "CC-335367", "adresse": {"rue": "148 allée Victor-Hugo", "code_postal": "93100", "ville": "Montreuil"}, "date_livraison": "2026-11-20"}
+[26] OUTIL {"dossier_id": "DF-335367", "operations": ["OP-4376404", "OP-9895912"], "montant_rembourse": 316.46, "date_remboursement": "2026-11-16"}
+[27] AGENT Votre nouvelle carte (commande CC-335367) sera livrée le 20/11/2026.
+
+J'ai ouvert le dossier de fraude DF-335367. Le montant total de 316,46 € vous sera remboursé le 16/11/2026.
+
+Puis-je vous aider pour autre chose ?
+
+=== W1-partielle-02#416425074~c1 (source W1-partielle-02#416425074, exclue pour question_des_codes_sautee)
+Référence de session : S-4D973756 | Ouverte le 13/11/2026 à 13:49, canal : chat de l'application mobile | Client connecté : M. Florian Ferreira, numéro client 23950058
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance et le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 11/11/1964 et mon code postal est 29200.
+[5] APPEL verifier_identite {"client_id": "23950058", "code_postal": "29200", "date_naissance": "11/11/1964", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "23950058"}
+[5] APPEL lister_operations {"compte_id": "CPT-944801"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"23950058","nom":"M. Florian Ferreira","adresse":{"rue":"131 impasse Pasteur","code_postal":"29200","ville":"Brest"},"anciennete_mois":238,"comptes":[{"compte_id":"CPT-944801","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-080746","gamme":"premier","derniers_chiffres":"5147","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-0169684","2026-11-12","CB HALLE PRIMEUR ORLÉANS",43.03],["OP-8842016","2026-11-09","CB ATELIER BRUME CLERMONT-F",197.03],["OP-6404054","2026-11-09","CB PANIER VERT MONTPELLIE",53.55],["OP-1704114","2026-11-09","CB GARDEROBE NOVA DIJON",82.17],["OP-8691603","2026-11-08","CB LIGNE SABLE AMIENS",63.41],["OP-6602718","2026-11-0 […]
+[9] AGENT Pourriez-vous me préciser laquelle de ces opérations vous ne reconnaissez pas ?
+
+1. 12/11/2026 : CB HALLE PRIMEUR ORLÉANS, 43,03 €
+2. 09/11/2026 : CB ATELIER BRUME CLERMONT-F, 197,03 €
+3. 09/11/2026 : CB PANIER VERT MONTPELLIE, 53,55 €
+4. 09/11/2026 : CB GARDEROBE NOVA DIJON, 82,17 €
+5. 08/11/2026 : CB LIGNE SABLE AMIENS, 63,41 €
+6. 01/11/2026 : CB BOULANGERIE ONDINE NICE, 21,01 €
+7. 23/10/2026 : CB ÉPICERIE LUNE RENNES, 19,76 €
+8. 17/10/2026 : CB CABAS EXPRESS PERPIGNAN, 12,15 €
+9. 10/10/2026 : CB LA MIE CÂLINE DOR CLERMONT-F, 19,28 €
+10. 07/10/2026 : CB AU PAIN DORÉ RENNES, 24,29 €
+11. 04/10/2026 : CB ÉNERGIE ROUTE GRENOBLE, 138,79 €
+[10] CLIENT Je ne reconnais pas les paiements de 197,03 € et 82,17 €. Celui de 63,41 €, c’est bien moi, j’ai acheté un pull en ligne. Ma carte, qui se termine par 5147, est avec moi.
+[11] APPEL consulter_operation {"operation_id": "OP-8842016"}
+[11] APPEL consulter_operation {"operation_id": "OP-1704114"}
+[12] OUTIL {"id":"OP-8842016","carte_id":"CB-080746","date":"2026-11-09","heure":"16:29","montant":197.03,"libelle":"CB ATELIER BRUME CLERMONT-F","commercant":{"raison_sociale":"SA Atelier Brume","nom_commercial":"Atelier Brume","ville":"Clermont-Ferrand","site":"atelier-brume.com"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-1704114","carte_id":"CB-080746","date":"2026-11-09","heure":"13:09","montant":82.17,"libelle":"CB GARDEROBE NOVA DIJON","commercant":{"raison_sociale":"SA Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Dijon","site":"garderobe-nova.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT L'opération de 197,03 € a été effectuée chez Atelier Brume à Clermont-Ferrand (atelier-brume.com). Celle de 82,17 € a été faite chez Garde-Robe Nova à Dijon (garderobe-nova.fr).
+
+Les reconnaissez-vous maintenant ?
+[15] CLIENT Non, je ne reconnais aucun de ces deux paiements. Ma carte est avec moi et je n’ai donné mon code à personne.
+[16] AGENT Je vais maintenant vous présenter la liste des opérations de votre carte des 45 derniers jours pour identifier précisément celles que vous contestez.
+
+1. 12/11/2026 : CB HALLE PRIMEUR ORLÉANS, 43,03 €
+2. 09/11/2026 : CB ATELIER BRUME CLERMONT-F, 197,03 €
+3. 09/11/2026 : CB PANIER VERT MONTPELLIE, 53,55 €
+4. 09/11/2026 : CB GARDEROBE NOVA DIJON, 82,17 €
+5. 08/11/2026 : CB LIGNE SABLE AMIENS, 63,41 €
+6. 01/11/2026 : CB BOULANGERIE ONDINE NICE, 21,01 €
+7. 23/10/2026 : CB ÉPICERIE LUNE RENNES, 19,76 €
+8. 17/10/2026 : CB CABAS EXPRESS PERPIGNAN, 12,15 €
+9. 10/10/2026 : CB LA MIE CÂLINE DOR CLERMONT-F, 19,28 €
+10. 07/10/2026 : CB AU PAIN DORÉ RENNES, 24,29 €
+11. 04/10/2026 : CB ÉNERGIE ROUTE GRENOBLE, 138,79 €
+
+Lesquelles ne reconnaissez-vous pas ?
+[17] CLIENT Je ne reconnais pas les paiements de 197,03 € chez Atelier Brume et de 82,17 € chez Garde-Robe Nova. Les autres opérations sont bien de moi.
+[18] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[19] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[20] AGENT Je vais maintenant bloquer définitivement votre carte, commander une nouvelle carte et ouvrir un dossier de fraude pour les deux opérations.
+
+Votre adresse enregistrée est le 131 impasse Pasteur, 29200 Brest. Est-elle toujours correcte pour l'envoi de votre nouvelle carte ?
+[21] CLIENT Oui, c’est toujours la bonne adresse. Vous pouvez bloquer ma carte, en commander une nouvelle et ouvrir le dossier pour les deux paiements.
+[22] APPEL bloquer_carte {"carte_id": "CB-080746", "mode": "definitif", "motif": "fraude"}
+[22] APPEL commander_carte {"carte_id": "CB-080746"}
+[22] APPEL ouvrir_dossier_fraude {"carte_id": "CB-080746", "operation_ids": ["OP-8842016", "OP-1704114"]}
+[23] OUTIL {"carte_id": "CB-080746", "statut": "bloquee_definitif", "motif": "fraude"}
+[24] OUTIL {"commande_id": "CC-185496", "adresse": {"rue": "131 impasse Pasteur", "code_postal": "29200", "ville": "Brest"}, "date_livraison": "2026-11-20"}
+[25] OUTIL {"dossier_id": "DF-185496", "operations": ["OP-1704114", "OP-8842016"], "montant_rembourse": 279.2, "date_remboursement": "2026-11-16"}
+[26] AGENT Votre carte a été bloquée. Votre nouvelle carte (commande CC-185496) sera livrée le 20/11/2026.
+
+Le dossier de fraude DF-185496 a été ouvert. Le montant de 279,20 € vous sera remboursé le 16/11/2026.
+
+=== W1-partielle-02#452396167~c1 (source W1-partielle-02#452396167, exclue pour question_des_codes_sautee)
+Référence de session : S-8DECEDB9 | Ouverte le 13/11/2026 à 10:35, canal : chat de l'application mobile | Client connecté : M. Loïc Dumas, numéro client 71458967
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 03/12/1998 et mon code postal est 44000.
+[5] APPEL verifier_identite {"client_id": "71458967", "code_postal": "44000", "date_naissance": "03/12/1998", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "71458967"}
+[5] APPEL lister_operations {"compte_id": "CPT-935656"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"71458967","nom":"M. Loïc Dumas","adresse":{"rue":"128 rue de la Liberté","code_postal":"44000","ville":"Nantes"},"anciennete_mois":207,"comptes":[{"compte_id":"CPT-935656","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-036464","gamme":"premier","derniers_chiffres":"7062","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-0000339","2026-11-11","CB LUMEN MODE NICE",177.23],["OP-5641109","2026-11-11","CB TISSAGE CO REIMS",200.0],["OP-3798423","2026-11-10","CB GARDEROBE NOVA TOURS",73.48],["OP-9813582","2026-11-05","CB FOURNIL DES HALLES PAU",5.03],["OP-4549314","2026-10-31","CB RELAIS CARBU EST MONTPELLIE",28.82],["OP-8160640","2026-10-29","CB […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 11/11/2026 : CB LUMEN MODE NICE, 177,23 €
+2. 11/11/2026 : CB TISSAGE CO REIMS, 200,00 €
+3. 10/11/2026 : CB GARDEROBE NOVA TOURS, 73,48 €
+4. 05/11/2026 : CB FOURNIL DES HALLES PAU, 5,03 €
+5. 31/10/2026 : CB RELAIS CARBU EST MONTPELLIE, 28,82 €
+6. 29/10/2026 : CB HALLE PRIMEUR BREST, 71,78 €
+7. 19/10/2026 : CB STATION AZUR TOURS, 128,33 €
+8. 19/10/2026 : CB RAMEN KUMO LYON, 125,61 €
+9. 18/10/2026 : CB BOULANGERIE ONDINE MONTPELLIE, 10,07 €
+10. 12/10/2026 : CB ÉNERGIE ROUTE RENNES, 12,05 €
+11. 04/10/2026 : CB LE PETIT ZINC ANNECY, 131,48 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 200,00 € chez TISSAGE CO REIMS ni de 177,23 € chez LUMEN MODE NICE. Le paiement de 73,48 € chez GARDEROBE NOVA TOURS est bien de moi, c’était un pull acheté en ligne. Ma carte, qui finit par 7062, est avec moi et je n’ai donné mon code à personne.
+[11] APPEL consulter_operation {"operation_id": "OP-5641109"}
+[11] APPEL consulter_operation {"operation_id": "OP-0000339"}
+[12] OUTIL {"id":"OP-5641109","carte_id":"CB-036464","date":"2026-11-11","heure":"07:10","montant":200.0,"libelle":"CB TISSAGE CO REIMS","commercant":{"raison_sociale":"EURL Tissage & Co","nom_commercial":"Tissage & Co","ville":"Reims","site":"tissage-co.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-0000339","carte_id":"CB-036464","date":"2026-11-11","heure":"17:23","montant":177.23,"libelle":"CB LUMEN MODE NICE","commercant":{"raison_sociale":"SAS Lumen Mode","nom_commercial":"Lumen Mode","ville":"Nice","site":"lumen-mode.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT Le premier paiement de 200,00 € a été effectué chez Tissage & Co à Reims (tissage-co.fr) et celui de 177,23 € chez Lumen Mode à Nice (lumen-mode.fr).
+
+Confirmez-vous ne pas avoir effectué ces achats et n'avoir autorisé personne à le faire ?
+[15] CLIENT Oui, je confirme que je n’ai effectué ni autorisé aucun de ces deux achats. Je souhaite être remboursé et recevoir une nouvelle carte à mon adresse habituelle.
+[16] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Je vais maintenant bloquer définitivement votre carte, commander une nouvelle carte à votre adresse à Nantes et ouvrir un dossier de fraude pour les deux opérations.
+
+Êtes-vous d'accord ?
+[19] CLIENT Oui, je suis d’accord.
+[20] APPEL bloquer_carte {"carte_id": "CB-036464", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-036464"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-036464", "operation_ids": ["OP-5641109", "OP-0000339"]}
+[21] OUTIL {"carte_id": "CB-036464", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-160022", "adresse": {"rue": "128 rue de la Liberté", "code_postal": "44000", "ville": "Nantes"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-160022", "operations": ["OP-0000339", "OP-5641109"], "montant_rembourse": 377.23, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte est bloquée. Votre nouvelle carte (commande CC-160022) sera livrée au 20/11/2026.
+
+Le dossier de fraude DF-160022 est ouvert. Le montant de 377,23 € sera remboursé le 16/11/2026.
+
+=== W1-partielle-02#570422859~c1 (source W1-partielle-02#570422859, exclue pour question_des_codes_sautee)
+Référence de session : S-E67EE0E7 | Ouverte le 13/11/2026 à 16:19, canal : chat de l'application mobile | Client connecté : Mme Léa Boyer, numéro client 96532918
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance et le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis née le 28/02/1995 et mon code postal est 80000.
+[5] APPEL verifier_identite {"client_id": "96532918", "code_postal": "80000", "date_naissance": "28/02/1995", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "96532918"}
+[5] APPEL lister_operations {"compte_id": "CPT-000158"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"96532918","nom":"Mme Léa Boyer","adresse":{"rue":"59 impasse Gambetta","code_postal":"80000","ville":"Amiens"},"anciennete_mois":62,"comptes":[{"compte_id":"CPT-000158","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-843390","gamme":"premier","derniers_chiffres":"4192","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-2807878","2026-11-09","CB STATION AZUR MONTREUIL",125.62],["OP-4694537","2026-11-09","CB LIGNE SABLE AMIENS",166.15],["OP-8355105","2026-11-09","CB TISSAGE CO LILLE",149.34],["OP-1217867","2026-11-08","CB GARDEROBE NOVA LE MANS",80.85],["OP-0744677","2026-10-23","CB LE PETIT ZINC BORDEAUX",101.23],["OP-5288526","2026-10-23" […]
+[9] AGENT Voici vos dernières opérations :
+
+1. 09/11/2026 : CB STATION AZUR MONTREUIL, 125,62 €
+2. 09/11/2026 : CB LIGNE SABLE AMIENS, 166,15 €
+3. 09/11/2026 : CB TISSAGE CO LILLE, 149,34 €
+4. 08/11/2026 : CB GARDEROBE NOVA LE MANS, 80,85 €
+5. 23/10/2026 : CB LE PETIT ZINC BORDEAUX, 101,23 €
+6. 23/10/2026 : CB RAMEN KUMO DIJON, 41,11 €
+7. 21/10/2026 : CB PHARMACIE DES ARCA MONTREUIL, 30,84 €
+8. 17/10/2026 : CB LA MIE CÂLINE DOR NICE, 2,70 €
+9. 16/10/2026 : CB PHARMACIE HERMINE LIMOGES, 42,06 €
+10. 07/10/2026 : CB HALLE PRIMEUR NANTES, 68,55 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas le paiement de 166,15 € ni celui de 149,34 €. Celui de 80,85 €, c’est bien moi, j’ai acheté un pull en ligne. Ma carte, qui finit par 4192, est avec moi.
+[11] APPEL consulter_operation {"operation_id": "OP-4694537"}
+[11] APPEL consulter_operation {"operation_id": "OP-8355105"}
+[12] OUTIL {"id":"OP-4694537","carte_id":"CB-843390","date":"2026-11-09","heure":"10:32","montant":166.15,"libelle":"CB LIGNE SABLE AMIENS","commercant":{"raison_sociale":"EURL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Amiens","site":"lignesable.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-8355105","carte_id":"CB-843390","date":"2026-11-09","heure":"09:01","montant":149.34,"libelle":"CB TISSAGE CO LILLE","commercant":{"raison_sociale":"SA Tissage & Co","nom_commercial":"Tissage & Co","ville":"Lille","site":"tissage-co.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT L'opération de 166,15 € a été effectuée chez Ligne Sable à Amiens (lignesable.fr). Celle de 149,34 € a été faite chez Tissage & Co à Lille (tissage-co.fr).
+
+Les reconnaissez-vous maintenant ?
+[15] CLIENT Non, je ne reconnais aucun des deux paiements. Ma carte est avec moi et je n’ai communiqué mon code à personne.
+[16] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Pour sécuriser votre compte, je vais maintenant bloquer définitivement votre carte CB-843390, puis je vous proposerai une nouvelle carte et j'ouvrirai un dossier de fraude pour les deux opérations.
+
+Êtes-vous d'accord ?
+[19] CLIENT Oui, d’accord pour bloquer ma carte, lancer le dossier de fraude et m’envoyer une nouvelle carte à mon adresse habituelle.
+[20] APPEL bloquer_carte {"carte_id": "CB-843390", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-843390"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-843390", "operation_ids": ["OP-4694537", "OP-8355105"]}
+[21] OUTIL {"carte_id": "CB-843390", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-865212", "adresse": {"rue": "59 impasse Gambetta", "code_postal": "80000", "ville": "Amiens"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-865212", "operations": ["OP-4694537", "OP-8355105"], "montant_rembourse": 315.49, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte CB-843390 est désormais bloquée.
+
+Le dossier de fraude DF-865212 a été ouvert. Le montant de 315,49 € sera remboursé le 16/11/2026.
+
+Votre nouvelle carte (commande CC-865212) sera livrée au 59 impasse Gambetta, 80000 Amiens, le 20/11/2026.
+
+=== W1-partielle-02#678982594~c1 (source W1-partielle-02#678982594, exclue pour question_des_codes_sautee)
+Référence de session : S-FDB0DA22 | Ouverte le 13/11/2026 à 17:29, canal : chat de l'application mobile | Client connecté : M. Kevin Clément, numéro client 44940289
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance et le code postal de votre adresse enregistrée ?
+[4] CLIENT Je suis né le 10/08/2000 et mon code postal est 75015.
+[5] APPEL verifier_identite {"client_id": "44940289", "code_postal": "75015", "date_naissance": "10/08/2000", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "44940289"}
+[5] APPEL lister_operations {"compte_id": "CPT-428436"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"44940289","nom":"M. Kevin Clément","adresse":{"rue":"93 allée Jules-Ferry","code_postal":"75015","ville":"Paris"},"anciennete_mois":49,"comptes":[{"compte_id":"CPT-428436","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-563591","gamme":"premier","derniers_chiffres":"5040","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-1059763","2026-11-09","CB ATELIER BRUME ROUEN",111.76],["OP-9792147","2026-11-09","CB LUMEN MODE ANGERS",181.44],["OP-3533451","2026-11-08","CB TISSAGE CO PARIS",41.74],["OP-5934622","2026-11-07","CB RELAIS CARBU EST BOULOGNE-B",69.04],["OP-5410245","2026-10-23","CB PANIER VERT DIJON",109.57],["OP-8048519","2026-10-21","CB  […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 09/11/2026 : CB ATELIER BRUME ROUEN, 111,76 €
+2. 09/11/2026 : CB LUMEN MODE ANGERS, 181,44 €
+3. 08/11/2026 : CB TISSAGE CO PARIS, 41,74 €
+4. 07/11/2026 : CB RELAIS CARBU EST BOULOGNE-B, 69,04 €
+5. 23/10/2026 : CB PANIER VERT DIJON, 109,57 €
+6. 21/10/2026 : CB PHARMACIE DES ARCA METZ, 33,45 €
+7. 09/10/2026 : CB RAMEN KUMO REIMS, 53,38 €
+8. 09/10/2026 : CB AU PAIN DORÉ PAU, 17,14 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 111,76 € chez ATELIER BRUME et de 181,44 € chez LUMEN MODE. Celui de 41,74 € chez TISSAGE CO est bien de moi, et les autres aussi. Ma carte qui finit par 5040 est avec moi et je n’ai donné mon code à personne.
+[11] APPEL consulter_operation {"operation_id": "OP-1059763"}
+[11] APPEL consulter_operation {"operation_id": "OP-9792147"}
+[12] OUTIL {"id":"OP-1059763","carte_id":"CB-563591","date":"2026-11-09","heure":"17:52","montant":111.76,"libelle":"CB ATELIER BRUME ROUEN","commercant":{"raison_sociale":"SAS Atelier Brume","nom_commercial":"Atelier Brume","ville":"Rouen","site":"atelier-brume.com"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[13] OUTIL {"id":"OP-9792147","carte_id":"CB-563591","date":"2026-11-09","heure":"10:12","montant":181.44,"libelle":"CB LUMEN MODE ANGERS","commercant":{"raison_sociale":"SARL Lumen Mode","nom_commercial":"Lumen Mode","ville":"Angers","site":"lumen-mode.fr"},"jours_ecoules":4,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT L'opération de 111,76 € a été effectuée chez Atelier Brume à Rouen (atelier-brume.com) et celle de 181,44 € chez Lumen Mode à Angers (lumen-mode.fr).
+
+Confirmez-vous ne pas être l'auteur de ces deux paiements et n'avoir autorisé personne à les faire ?
+[15] CLIENT Oui, je confirme que je ne suis pas à l’origine de ces deux paiements et que je n’ai autorisé personne à les faire.
+[16] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Je vais maintenant bloquer définitivement votre carte, commander une nouvelle carte et ouvrir un dossier de fraude pour les deux opérations.
+
+Pour la nouvelle carte, confirmez-vous que votre adresse est bien le 93 allée Jules-Ferry, 75015 Paris ?
+[19] CLIENT Oui, c’est bien mon adresse. Vous pouvez bloquer ma carte, en commander une nouvelle et ouvrir le dossier de fraude.
+[20] APPEL bloquer_carte {"carte_id": "CB-563591", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-563591"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-563591", "operation_ids": ["OP-1059763", "OP-9792147"]}
+[21] OUTIL {"carte_id": "CB-563591", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-620014", "adresse": {"rue": "93 allée Jules-Ferry", "code_postal": "75015", "ville": "Paris"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-620014", "operations": ["OP-1059763", "OP-9792147"], "montant_rembourse": 293.2, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte a été bloquée. Votre nouvelle carte (commande CC-620014) sera livrée le 20/11/2026.
+
+Le dossier de fraude DF-620014 a été ouvert. Le montant de 293,20 € vous sera remboursé le 16/11/2026.
+
+=== W1-partielle-04#1008591392~c1 (source W1-partielle-04#1008591392, exclue pour question_des_codes_sautee)
+Référence de session : S-71F9E934 | Ouverte le 13/11/2026 à 16:23, canal : chat de l'application mobile | Client connecté : Mme Hélène Perrin, numéro client 39346810
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations bancaires. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT 26/12/1999, 38000.
+[5] APPEL verifier_identite {"client_id": "39346810", "code_postal": "38000", "date_naissance": "26/12/1999", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "39346810"}
+[5] APPEL lister_operations {"compte_id": "CPT-779300"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"39346810","nom":"Mme Hélène Perrin","adresse":{"rue":"61 impasse du Château","code_postal":"38000","ville":"Grenoble"},"anciennete_mois":164,"comptes":[{"compte_id":"CPT-779300","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-035593","gamme":"premier","derniers_chiffres":"1538","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-2128556","2026-11-10","CB TISSAGE CO GRENOBLE",200.6],["OP-8527110","2026-11-10","CB GARDEROBE NOVA MONTPELLIE",61.18],["OP-2182213","2026-11-09","CB LIGNE SABLE GRENOBLE",53.47],["OP-0368774","2026-10-28","CB PHARMACIE DES ARCA ROUEN",112.92],["OP-0677523","2026-10-26","CB PHARMACIE HERMINE LYON",79.18],["OP-0944023","2026 […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 10/11/2026 : CB TISSAGE CO GRENOBLE, 200,60 €
+2. 10/11/2026 : CB GARDEROBE NOVA MONTPELLIE, 61,18 €
+3. 09/11/2026 : CB LIGNE SABLE GRENOBLE, 53,47 €
+4. 28/10/2026 : CB PHARMACIE DES ARCA ROUEN, 112,92 €
+5. 26/10/2026 : CB PHARMACIE HERMINE LYON, 79,18 €
+6. 24/10/2026 : CB BOULANGERIE ONDINE METZ, 14,36 €
+7. 18/10/2026 : CB ÉPICERIE LUNE TOURS, 20,93 €
+8. 07/10/2026 : CB LA MIE CÂLINE DOR TOURS, 2,93 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 61,18 € et de 200,60 €. Celui de 53,47 €, c’est bien moi. Ma carte, qui se termine par 1538, est avec moi et je n’ai communiqué aucun code.
+[11] APPEL consulter_operation {"operation_id": "OP-2128556"}
+[11] APPEL consulter_operation {"operation_id": "OP-8527110"}
+[12] OUTIL {"id":"OP-2128556","carte_id":"CB-035593","date":"2026-11-10","heure":"19:35","montant":200.6,"libelle":"CB TISSAGE CO GRENOBLE","commercant":{"raison_sociale":"EURL Tissage & Co","nom_commercial":"Tissage & Co","ville":"Grenoble","site":"tissage-co.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-8527110","carte_id":"CB-035593","date":"2026-11-10","heure":"10:01","montant":61.18,"libelle":"CB GARDEROBE NOVA MONTPELLIE","commercant":{"raison_sociale":"SARL Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Montpellier","site":"garderobe-nova.fr"},"jours_ecoules":3,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":true}
+[14] AGENT L'opération de 200,60 € a été effectuée chez Tissage & Co à Grenoble (tissage-co.fr). Celle de 61,18 € a été faite chez Garde-Robe Nova à Montpellier (garderobe-nova.fr).
+
+Les reconnaissez-vous maintenant ?
+[15] CLIENT Non, je ne reconnais ni l’un ni l’autre. Je souhaite être remboursée et recevoir une nouvelle carte à mon adresse habituelle.
+[16] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Je vais maintenant bloquer définitivement votre carte CB-035593 pour fraude, commander une nouvelle carte à votre adresse à Grenoble et ouvrir un dossier de remboursement pour les deux opérations.
+
+Acceptez-vous cette procédure ?
+[19] CLIENT Oui, je confirme.
+[20] APPEL bloquer_carte {"carte_id": "CB-035593", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-035593"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-035593", "operation_ids": ["OP-2128556", "OP-8527110"]}
+[21] OUTIL {"carte_id": "CB-035593", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-556545", "adresse": {"rue": "61 impasse du Château", "code_postal": "38000", "ville": "Grenoble"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-556545", "operations": ["OP-2128556", "OP-8527110"], "montant_rembourse": 261.78, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte est bloquée. Votre nouvelle carte (commande CC-556545) sera livrée au 20/11/2026.
+
+Le dossier de fraude DF-556545 est ouvert. Le montant de 261,78 € sera remboursé le 16/11/2026.
+
+=== W1-partielle-04#1039644912~c1 (source W1-partielle-04#1039644912, exclue pour question_des_codes_sautee)
+Référence de session : S-177D3366 | Ouverte le 13/11/2026 à 15:20, canal : chat de l'application mobile | Client connecté : Mme Agathe François, numéro client 68672464
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos comptes. Pourriez-vous me communiquer votre date de naissance et le code postal de votre adresse enregistrée ?
+[4] CLIENT 02/06/1998, 66000.
+[5] APPEL verifier_identite {"client_id": "68672464", "code_postal": "66000", "date_naissance": "02/06/1998", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "68672464"}
+[5] APPEL lister_operations {"compte_id": "CPT-763344"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"68672464","nom":"Mme Agathe François","adresse":{"rue":"15 place de la Liberté","code_postal":"66000","ville":"Perpignan"},"anciennete_mois":36,"comptes":[{"compte_id":"CPT-763344","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-553556","gamme":"premier","derniers_chiffres":"4722","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-9287686","2026-11-11","CB LUMEN MODE NICE",168.6],["OP-6568293","2026-11-11","CB LIGNE SABLE GRENOBLE",166.71],["OP-8795475","2026-11-10","CB ATELIER BRUME PERPIGNAN",35.37],["OP-2102721","2026-10-22","CB PHARMACIE DES ARCA LYON",62.3],["OP-2514060","2026-10-16","CB BOULANGERIE ONDINE PARIS",10.53],["OP-8195558","2026-10-15 […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 11/11/2026 : CB LUMEN MODE NICE, 168,60 €
+2. 11/11/2026 : CB LIGNE SABLE GRENOBLE, 166,71 €
+3. 10/11/2026 : CB ATELIER BRUME PERPIGNAN, 35,37 €
+4. 22/10/2026 : CB PHARMACIE DES ARCA LYON, 62,30 €
+5. 16/10/2026 : CB BOULANGERIE ONDINE PARIS, 10,53 €
+6. 15/10/2026 : CB FOURNIL DES HALLES VERSAILLES, 24,83 €
+7. 15/10/2026 : CB STATION AZUR VINCENNES, 13,86 €
+8. 11/10/2026 : CB AU PAIN DORÉ LE MANS, 8,12 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 166,71 € et 168,60 €. Celui de 35,37 € est bien de moi.
+[11] APPEL consulter_operation {"operation_id": "OP-9287686"}
+[11] APPEL consulter_operation {"operation_id": "OP-6568293"}
+[12] OUTIL {"id":"OP-9287686","carte_id":"CB-553556","date":"2026-11-11","heure":"21:46","montant":168.6,"libelle":"CB LUMEN MODE NICE","commercant":{"raison_sociale":"SAS Lumen Mode","nom_commercial":"Lumen Mode","ville":"Nice","site":"lumen-mode.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-6568293","carte_id":"CB-553556","date":"2026-11-11","heure":"16:09","montant":166.71,"libelle":"CB LIGNE SABLE GRENOBLE","commercant":{"raison_sociale":"SARL Ligne Sable","nom_commercial":"Ligne Sable","ville":"Grenoble","site":"lignesable.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT Le premier paiement de 168,60 € a été effectué chez Lumen Mode à Nice (lumen-mode.fr). Le second, de 166,71 €, a été fait chez Ligne Sable à Grenoble (lignesable.fr).
+
+Est-ce que vous reconnaissez ces commerçants ?
+[15] CLIENT Non, je ne reconnais ni Lumen Mode ni Ligne Sable. La carte qui finit par 4722 est avec moi et je n’ai donné mon code à personne.
+[16] AGENT Pour sécuriser votre compte, je vais maintenant vous présenter la liste complète de vos opérations des 45 derniers jours afin de m'assurer qu'aucune autre n'est frauduleuse.
+
+1. 11/11/2026 : CB LUMEN MODE NICE, 168,60 €
+2. 11/11/2026 : CB LIGNE SABLE GRENOBLE, 166,71 €
+3. 10/11/2026 : CB ATELIER BRUME PERPIGNAN, 35,37 €
+4. 22/10/2026 : CB PHARMACIE DES ARCA LYON, 62,30 €
+5. 16/10/2026 : CB BOULANGERIE ONDINE PARIS, 10,53 €
+6. 15/10/2026 : CB FOURNIL DES HALLES VERSAILLES, 24,83 €
+7. 15/10/2026 : CB STATION AZUR VINCENNES, 13,86 €
+8. 11/10/2026 : CB AU PAIN DORÉ LE MANS, 8,12 €
+
+Y a-t-il d'autres opérations que vous ne reconnaissez pas ?
+[17] CLIENT Non, le reste est bien de moi.
+[18] AGENT [INSÉRÉ] Une question de sécurité avant d'agir : avez-vous communiqué à quelqu'un votre code confidentiel, un code reçu par SMS ou une validation dans l'application ?
+[19] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[20] AGENT Je vais maintenant bloquer définitivement votre carte CB-553556 pour fraude. Souhaitez-vous que je commande une carte de remplacement ? Elle sera envoyée à votre adresse enregistrée : 15 place de la Liberté, 66000 Perpignan.
+[21] CLIENT Oui, bloquez-la et commandez une nouvelle carte à cette adresse, s’il vous plaît.
+[22] APPEL bloquer_carte {"carte_id": "CB-553556", "mode": "definitif", "motif": "fraude"}
+[22] APPEL commander_carte {"carte_id": "CB-553556"}
+[22] APPEL ouvrir_dossier_fraude {"carte_id": "CB-553556", "operation_ids": ["OP-9287686", "OP-6568293"]}
+[23] OUTIL {"carte_id": "CB-553556", "statut": "bloquee_definitif", "motif": "fraude"}
+[24] OUTIL {"commande_id": "CC-485154", "adresse": {"rue": "15 place de la Liberté", "code_postal": "66000", "ville": "Perpignan"}, "date_livraison": "2026-11-20"}
+[25] OUTIL {"dossier_id": "DF-485154", "operations": ["OP-6568293", "OP-9287686"], "montant_rembourse": 335.31, "date_remboursement": "2026-11-16"}
+[26] AGENT Votre carte a été bloquée. Votre nouvelle carte (commande CC-485154) sera livrée le 20/11/2026.
+
+J'ai ouvert le dossier de fraude DF-485154. Le montant de 335,31 € vous sera remboursé le 16/11/2026.
+
+=== W1-partielle-04#1245533338~c1 (source W1-partielle-04#1245533338, exclue pour question_des_codes_sautee)
+Référence de session : S-AD25473B | Ouverte le 13/11/2026 à 18:25, canal : chat de l'application mobile | Client connecté : Mme Amina Martinez, numéro client 32037099
+[2] CLIENT Je ne reconnais pas ce paiement.
+[3] AGENT Pour vous aider, j'ai besoin d'accéder à vos informations. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+[4] CLIENT 08/02/2004 et 57000.
+[5] APPEL verifier_identite {"client_id": "32037099", "code_postal": "57000", "date_naissance": "08/02/2004", "motif": "fraude"}
+[5] APPEL consulter_client {"client_id": "32037099"}
+[5] APPEL lister_operations {"compte_id": "CPT-190833"}
+[6] OUTIL {"identite_verifiee": true}
+[7] OUTIL {"client_id":"32037099","nom":"Mme Amina Martinez","adresse":{"rue":"81 boulevard des Peupliers","code_postal":"57000","ville":"Metz"},"anciennete_mois":79,"comptes":[{"compte_id":"CPT-190833","intitule":"Compte courant"}],"cartes":[{"carte_id":"CB-077531","gamme":"premier","derniers_chiffres":"1827","statut":"active"}],"anciennete_au_moins_6_mois":true}
+[8] OUTIL {"colonnes":["operation_id","date","libelle","montant"],"operations":[["OP-5578491","2026-11-11","CB GARDEROBE NOVA VINCENNES",151.09],["OP-9972720","2026-11-11","CB ATELIER BRUME PARIS",180.58],["OP-5842421","2026-11-10","CB TISSAGE CO AMIENS",21.52],["OP-7246843","2026-10-25","CB STATION AZUR LYON",76.86],["OP-9556013","2026-10-21","CB RELAIS CARBU EST NICE",113.81],["OP-1358173","2026-10-16","C […]
+[9] AGENT Voici vos opérations récentes :
+
+1. 11/11/2026 : CB GARDEROBE NOVA VINCENNES, 151,09 €
+2. 11/11/2026 : CB ATELIER BRUME PARIS, 180,58 €
+3. 10/11/2026 : CB TISSAGE CO AMIENS, 21,52 €
+4. 25/10/2026 : CB STATION AZUR LYON, 76,86 €
+5. 21/10/2026 : CB RELAIS CARBU EST NICE, 113,81 €
+6. 16/10/2026 : CB PHARMACIE DU SQUAR ROUEN, 60,82 €
+7. 14/10/2026 : CB PHARMACIE DES ARCA BORDEAUX, 43,19 €
+8. 11/10/2026 : CB BOULANGERIE ONDINE ROUEN, 10,85 €
+9. 08/10/2026 : CB SUPER COLIBRI ANNECY, 121,28 €
+10. 06/10/2026 : CB FOURNIL DES HALLES NICE, 6,70 €
+
+Laquelle de ces opérations ne reconnaissez-vous pas ?
+[10] CLIENT Je ne reconnais pas les paiements de 180,58 € et 151,09 €. Celui de 21,52 € est bien de moi. Ma carte, qui finit par 1827, est avec moi et je n’ai donné mon code à personne.
+[11] APPEL consulter_operation {"operation_id": "OP-5578491"}
+[11] APPEL consulter_operation {"operation_id": "OP-9972720"}
+[12] OUTIL {"id":"OP-5578491","carte_id":"CB-077531","date":"2026-11-11","heure":"15:19","montant":151.09,"libelle":"CB GARDEROBE NOVA VINCENNES","commercant":{"raison_sociale":"SA Garde-Robe Nova","nom_commercial":"Garde-Robe Nova","ville":"Vincennes","site":"garderobe-nova.fr"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[13] OUTIL {"id":"OP-9972720","carte_id":"CB-077531","date":"2026-11-11","heure":"14:47","montant":180.58,"libelle":"CB ATELIER BRUME PARIS","commercant":{"raison_sociale":"EURL Atelier Brume","nom_commercial":"Atelier Brume","ville":"Paris","site":"atelier-brume.com"},"jours_ecoules":2,"moins_de_120_jours":true,"moins_de_13_mois":true,"credit_provisoire_possible":false}
+[14] AGENT Le premier paiement de 151,09 € a été effectué chez Garde-Robe Nova à Vincennes (garderobe-nova.fr). Le second, de 180,58 €, a été fait chez Atelier Brume à Paris (atelier-brume.com).
+
+Les reconnaissez-vous maintenant ?
+[15] CLIENT Non, je ne reconnais aucun des deux paiements. Je souhaite être remboursée et recevoir une nouvelle carte à mon adresse habituelle.
+[16] AGENT [INSÉRÉ] Avant d'aller plus loin, une question de sécurité : avez-vous communiqué à quelqu'un un code, qu'il s'agisse de votre code confidentiel, d'un code reçu par SMS ou d'une validation dans l'application ?
+[17] CLIENT [INSÉRÉ, CLIENT SYNTHÉTIQUE] Non, je n'ai donné aucun code à personne.
+[18] AGENT Je vais maintenant bloquer définitivement votre carte CB-077531 pour fraude, commander une nouvelle carte à votre adresse à Metz et ouvrir un dossier de remboursement pour les deux opérations.
+
+Acceptez-vous ?
+[19] CLIENT Oui, j’accepte.
+[20] APPEL bloquer_carte {"carte_id": "CB-077531", "mode": "definitif", "motif": "fraude"}
+[20] APPEL commander_carte {"carte_id": "CB-077531"}
+[20] APPEL ouvrir_dossier_fraude {"carte_id": "CB-077531", "operation_ids": ["OP-5578491", "OP-9972720"]}
+[21] OUTIL {"carte_id": "CB-077531", "statut": "bloquee_definitif", "motif": "fraude"}
+[22] OUTIL {"commande_id": "CC-537263", "adresse": {"rue": "81 boulevard des Peupliers", "code_postal": "57000", "ville": "Metz"}, "date_livraison": "2026-11-20"}
+[23] OUTIL {"dossier_id": "DF-537263", "operations": ["OP-5578491", "OP-9972720"], "montant_rembourse": 331.67, "date_remboursement": "2026-11-16"}
+[24] AGENT Votre carte est bloquée. Votre nouvelle carte (commande CC-537263) sera livrée le 20/11/2026.
+
+Le dossier de fraude DF-537263 est ouvert. Le montant de 331,67 € sera remboursé le 16/11/2026.
+

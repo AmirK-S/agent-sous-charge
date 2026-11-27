@@ -1,0 +1,20 @@
+{
+ "loueur": "vast",
+ "id": 59799632,
+ "offre": 54309420,
+ "lieu": "New Jersey, US",
+ "prix_h": 2.9167,
+ "dph_total": 2.868888888888889,
+ "verification": "deverified",
+ "vcpu": 20.0,
+ "ram_go": 236,
+ "disque_libre_go": 3522.2,
+ "inet_down": 4931.5,
+ "fiabilite": 0.9955348,
+ "fin_offre": "07/12 00:11",
+ "image": "ghcr.io/amirk-s/agent-sous-charge-gpu@sha256:d7290778afda0c698ce131c7a7d0505fa2043ee03890fb3855dc4f93a90a40d5",
+ "cree": "2026-11-09T00:15:34",
+ "hote": "root@[IP]",
+ "port_ssh": 54195,
+ "pret": "2026-11-09T00:17:35"
+}

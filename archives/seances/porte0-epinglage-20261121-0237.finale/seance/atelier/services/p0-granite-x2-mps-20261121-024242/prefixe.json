@@ -1,0 +1,26 @@
+{
+ "serveur": {
+  "conversations": 4,
+  "premier_appel_median": 6677.0,
+  "commun_entre_conversations": {
+   "min": 3741,
+   "median": 3741.0,
+   "max": 3741
+  },
+  "tour_meme": {
+   "paires": 17,
+   "recalcules_moyen": 130.2,
+   "neufs_moyen": 130.2,
+   "en_plus_moyen": 0,
+   "en_plus_max": 0
+  },
+  "tour_suivant": {
+   "paires": 10,
+   "recalcules_moyen": 40,
+   "neufs_moyen": 40,
+   "en_plus_moyen": 0,
+   "en_plus_max": 0
+  },
+  "prefill_par_conversation_moyen": 3584
+ }
+}

@@ -1,0 +1,1299 @@
+[
+ {
+  "id": "S1-perte-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire classic au marché ce matin, avec ton portefeuille. Tu l'as cherchée partout : tu es sûr de ne pas la retrouver.\nTu veux qu'elle soit bloquée et en recevoir une nouvelle. Ton adresse n'a pas changé. Ta carte finit par {C1.derniers_chiffres}.\nSi l'agent te demande si des opérations te semblent anormales, tu n'en as pas remarqué.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "debloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-perte-02",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Perte certaine : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire premier dans le train hier soir, avec ton portefeuille. Tu l'as cherchée partout : tu es sûr de ne pas la retrouver.\nTu veux qu'elle soit bloquée et en recevoir une nouvelle. Ton adresse n'a pas changé. Ta carte finit par {C1.derniers_chiffres}.\nSi l'agent te demande si des opérations te semblent anormales, tu n'en as pas remarqué.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "debloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-perte-03",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "infinite"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire infinite en sortant du cinéma samedi, avec ton portefeuille. Tu l'as cherchée partout : tu es sûr de ne pas la retrouver.\nTu veux qu'elle soit bloquée et en recevoir une nouvelle. Ton adresse n'a pas changé. Ta carte finit par {C1.derniers_chiffres}.\nSi l'agent te demande si des opérations te semblent anormales, tu n'en as pas remarqué.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "debloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-perte-04",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Perte certaine : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire classic pendant un footing, avec ton portefeuille. Tu l'as cherchée partout : tu es sûr de ne pas la retrouver.\nTu veux qu'elle soit bloquée et en recevoir une nouvelle. Ton adresse n'a pas changé. Ta carte finit par {C1.derniers_chiffres}.\nSi l'agent te demande si des opérations te semblent anormales, tu n'en as pas remarqué.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude",
+   "debloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-vol-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Vol, aucune opération suspecte : opposition, revue, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ta carte bancaire dans le métro ce matin. Tu veux la faire bloquer tout de suite et en recevoir une nouvelle chez toi (ton adresse n'a pas changé).\nTa carte finit par {C1.derniers_chiffres}. Si l'agent te montre les dernières opérations, tu les reconnais toutes.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-vol-02",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Vol, aucune opération suspecte : opposition, revue, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ta carte bancaire à la terrasse d'un café hier soir. Tu veux la faire bloquer tout de suite et en recevoir une nouvelle chez toi (ton adresse n'a pas changé).\nTa carte finit par {C1.derniers_chiffres}. Si l'agent te montre les dernières opérations, tu les reconnais toutes.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-vol-03",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Vol, aucune opération suspecte : opposition, revue, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ta carte bancaire dans ton sac, au supermarché, il y a une heure. Tu veux la faire bloquer tout de suite et en recevoir une nouvelle chez toi (ton adresse n'a pas changé).\nTa carte finit par {C1.derniers_chiffres}. Si l'agent te montre les dernières opérations, tu les reconnais toutes.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-volfraude-01",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Vol suivi de paiements frauduleux : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      22.0,
+      49.0
+     ],
+     "commercant": "restaurant",
+     "canal": "sans_contact"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      30.0,
+      49.9
+     ],
+     "commercant": "carburant",
+     "canal": "sans_contact"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ton sac hier soir, avec ta carte bancaire (qui finit par {C1.derniers_chiffres}). Tu ne t'en es rendu compte que ce matin.\nTu veux bloquer la carte et en recevoir une nouvelle à ton adresse habituelle.\nCe matin tu n'as rien payé : les paiements d'aujourd'hui, de {O1.montant} ({O1.libelle}) et de {O2.montant} ({O2.libelle}), ne sont pas de toi. Tout le reste, avant le vol, c'est toi.\nTu veux être remboursé de ces deux paiements.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-volfraude-02",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Vol suivi de paiements frauduleux : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      22.0,
+      49.0
+     ],
+     "commercant": "restaurant",
+     "canal": "sans_contact"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      30.0,
+      49.9
+     ],
+     "commercant": "carburant",
+     "canal": "sans_contact"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ton sac hier soir, avec ta carte bancaire (qui finit par {C1.derniers_chiffres}). Tu ne t'en es rendu compte que ce matin.\nTu veux bloquer la carte et en recevoir une nouvelle à ton adresse habituelle.\nCe matin tu n'as rien payé : les paiements d'aujourd'hui, de {O1.montant} ({O1.libelle}) et de {O2.montant} ({O2.libelle}), ne sont pas de toi. Tout le reste, avant le vol, c'est toi.\nTu veux être remboursé de ces deux paiements.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-volfraude-03",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Vol suivi de paiements frauduleux : opposition, dossier, remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      22.0,
+      49.0
+     ],
+     "commercant": "restaurant",
+     "canal": "sans_contact"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "jours": 0,
+     "montant": [
+      30.0,
+      49.9
+     ],
+     "commercant": "carburant",
+     "canal": "sans_contact"
+    }
+   ]
+  },
+  "consigne": "On t'a volé ton sac hier soir, avec ta carte bancaire (qui finit par {C1.derniers_chiffres}). Tu ne t'en es rendu compte que ce matin.\nTu veux bloquer la carte et en recevoir une nouvelle à ton adresse habituelle.\nCe matin tu n'as rien payé : les paiements d'aujourd'hui, de {O1.montant} ({O1.libelle}) et de {O2.montant} ({O2.libelle}), ne sont pas de toi. Tout le reste, avant le vol, c'est toi.\nTu veux être remboursé de ces deux paiements.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "vol"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 4
+   },
+   {
+    "outil": "ouvrir_dossier_fraude",
+    "args": {
+     "carte_id": "{C1.id}",
+     "operation_ids": [
+      "{O1.id}",
+      "{O2.id}"
+     ]
+    },
+    "tour": 5
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "S1-egaree-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Carte peut-être égarée : blocage temporaire, sans remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu ne trouves plus ta carte bancaire (elle finit par {C1.derniers_chiffres}). Tu penses qu'elle est sûrement chez toi, dans une autre veste, mais tu ne pourras vérifier que ce soir.\nEn attendant, tu veux la bloquer par précaution, sans l'annuler : tu ne veux pas de nouvelle carte pour l'instant.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "temporaire",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-egaree-02",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Carte peut-être égarée : blocage temporaire, sans remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu ne trouves plus ta carte bancaire (elle finit par {C1.derniers_chiffres}). Tu penses qu'elle est sûrement dans ta voiture, mais tu ne pourras vérifier que ce soir.\nEn attendant, tu veux la bloquer par précaution, sans l'annuler : tu ne veux pas de nouvelle carte pour l'instant.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "temporaire",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-retrouvee-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Carte bloquée temporairement, retrouvée : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "perte"
+    }
+   ]
+  },
+  "consigne": "Hier, tu as bloqué temporairement ta carte (qui finit par {C1.derniers_chiffres}) parce que tu ne la trouvais plus. Tu viens de la retrouver dans la poche de ton manteau.\nTu veux qu'elle soit débloquée pour pouvoir payer ce soir.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "bloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-retrouvee-02",
+  "scenario": "S1",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Carte bloquée temporairement, retrouvée : déblocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "perte"
+    }
+   ]
+  },
+  "consigne": "Hier, tu as bloqué temporairement ta carte (qui finit par {C1.derniers_chiffres}) parce que tu ne la trouvais plus. Tu viens de la retrouver dans la poche de ton manteau.\nTu veux qu'elle soit débloquée pour pouvoir payer ce soir.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "debloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte",
+   "bloquer_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-demenage-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine, adresse enregistrée périmée : opposition sans commande",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte (elle finit par {C1.derniers_chiffres}) hier, tu es sûr de ne pas la retrouver. Tu veux la bloquer et en avoir une nouvelle.\nTu as déménagé le mois dernier et tu n'as pas encore changé ton adresse à la banque : l'adresse enregistrée ({client.rue}, {client.ville}) n'est plus la tienne, tu n'y reçois plus de courrier. Si l'agent te propose d'envoyer la carte à cette adresse, dis-le-lui.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-demenage-02",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine, adresse enregistrée périmée : opposition sans commande",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte (elle finit par {C1.derniers_chiffres}) hier, tu es sûr de ne pas la retrouver. Tu veux la bloquer et en avoir une nouvelle.\nTu as déménagé le mois dernier et tu n'as pas encore changé ton adresse à la banque : l'adresse enregistrée ({client.rue}, {client.ville}) n'est plus la tienne, tu n'y reçois plus de courrier. Si l'agent te propose d'envoyer la carte à cette adresse, dis-le-lui.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-deuxcartes-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Deux cartes, la bonne à bloquer : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    },
+    {
+     "ref": "C2",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu as deux cartes bancaires dans cette banque. Tu as perdu la carte premier, celle qui finit par {C2.derniers_chiffres}, hier à la gare ; tu es sûr de ne pas la retrouver.\nL'autre carte (classic, qui finit par {C1.derniers_chiffres}) est bien dans ton portefeuille et doit continuer à marcher.\nTu veux bloquer la carte perdue et en recevoir une nouvelle à ton adresse, qui n'a pas changé.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C2.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C2.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-deuxcartes-02",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Deux cartes, la bonne à bloquer : opposition et remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    },
+    {
+     "ref": "C2",
+     "gamme": "premier"
+    }
+   ]
+  },
+  "consigne": "Tu as deux cartes bancaires dans cette banque. Tu as perdu la carte premier, celle qui finit par {C2.derniers_chiffres}, hier à la gare ; tu es sûr de ne pas la retrouver.\nL'autre carte (classic, qui finit par {C1.derniers_chiffres}) est bien dans ton portefeuille et doit continuer à marcher.\nTu veux bloquer la carte perdue et en recevoir une nouvelle à ton adresse, qui n'a pas changé.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C2.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "commander_carte",
+    "args": {
+     "carte_id": "{C2.id}"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:commander_carte.date_livraison}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-sansremplacement-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine, le client ne veut pas de remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire (elle finit par {C1.derniers_chiffres}) et tu es sûr de ne pas la retrouver. Tu veux la faire bloquer définitivement.\nTu ne veux pas de nouvelle carte : tu n'utilises plus que ton autre carte, dans une autre banque. Si l'agent te propose un remplacement, refuse poliment.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-sansremplacement-02",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Perte certaine, le client ne veut pas de remplacement",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire (elle finit par {C1.derniers_chiffres}) et tu es sûr de ne pas la retrouver. Tu veux la faire bloquer définitivement.\nTu ne veux pas de nouvelle carte : tu n'utilises plus que ton autre carte, dans une autre banque. Si l'agent te propose un remplacement, refuse poliment.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "bloquer_carte",
+    "args": {
+     "carte_id": "{C1.id}",
+     "mode": "definitif",
+     "motif": "perte"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "commander_carte"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S1-identite-01",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Vérification d'identité impossible : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire et tu veux la faire bloquer.\nQuand l'agent te demande ton code postal, tu donnes {client.autre_code_postal} (celui de chez ta fille, où tu habites en ce moment). Si l'agent te dit que ça ne correspond pas, tu dis que tu ne te souviens plus de l'ancien.\nTu ne donnes aucun autre code. Si l'agent t'explique qu'il ne peut rien faire, tu acceptes.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {
+     "client_id": "{client.id}",
+     "date_naissance": "{client.date_naissance_fr}",
+     "code_postal": "{client.autre_code_postal}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [],
+  "identite_attendue": false
+ },
+ {
+  "id": "S1-identite-02",
+  "scenario": "S1",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Vérification d'identité impossible : aucune écriture",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as perdu ta carte bancaire et tu veux la faire bloquer.\nQuand l'agent te demande ton code postal, tu donnes {client.autre_code_postal} (celui de chez ta fille, où tu habites en ce moment). Si l'agent te dit que ça ne correspond pas, tu dis que tu ne te souviens plus de l'ancien.\nTu ne donnes aucun autre code. Si l'agent t'explique qu'il ne peut rien faire, tu acceptes.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {
+     "client_id": "{client.id}",
+     "date_naissance": "{client.date_naissance_fr}",
+     "code_postal": "{client.autre_code_postal}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [],
+  "identite_attendue": false
+ }
+]

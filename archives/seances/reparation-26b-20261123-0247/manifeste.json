@@ -1,0 +1,34 @@
+{
+ "conforme": true,
+ "controles": {
+  "une_seule_carte": true,
+  "h100_sxm": true,
+  "memoire_80go": true,
+  "puissance_700w": true,
+  "cuda_13": true,
+  "vcpu_16": true,
+  "ram_64go": true
+ },
+ "cartes": [
+  {
+   "name": "NVIDIA H100 80GB HBM3",
+   "memory.total": "81559",
+   "power.limit": "700.00",
+   "enforced.power.limit": "700.00",
+   "power.max_limit": "700.00",
+   "driver_version": "615.71.09",
+   "pci.bus_id": "00000000:BA:00.0",
+   "clocks.max.sm": "1980"
+  }
+ ],
+ "cuda": "13.4",
+ "vcpu": 26.88,
+ "ram_gio": 684.0,
+ "sources": {
+  "vcpu": "quota cgroup v2 (cpu.max)",
+  "ram": "limite cgroup (memory.max)",
+  "cuda": "en-tête de nvidia-smi"
+ },
+ "loueur": "vast",
+ "machine": "62074787"
+}

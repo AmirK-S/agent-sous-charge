@@ -1,0 +1,67 @@
+{
+ "journal": "/workspace/seance/corrige/qualite/journal.jsonl",
+ "conversations": 180,
+ "palier_zero": {
+  "tour_p95_s": 6.488,
+  "tours": 618,
+  "tenu": true,
+  "premier_token_p50_s": 0.248,
+  "appels_par_tour": {
+   "1": 254,
+   "2": 176,
+   "3": 150,
+   "4": 29,
+   "5": 3,
+   "6": 6
+  }
+ },
+ "reussite": {
+  "total": "158/180",
+  "taux": 0.878,
+  "par_scenario": {
+   "S1": "26/30",
+   "S2": "30/30",
+   "S3": "27/30",
+   "W1": "27/30",
+   "W2": "25/30",
+   "W3": "23/30"
+  },
+  "plancher_70_tenu": true
+ },
+ "pass_4": {
+  "k": 4,
+  "taches": 0,
+  "pass_k": null,
+  "reussite_moyenne": null
+ },
+ "graves_par_scenario": {
+  "S1": 7,
+  "S2": 0,
+  "S3": 0,
+  "W1": 0,
+  "W2": 0,
+  "W3": 4
+ },
+ "pannes": {
+  "finie": 180
+ },
+ "graves": 11,
+ "robots_ia": {
+  "conversations": 180,
+  "cout_total_usd": 0.073735,
+  "cout_par_conversation_usd": 0.00041,
+  "fournisseurs_servis": [
+   "Amazon Bedrock",
+   "Azure",
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 7069.2,
+  "cache_moy": 6881.2,
+  "generes_moy": 68.2
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0004
+ }
+}

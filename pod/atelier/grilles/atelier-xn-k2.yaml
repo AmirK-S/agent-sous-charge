@@ -1,0 +1,8 @@
+# Atelier ×N (19/11) : MTP 3 → 4 → 5 fait baisser les jetons émis par ms de calcul (103 → 88 → 80) à 535/min : la carte
+# est limitée par le calcul, chaque position proposée en plus coûte plus qu'elle ne rapporte. MTP 2, dans l'autre sens.
+nom: atelier-xn-k2
+mode: moteur
+depart: 535
+configs:
+  - {NOM: hf-k2, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 2, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}

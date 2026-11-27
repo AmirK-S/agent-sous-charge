@@ -1,0 +1,213 @@
+#!/usr/bin/env bash
+# Faux `vllm` pour la répétition à sec de l'essai H100 : garde les arguments reçus, sert le faux agent.
+# FAUX_ECHEC=<motif> : fait échouer le service des modèles dont le nom contient le motif (test de reprise).
+set -uo pipefail
+# Appelé par un lien ($W/venv/bin/vllm) : le dépôt vient de FAUX_DEPOT (la copie envoyée sur la « machine »).
+DEPOT="${FAUX_DEPOT:?FAUX_DEPOT non défini}"
+PY="${VTAU:-$HOME/.cache/agent-sous-charge/venv-tau}/bin/python"
+case "${1:-}" in
+  serve)
+    shift
+    # une ligne = une seule écriture en ajout (17/11 : deux instances lancées ensemble entremêlaient leurs lignes)
+    ligne() { [ -n "${FAUX_ARGS:-}" ] && "$PY" -c 'import os, sys; fd = os.open(sys.argv[1], os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644); os.write(fd, (sys.argv[2] + "\n").encode()); os.close(fd)' "$FAUX_ARGS" "$1"; return 0; }
+    ligne "vllm serve $*"
+    ligne "greffons AGENT_OFFLOAD_PRIVE=${AGENT_OFFLOAD_PRIVE:-0} AGENT_OFFLOAD_PRIO=${AGENT_OFFLOAD_PRIO:-basse} AGENT_CASCADE_PREFIXE=${AGENT_CASCADE_PREFIXE:-0}"
+    modele="$1"; port=8000; prec=""; seqs=32; budget=8192; figes=(); hote=""; dorsale=""; format=""
+    for a in "$@"; do
+      [ "$prec" = "--port" ] && port="$a"
+      [ "$prec" = "--max-num-seqs" ] && seqs="$a"
+      [ "$prec" = "--max-num-batched-tokens" ] && budget="$a"
+      # le dernier --chat-template l'emporte, comme dans vLLM
+      [ "$prec" = "--chat-template" ] && { case "$a" in *outils_figes*) figes=(--outils-figes) ;; *) figes=() ;; esac; }
+      [ "$prec" = "--kv-offloading-size" ] && hote="$a"
+      [ "$prec" = "--kv-offloading-backend" ] && dorsale="$a"
+      [ "$prec" = "--chat-template-content-format" ] && format="$a"
+      prec="$a"
+    done
+    # Comme vLLM 0.32.0 (renderers/hf.py, _detect_content_format) : le gabarit figé boucle sur les morceaux du contenu,
+    # donc sans --chat-template-content-format string le message système arrive en liste et la coupe au bloc session
+    # n'est pas faite : le gabarit n'agit pas. FAUX_FORMAT_CONTENU=openai force ce défaut (test du contrôle du préfixe).
+    if [ "${format:-auto}" != string ] || [ "${FAUX_FORMAT_CONTENU:-}" = openai ]; then figes=(); fi
+    # le cache sur l'hôte : la ligne que vLLM écrit au démarrage (config/vllm.py), et l'environnement reçu
+    [ -n "${VLLM_USE_SIMPLE_KV_OFFLOAD:-}" ] && echo "vllm serve (environnement) VLLM_USE_SIMPLE_KV_OFFLOAD=$VLLM_USE_SIMPLE_KV_OFFLOAD" >> "${FAUX_ARGS:-/dev/null}"
+    # (debug-mps) les variables de débogage reçues (ENV_EN_PLUS de charge/x30.py), comme l'environnement ci-dessus
+    for v_ in CUDA_LAUNCH_BLOCKING TORCH_USE_CUDA_DSA CUDA_MPS_ACTIVE_THREAD_PERCENTAGE VLLM_LOGGING_LEVEL VLLM_MARLIN_INPUT_DTYPE VLLM_SERVER_DEV_MODE; do
+      eval "x_=\${$v_:-}"; [ -n "$x_" ] && echo "vllm serve (environnement) $v_=$x_" >> "${FAUX_ARGS:-/dev/null}"
+    done
+    # la granularité des pages du cache (vLLM 0.32.0 l'écrit au démarrage) : FA4 FP8 relève les têtes de 512 à 64 ; le
+    # greffon (AGENT_FA4_FP8_PAGE=32) ou Triton (--attention-backend TRITON_ATTN) les laissent à 32. FAUX_LCM la force.
+    case " $* " in *" --kv-cache-dtype fp8 "*)
+      lcm=64; { [ -n "${AGENT_FA4_FP8_PAGE:-}" ] || printf '%s' "$*" | grep -q TRITON_ATTN; } && lcm=32
+      echo "INFO [faux vllm] kv lcm block sizes ${FAUX_LCM:-$lcm}" ;; esac
+    # La mémoire de la carte, comme vLLM 0.32 au démarrage, mesurée le 10 et le 11/11 (folie, instance 60203510) : le 31B
+    # consomme 31,87 Gio (poids FP8 et le reste), le 26B 26,32 ; sans --quantization fp8, le 26B en BF16 en prend 48,25.
+    # Le FP8 du cache passe les blocs à 128 tokens (« lcm block sizes 128 », contre 32 en BF16) : une rétention qui n'en
+    # est pas multiple est refusée au démarrage (11/11, m3 : « prefix_cache_retention_interval (32) must be … a multiple
+    # of scheduler_block_size (128) »). Une place fixe (--kv-cache-memory-bytes) qui ne tient plus fait l'OOM ; sinon la
+    # place se mesure sous --gpu-memory-utilization (0,92 par défaut, le dernier l'emporte), et la mémoire libre au
+    # démarrage doit la contenir : deux instances sur la même carte se la partagent ($W/faux-carte.txt : pid et Gio).
+    poids=31.87; act=3.7; graphes=0.42; util=0.92; kvo=""; fp8kv=0; quant=0; retention=""; prec=""
+    case "$modele" in *26B*) poids=26.32; act=2.15; graphes=0.37 ;;
+      # (porte 0) les candidats bruts, en BF16 : leurs poids (octets des safetensors de l'API), activation et graphes supposés
+      *granite*) poids=12.93; act=2.0; graphes=0.5
+        echo "INFO [faux vllm] Mamba cache mode is set to 'align' for GraniteMoeHybridForCausalLM by default when prefix caching is enabled"
+        echo "INFO [faux vllm] Setting attention block size to 400 tokens to ensure that attention page size is >= mamba page size." ;;
+      *LFM2*|*lfm2*) poids=15.53; act=2.0; graphes=0.5
+        echo "INFO [faux vllm] Mamba cache mode is set to 'align' for Lfm2MoeForCausalLM by default when prefix caching is enabled" ;;
+    esac
+    for a in "$@"; do
+      [ "$prec" = "--gpu-memory-utilization" ] && util="$a"
+      [ "$prec" = "--kv-cache-memory-bytes" ] && kvo="$a"
+      [ "$prec" = "--kv-cache-dtype" ] && [ "$a" = fp8 ] && fp8kv=1
+      [ "$prec" = "--quantization" ] && quant=1
+      [ "$prec" = "--prefix-cache-retention-interval" ] && retention="$a"
+      prec="$a"
+    done
+    [ "$quant" = 0 ] && case "$modele" in *26B*) poids=48.25 ;; *granite*|*LFM2*|*lfm2*) ;; *) poids=58.60 ;; esac
+    # l'atelier ×30 : le W4A16 du 26B distillé (compressed-tensors, sans --quantization) : ≈ 16,2 Gio estimés (charge/x30.py)
+    case "$modele" in *w4a16*) poids=16.20; echo "INFO [faux vllm] Using CompressedTensorsWNA16MoEMethod (MARLIN)" ;; esac
+    bloc=32; [ "$fp8kv" = 1 ] && { bloc=128; [ "${FAUX_LCM:-${lcm:-64}}" = 32 ] && bloc=32; }
+    echo "INFO [faux vllm] scheduler_block_size $bloc"
+    if [ -n "$retention" ] && [ $((retention % bloc)) != 0 ]; then
+      echo "ERROR [faux vllm] ValueError: prefix_cache_retention_interval ($retention) must be non-negative and a multiple of scheduler_block_size ($bloc)."
+      exit 1
+    fi
+    carte="${W:-/tmp}/faux-carte.txt"
+    lignes=$(python3 - "$poids" "$act" "$graphes" "$util" "$kvo" "$carte" <<'PYEOF'
+import os, sys
+poids, act, graphes, util = map(float, sys.argv[1:5]); kvo, carte = sys.argv[5], sys.argv[6]
+total = 79.18
+pris = 0.0
+if os.path.exists(carte):
+    for l in open(carte):
+        try:
+            pid, g = l.split()
+            os.kill(int(pid), 0)
+            pris += float(g)
+        except (ValueError, OSError):
+            pass
+libre = round(78.71 - pris, 2)
+if kvo:
+    kv = int(kvo) / 2**30
+    if kv > libre - poids - 0.73:
+        print(f"ERROR [faux vllm] torch.OutOfMemoryError: CUDA out of memory. Tried to allocate {kv:.2f} GiB. GPU 0 has a total "
+              f"capacity of {total} GiB of which {libre - poids - 0.73:.2f} GiB is free. Process 1 has {poids + 1.2:.2f} GiB memory in use.")
+        print("OOM")
+        sys.exit()
+    occupe = poids + kv + act + graphes
+else:
+    if libre < util * total:
+        print(f"ERROR [faux vllm] ValueError: Free memory on device ({libre}/{total} GiB) on startup is less than desired GPU "
+              f"memory utilization ({util}, {util * total:.2f} GiB). Decrease GPU memory utilization or reduce GPU memory used by other processes.")
+        print("OOM")
+        sys.exit()
+    kv = util * total - poids - act - graphes
+    occupe = util * total
+print(f"INFO [faux vllm] Model loading took {poids:.2f} GiB memory")
+print(f"INFO [faux vllm] Available KV cache memory: {kv:.2f} GiB")
+print(f"INFO [faux vllm] GPU KV cache size: {int(kv * 2**30 / 291_000):,} tokens")
+print(f"INFO [faux vllm] Free memory on device ({libre}/{total} GiB) on startup. Desired GPU memory utilization is ({util}, "
+      f"{util * total:.2f} GiB). Actual usage is {poids} GiB for consumed memory (weights + non-torch), {act} GiB for peak "
+      f"activation, and {graphes} GiB for CUDAGraph memory. Replace gpu_memory_utilization config with "
+      f"`--kv-cache-memory={int((util * total - poids - act - graphes) * 2**30)}` to fit into requested memory")
+print(f"OCCUPE {occupe:.2f}")
+PYEOF
+)
+    printf '%s\n' "$lignes" | grep -vE '^(OOM|OCCUPE .*)$'
+    printf '%s\n' "$lignes" | grep -qx OOM && exit 1
+    echo "$$ $(printf '%s\n' "$lignes" | sed -n 's/^OCCUPE //p')" >> "$carte"
+    if [ -n "$hote" ]; then
+      c=OffloadingConnector; [ "${VLLM_USE_SIMPLE_KV_OFFLOAD:-0}" = 1 ] && c=SimpleCPUOffloadConnector
+      echo "INFO [faux vllm] kv_transfer_config: kv_connector=$c kv_role=kv_both cpu_bytes_to_use=$((hote * 1073741824)) backend=${dorsale:-native}"
+    fi
+    # comme vLLM 0.32 (factory.py) : la variable seule crée le connecteur simple (vu dans trois traces du 18/11 avec
+    # « kv_offloading_size': 0.0 ») ; debug-mps vérifie qu'il n'apparaît pas quand HOTE_GIO_TOTAL vaut 0
+    [ "${VLLM_USE_SIMPLE_KV_OFFLOAD:-0}" = 1 ] && echo "INFO [faux vllm] [factory.py:62] Creating v1 connector with name: SimpleCPUOffloadConnector"
+    if [ -n "${FAUX_ECHEC:-}" ] && printf '%s' "$modele" | grep -qi "$FAUX_ECHEC"; then
+      echo "ERROR [faux vllm] échec simulé du démarrage de $modele"; exit 1
+    fi
+    # Comme le 09/11 : un graphe AOT périmé, rechargé du cache de compilation, fait planter un service dont les
+    # arguments contiennent FAUX_ECHEC_ARGS, sauf si le cache est vidé ou désactivé (VLLM_DISABLE_COMPILE_CACHE=1).
+    cache="${VLLM_CACHE_ROOT:-${W:-/tmp}/vllm-cache}/torch_compile_cache/torch_aot_compile"
+    if [ -n "${FAUX_ECHEC_ARGS:-}" ] && printf '%s' "$*" | grep -qF "$FAUX_ECHEC_ARGS" && [ "${VLLM_DISABLE_COMPILE_CACHE:-0}" != 1 ] \
+       && [ -f "${W:-/tmp}/faux-echec-aot" ]; then
+      echo "INFO [faux vllm] Directly load AOT compilation from path $cache/87a2e959"
+      echo "AttributeError: 'NoneType' object has no attribute 'size' (faux, gemma4.py l. 1314)"; exit 1
+    fi
+    [ "${VLLM_DISABLE_COMPILE_CACHE:-0}" = 1 ] || mkdir -p "$cache/faux-$(printf '%s' "$*" | cksum | cut -d' ' -f1)"
+    echo "INFO [faux vllm] Using FLASH_ATTN backend on V1 engine (faux, répétition à sec)"
+    # clôture : les processus de vLLM 0.32 (setproctitle « VLLM::EngineCore », « VLLM::APIServer_<k> » avec
+    # --api-server-count > 1), le backend MoE, le MTP (compteurs du faux serveur), les graphes et le MFU journalisés
+    api=1; moe=auto; mtp=0; prec=""
+    for a in "$@"; do
+      [ "$prec" = "--api-server-count" ] && api="$a"
+      [ "$prec" = "--moe-backend" ] && moe="$a"
+      [ "$prec" = "--speculative-config" ] && mtp=$(printf '%s' "$a" | python3 -c "import json, sys; print(json.load(sys.stdin).get('num_speculative_tokens', 0))")
+      prec="$a"
+    done
+    if [ -n "${FAUX_MOE_REFUS:-}" ] && [ "$moe" = "$FAUX_MOE_REFUS" ]; then
+      echo "ERROR [faux vllm] ValueError: FP8 MoE backend '$moe' does not support the deployment configuration."; exit 1
+    fi
+    [ "$api" != 1 ] && echo "INFO [faux vllm] non-default args: {'api_server_count': $api}"
+    # client MPS seulement si CE processus a reçu le répertoire de tubes d'un démon vivant (comme CUDA) ; enregistré sous
+    # son pid (le faux agent garde ce pid : exec), lu par faux-smi-mps
+    if [ -n "${CUDA_MPS_PIPE_DIRECTORY:-}" ] && [ -f "$CUDA_MPS_PIPE_DIRECTORY/faux-demon" ]; then
+      mkdir -p "${W:-/tmp}/faux-clients-mps"; echo "$CUDA_MPS_PIPE_DIRECTORY" > "${W:-/tmp}/faux-clients-mps/$$"
+      echo "INFO [faux vllm] client MPS (CUDA_MPS_PIPE_DIRECTORY=$CUDA_MPS_PIPE_DIRECTORY)"
+    fi
+    echo "INFO [faux vllm] Using $( [ "$moe" = auto ] && echo TRITON || printf '%s' "$moe" | tr a-z A-Z) Fp8 MoE backend out of potential backends: ['FLASHINFER_CUTLASS', 'TRITON', 'MARLIN']."
+    ( exec -a "VLLM::EngineCore" sleep 1000000 ) &
+    if [ "$api" != 1 ]; then for k in $(seq 0 $((api - 1))); do ( exec -a "VLLM::APIServer_$k" sleep 1000000 ) & done; fi
+    case " $* " in *" --cudagraph-metrics "*)
+      printf '%s\n' "INFO [faux vllm] **CUDAGraph Config Settings:**" "- Mode: FULL_AND_PIECEWISE" "- Capture sizes: [4, 8, 16, 32]" \
+        "**CUDAGraph Stats:**" "| Unpadded Tokens | Padded Tokens | Num Paddings | Runtime Mode | Count |" "|---|---|---|---|---|" \
+        "| 30              | 32            | 2            | FULL         | 70    |" "| 4100            | 4100          | 0            | NONE         | 30    |" ;; esac
+    case " $* " in *" --enable-mfu-metrics "*) echo "INFO [faux vllm] Engine 000: MFU: 75.3 TF/s/device 1210.4 GB/s/device" ;; esac
+    # --enable-logging-iteration-details : le faux agent écrit les lignes « Iteration » comme vLLM ; le faux paquet vllm
+    # (OutputProcessor) et le PYTHONPATH reçu (les crochets de la clôture, $W/crochets) restent sur le chemin
+    iter_=(); case " $* " in *" --enable-logging-iteration-details "*) iter_=(--iterations) ;; esac
+    # (debug-mps) le plantage de l'atelier sous MPS, simulé : FAUX_PLANTE_APRES_S secondes après le démarrage d'un client
+    # MPS, la trace de vLLM (AsyncOutput.get_output → copy_event.synchronize, illegal memory access) dans ce journal, puis
+    # la mort de ce processus ; FAUX_PLANTE_SAUF (un motif des arguments ou de l'environnement) l'empêche (le contournement)
+    if [ -n "${FAUX_PLANTE_APRES_S:-}" ] && [ -n "${CUDA_MPS_PIPE_DIRECTORY:-}" ] \
+       && ! printf '%s %s' "$*" "CUDA_LAUNCH_BLOCKING=${CUDA_LAUNCH_BLOCKING:-}" | grep -qF -- "${FAUX_PLANTE_SAUF:-@@jamais@@}"; then
+      moi_=$$
+      ( sleep "$FAUX_PLANTE_APRES_S"; kill -0 "$moi_" 2>/dev/null || exit 0
+        h_=$(date '+%m-%d %H:%M:%S')
+        printf '%s\n' "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180] EngineCore encountered a fatal error." \
+          "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180] Traceback (most recent call last):" \
+          "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180]   File \"/opt/vllm/vllm/v1/engine/core.py\", line 512, in step_with_batch_queue" \
+          "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180]   File \"/opt/vllm/vllm/v1/worker/gpu/async_utils.py\", line 88, in get_output" \
+          "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180]     self.copy_event.synchronize()" \
+          "(EngineCore pid=$moi_) ERROR $h_ [core.py:1180] torch.AcceleratorError: CUDA error: an illegal memory access was encountered (faux, répétition à sec)"
+        [ -n "${CUDA_MPS_LOG_DIRECTORY:-}" ] && echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR Server 4242 : client $moi_ encountered a fatal GPU exception (faux)" \
+          >> "$CUDA_MPS_LOG_DIRECTORY/server.log"
+        # comme vLLM après une erreur fatale : le cœur moteur meurt (ici ses faux processus « VLLM::EngineCore », enfants de
+        # ce pid, qui tiennent aussi le tube du « | tee » de servir-gemma26.sh), puis le frontal sort (le faux agent garde
+        # SIGTERM : KILL ensuite) ; tués par leurs pids, ce sous-shell excepté
+        sous_=$(sh -c 'echo $PPID')
+        for c_ in $(pgrep -P "$moi_" 2>/dev/null); do [ "$c_" = "$sous_" ] || kill -KILL "$c_" 2>/dev/null; done
+        kill -TERM "$moi_" 2>/dev/null; sleep 2; kill -KILL "$moi_" 2>/dev/null ) &
+    fi
+    # (19/11, l'effet d'ordre) FAUX_LENT_SI (un motif des arguments) : une carte bien plus lente (FAUX_LENT_VITESSE), pour
+    # qu'une configuration SATURE vraiment à sec (le redémarrage du service après un essai saturé)
+    vitesse_=4; if [ -n "${FAUX_LENT_SI:-}" ] && printf '%s' " $* " | grep -qF -- "$FAUX_LENT_SI"; then vitesse_="${FAUX_LENT_VITESSE:-0.2}"; fi
+    # (plafond épinglé, 21/11) FAUX_LENT_SI_ENV=NOM=VALEUR : la même carte lente quand l'ENVIRONNEMENT de l'instance porte
+    # cette variable (ENV_EN_PLUS ne passe pas par les arguments) ; ici, le témoin T (AGENT_JONCTION=6112) qui sature
+    if [ -n "${FAUX_LENT_SI_ENV:-}" ] && [ "$(printenv "${FAUX_LENT_SI_ENV%%=*}" 2>/dev/null)" = "${FAUX_LENT_SI_ENV#*=}" ]; then
+      vitesse_="${FAUX_LENT_VITESSE:-0.2}"
+    fi
+    # (plafond épinglé, 21/11) le crochet de la jonction imité par le faux agent (charge/faux_agent.py, FausseJonction) : le
+    # pid du « cœur moteur » écrit comme vLLM 0.32 (« (EngineCore pid=N) »), lu par charge/jonction_essai.py ; ici le faux
+    # agent est ce processus même (exec plus bas)
+    if [ -n "${AGENT_JONCTION:-}${AGENT_EPINGLER_PREFIXE:-}" ]; then
+      echo "(EngineCore pid=$$) INFO [faux vllm] crochet de la jonction imité (AGENT_JONCTION=${AGENT_JONCTION:-} AGENT_EPINGLER_PREFIXE=${AGENT_EPINGLER_PREFIXE:-})"
+    fi
+    cd "$DEPOT" && PYTHONPATH="${PYTHONPATH:+$PYTHONPATH:}$DEPOT:$DEPOT/pod/a-sec-h100/faux-paquets" exec "$PY" -m charge.faux_agent ${iter_[@]+"${iter_[@]}"} --port "$port" --vitesse "$vitesse_" --nom "$modele" \
+      --max-seqs "$seqs" --budget-tokens "$budget" --mtp "$mtp" --titre "vllm serve $modele" ${figes[@]+"${figes[@]}"} ;;
+  bench)
+    shift; [ "${1:-}" = "serve" ] && shift
+    echo "vllm bench serve $*" >> "${FAUX_ARGS:-/dev/null}"
+    exec "$PY" "$DEPOT/pod/a-sec-h100/faux_bench.py" "$@" ;;
+  *) echo "faux vllm : commande non prise en charge : $*" >&2; exit 2 ;;
+esac

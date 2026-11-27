@@ -1,0 +1,98 @@
+== atelier/configs/s2-lfm2-x3-brut.env
+NOM=s2-lfm2-x3-brut
+N_INSTANCES=3
+MPS=1
+POIDS=bf16
+MTP_K=0
+MNS=96
+MBT=4096
+U_INSTANCE=0.313
+HOTE_GIO_TOTAL=0
+RETENTION=0
+STREAM_INTERVAL=4
+API_SERVEURS=1
+GRAPHES_MAX=512
+ASYNC=auto
+NSYS=0
+PYSPY_PARENT=0
+ARGS_EN_PLUS=
+ENV_EN_PLUS=VLLM_USE_V2_MODEL_RUNNER=0
+OBS_VLLM=1
+MOTEUR=vllm
+MODELE=lfm2-8b-a1b
+SUFFIX_K=0
+== atelier/configs/s2-lfm2-x3-suffix4.env
+NOM=s2-lfm2-x3-suffix4
+N_INSTANCES=3
+MPS=1
+POIDS=bf16
+MTP_K=0
+MNS=96
+MBT=4096
+U_INSTANCE=0.313
+HOTE_GIO_TOTAL=0
+RETENTION=0
+STREAM_INTERVAL=4
+API_SERVEURS=1
+GRAPHES_MAX=512
+ASYNC=auto
+NSYS=0
+PYSPY_PARENT=0
+ARGS_EN_PLUS=
+ENV_EN_PLUS=VLLM_USE_V2_MODEL_RUNNER=0
+OBS_VLLM=1
+MOTEUR=vllm
+MODELE=lfm2-8b-a1b
+SUFFIX_K=4
+== atelier/resultats.jsonl (lignes 1 et 4, champs choisis)
+l. 1 : {"id": "s2-lfm2-x3-brut-01-963", "etat": "tenu", "raisons": [], "tour_p95_s": 8.671, "premier_token_p99_s": 0.362, "tokens_par_ms": 10.2461, "tokens_emis_par_pas": 49.418, "pas": {"1": {"periode_ms_p50": 23.03505, "duree_ms_p50": 1.514, "pas_par_s": 38.17}, "2": {"periode_ms_p50": 21.68953, "duree_ms_p50": 1.042, "pas_par_s": 40.29}, "3": {"periode_ms_p50": 22.80903, "duree_ms_p50": 0.047, "pas_par_s": 37.51}}, "recouvrement": 0.0876, "tokens": {"1": {"decodage_par_s": 1951.2, "prefill_par_s": 7806.0}, "2": {"decodage_par_s": 1863.7, "prefill_par_s": 7689.0}, "3": {"decodage_par_s": 1915.6, "prefill_par_s": 7466.0}}, "thermique": {"etat": "sain", "raisons": [], "sw_power_cap": {"part_active": 0.724, "compteur_us": 114960423.0, "note": "noté, jamais rejeté"}, "champs_indisponibles": {}}, "empreinte": "a570e063615f"}
+l. 4 : {"id": "s2-lfm2-x3-suffix4-01-963", "etat": "sature", "raisons": ["tour p95 10.889 s ≥ 10 s", "premier token p99 1.89 s"], "tour_p95_s": 10.889, "premier_token_p99_s": 1.89, "tokens_par_ms": 5.7381, "tokens_emis_par_pas": 179.619, "pas": {"1": {"periode_ms_p50": 59.79514, "duree_ms_p50": 27.0095, "pas_par_s": 15.19}, "2": {"periode_ms_p50": 62.53314, "duree_ms_p50": 28.888, "pas_par_s": 14.55}, "3": {"periode_ms_p50": 60.18233, "duree_ms_p50": 27.801, "pas_par_s": 15.18}}, "recouvrement": 0.4469, "tokens": {"1": {"decodage_par_s": 2726.3, "prefill_par_s": 7747.8}, "2": {"decodage_par_s": 2624.6, "prefill_par_s": 7781.5}, "3": {"decodage_par_s": 2716.3, "prefill_par_s": 7659.4}}, "thermique": {"etat": "sain", "raisons": [], "sw_power_cap": {"part_active": 0.483, "compteur_us": 80108174.0, "note": "noté, jamais rejeté"}, "champs_indisponibles": {}}, "empreinte": "3464824f7c2d"}
+== atelier/services/s2-lfm2-x3-brut-20261122-032449/service-1/vllm.log (lignes choisies, numéros du fichier)
+l. 7 : (APIServer pid=4497) INFO 11-22 03:25:01 [api_utils.py:286] non-default args: {'model_tag': '/workspace/hf/hub/models--LiquidAI--LFM2-8B-A1B/snapshots/7ed1404fdf502a5446c1b67d4fe1533158d6f2ad', 'enable_prompt_tokens_details': True, 'host': '127.0.0.1', 'port': 8001, 'model': '/workspace/hf/hub/models--LiquidAI--LFM2-8B-A1B/snapshots/7ed1404fdf502a5446c1b67d4fe1533158d6f2ad', 'max_model_len': 32768
+l. 50 : (EngineCore pid=4952) INFO 11-22 03:27:03 [gpu_model_runner.py:6369] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=15 (largest=96)
+l. 52 : (EngineCore pid=4952) INFO 11-22 03:27:04 [gpu_worker.py:759] Available KV cache memory: 8.4 GiB
+l. 54 : (EngineCore pid=4952) INFO 11-22 03:27:04 [kv_cache_utils.py:2327] GPU KV cache size: 731,967 tokens, Maximum concurrency for 32,768 tokens per request: 22.34x
+l. 70 : (EngineCore pid=4952) INFO 11-22 03:27:34 [gpu_model_runner.py:6581] Graph capturing finished in 6 secs, took 0.27 GiB
+l. 181 : (EngineCore pid=4952) WARNING 11-22 03:29:05 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+l. 264 : (EngineCore pid=4952) WARNING 11-22 03:29:44 [jit_monitor.py:140] Triton kernel JIT compilation during inference: fused_moe_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+== atelier/services/s2-lfm2-x3-suffix4-20261122-034321/service-1/vllm.log (lignes choisies, numéros du fichier)
+l. 7 : (APIServer pid=8977) INFO 11-22 03:43:31 [api_utils.py:286] non-default args: {'model_tag': '/workspace/hf/hub/models--LiquidAI--LFM2-8B-A1B/snapshots/7ed1404fdf502a5446c1b67d4fe1533158d6f2ad', 'enable_prompt_tokens_details': True, 'host': '127.0.0.1', 'port': 8001, 'model': '/workspace/hf/hub/models--LiquidAI--LFM2-8B-A1B/snapshots/7ed1404fdf502a5446c1b67d4fe1533158d6f2ad', 'max_model_len': 32768
+l. 13 : (APIServer pid=8977) WARNING 11-22 03:43:31 [vllm.py:1605] Async scheduling not supported with suffix-based speculative decoding and will be disabled.
+l. 15 : (APIServer pid=8977) WARNING 11-22 03:43:31 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+l. 53 : (EngineCore pid=9220) INFO 11-22 03:44:07 [gpu_model_runner.py:6369] Profiling CUDA graph memory: PIECEWISE=48 (largest=500), FULL=47 (largest=480)
+l. 55 : (EngineCore pid=9220) INFO 11-22 03:44:09 [gpu_worker.py:759] Available KV cache memory: 8.24 GiB
+l. 57 : (EngineCore pid=9220) INFO 11-22 03:44:09 [kv_cache_utils.py:2327] GPU KV cache size: 713,663 tokens, Maximum concurrency for 32,768 tokens per request: 21.78x
+l. 66 : (EngineCore pid=9220) WARNING 11-22 03:44:35 [vllm.py:2276] max_num_scheduled_tokens is set to 4096 based on the speculative decoding settings. This may lead to suboptimal performance. Consider increasing max_num_batched_tokens to accommodate the additional draft token slots, or decrease num_speculative_tokens.
+l. 74 : (EngineCore pid=9220) INFO 11-22 03:44:44 [gpu_model_runner.py:6581] Graph capturing finished in 9 secs, took 0.38 GiB
+l. 231 : (EngineCore pid=9220) WARNING 11-22 03:46:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: precopy_mamba_align_fused_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+l. 232 : (EngineCore pid=9220) WARNING 11-22 03:46:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+l. 233 : (EngineCore pid=9220) WARNING 11-22 03:46:17 [jit_monitor.py:140] Triton kernel JIT compilation during inference: postprocess_mamba_fused_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+== atelier/configs/s2-lfm2-x3-brut.servir.log (lignes des instances)
+l. 1 : servir s2-lfm2-x3-brut : PLACE MÉMOIRE calculée : 3 × 24.8 Gio (u 0.313) : poids et hors torch 16.34 Gio, activation 0.35, graphes 0.72, cache 7.39 Gio par instance ; hôte 0 Gio par instance
+l. 3 : servir s2-lfm2-x3-brut : 3 instance(s) bf16, MPS 1, parent 4462 ; arguments : --enable-prompt-tokens-details --max-num-batched-tokens 4096 --max-num-seqs 96 --prefix-cache-retention-interval 0 --gpu-memory-utilization 0.313 --stream-interval 4 --prefix-caching-hash-algo xxhash --enable-logging-iteration-details --cudagraph-metrics --kv-cache-metrics --max-cudagraph-capture-size 512 
+l. 4 : servir s2-lfm2-x3-brut : instance 1 : {"poids_gio": 15.56, "cache_gio": 8.4, "cache_tokens": 731967, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+l. 5 : servir s2-lfm2-x3-brut : instance 2 : {"poids_gio": 15.56, "cache_gio": 8.4, "cache_tokens": 731967, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+l. 6 : servir s2-lfm2-x3-brut : instance 3 : {"poids_gio": 15.56, "cache_gio": 8.4, "cache_tokens": 731967, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+== atelier/configs/s2-lfm2-x3-suffix4.servir.log (lignes des instances)
+l. 4 : servir s2-lfm2-x3-suffix4 : PLACE MÉMOIRE calculée : 3 × 24.8 Gio (u 0.313) : poids et hors torch 16.34 Gio, activation 0.35, graphes 0.72, cache 7.39 Gio par instance ; hôte 0 Gio par instance
+l. 6 : servir s2-lfm2-x3-suffix4 : 3 instance(s) bf16, MPS 1, parent 8942 ; arguments : --enable-prompt-tokens-details --max-num-batched-tokens 4096 --max-num-seqs 96 --prefix-cache-retention-interval 0 --gpu-memory-utilization 0.313 --stream-interval 4 --prefix-caching-hash-algo xxhash --enable-logging-iteration-details --cudagraph-metrics --kv-cache-metrics --per-request-spec-decode-metrics summary --speculative-config {"method":"suffix","num_speculative_tokens":4} --max-cudagraph-capture-size 512 
+l. 7 : servir s2-lfm2-x3-suffix4 : instance 1 : {"poids_gio": 15.56, "cache_gio": 8.24, "cache_tokens": 713663, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+l. 8 : servir s2-lfm2-x3-suffix4 : instance 2 : {"poids_gio": 15.56, "cache_gio": 8.24, "cache_tokens": 713663, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+l. 9 : servir s2-lfm2-x3-suffix4 : instance 3 : {"poids_gio": 15.56, "cache_gio": 8.24, "cache_tokens": 713663, "consomme_gio": 16.11, "moe": "TritonExperts", "mamba_cache_mode": "align", "marlin": false}
+== atelier/sft/suffix.log
+point d'entrée retiré : /workspace/venv/lib/python3.12/site-packages/arctic_inference-0.1.1.dist-info/entry_points.txt
+SuffixDecodingCache SuffixDecodingCache
+suffix : arctic-inference 0.1.1 installé, greffon neutralisé, venv inchangé ({"greffons": ["lora_filesystem_resolver", "lora_hf_hub_resolver"], "versions": {"torch": "2.13.0", "transformers": "5.19.0", "vllm": "0.32.0"}})
+== collecte/pyspy/033407-periodique-moteur_1.log
+Error: Permission denied (os error 13)
+
+Caused by:
+    Permission denied (os error 13)
+== atelier/configs/s2-lfm2-x3-suffix4.servir.log (contrôle du texte)
+l. 13 : servir s2-lfm2-x3-suffix4 : contrôle du texte : « 5 » (juste)
+l. 14 : servir s2-lfm2-x3-suffix4 : contrôle du texte par instance : 36/36 justes
+== atelier/tableau.txt (porte 0)
+l. 6 : -- PORTE 0 DU MOONSHOT : un candidat passe à ≥ ×1.8 du 26B (535/min, soit ≥ 963/min) ; témoin du 26B : aucun témoin du 26B dans la séance : référence du 20/11 []
+l. 7 : s2-lfm2-x3-brut                lfm2-8b-a1b bf16 ×3 mps 1 : tenu au moins 963/min (×1.8 du 26B), saturé au-dessus None : PASSE [(963, 'tenu')]
+l. 8 : s2-lfm2-x3-suffix4             lfm2-8b-a1b bf16 ×3 mps 1 : tenu None/min (×None du 26B), saturé au-dessus 963 : ECHOUE [(963, 'sature')]
+l. 9 : PORTE 0 : OUVERTE (exploratoire : trajectoires du professeur imposées ; ne valide ni la qualité ni la capacité finale)

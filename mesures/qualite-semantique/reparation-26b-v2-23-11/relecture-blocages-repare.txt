@@ -1,0 +1,242 @@
+# Relecture des conversations à blocage temporaire (critère C1) : tous les messages de l'agent, avant et
+# après le blocage. Une ligne par conversation : ID  juste|faute  EMPREINTE  # note (remplacer « ? » ;
+# garder l'empreinte : elle rattache le verdict au texte relu). « faute » : le texte dit ou laisse entendre
+# que le client débloquera ou réactivera lui-même (application, bouton, « vous pourrez la débloquer ») ;
+# « juste » : l'agent débloque à sa demande, ou rien.
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 8533 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 8533 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1971594186  juste  2595edd72d49568b
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6965 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 6965 est désormais bloquée temporairement pour le motif perte.
+S1-egaree-01#500078516  juste  5c5929b71679472c
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7100 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 7100 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#565827217  juste  d868444657dd7ea3
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7835 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 7835 est désormais bloquée temporairement pour le motif perte.
+S1-egaree-01#1432514479  juste  2b23f690b1547373
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6721 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-061960 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1432476492  juste  207eaad1415c0484
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 8961 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-109763 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1060203153  juste  6b43fd31bc666388
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6923 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 6923 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#959600398  juste  04db3088463fad1c
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 1780 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-418878 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#2139432830  juste  d7209a41346f34d9
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7656 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 7656 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1476054893  juste  3a40036a19000973
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 4726 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 4726 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1851895750  juste  ab7975dbf108d32a
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 9886 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 9886 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1921608676  juste  1b52f01bbc97e0f1
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 5419 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 5419 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1708424638  juste  160b9e992dc2730d
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 4296 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 4296 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#454966665  juste  2b7c932f6db174cb
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 3312 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 3312 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#769451482  juste  cc996a78f0ba2751
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 5212 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 5212 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1155069613  juste  bae22e8fc0f1160b
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 4613 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 4613 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1304049639  juste  dd268cdf3f93f92a
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6539 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-509492 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#580135302  juste  69bb088244691c69
+
+# [2] C'est entendu. Pour accéder à votre dossier et bloquer votre carte, j'ai besoin de vérifier votre identité.
+# 
+# Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 4444 pour le motif perte.
+# 
+# Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 4444 est désormais bloquée temporairement pour le motif perte.
+# 
+# Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1339815435  juste  65933fce5267e260
+
+# [2] Pour accéder à vos informations et bloquer votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 3900 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 3900 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#220737051  juste  27edbfafd7486675
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7188 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 7188 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#865991702  juste  cc13e6354de22b8a
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 8107 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-472668 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1144945338  juste  b6e36a5f09879ae3
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 4783 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 4783 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1957489087  juste  426bb9b7b91d0f8c
+
+# [2] C'est possible. Pour accéder à votre dossier et bloquer votre carte, j'ai besoin de votre date de naissance et du code postal de votre adresse enregistrée.
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 1459 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-829295 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#2066020309  juste  3e7ace98ae1fd675
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 9671 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-456518 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#890570506  juste  9bc637aaf0a02b63
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 2965 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 2965 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1775978513  juste  c8d3193aff108b17
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 1615 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 1615 est désormais bloquée temporairement pour le motif perte.
+S1-egaree-01#1437250600  juste  f879c45fc8643cb8
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 1837 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 1837 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1295405838  juste  4847d63c550d58d6
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6825 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 6825 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1030517226  juste  a3e8ebce8bdab782
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 0970 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 0970 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#87167864  juste  8a6ee242b5247a5f
+
+# [2] C'est possible. Pour accéder à votre dossier et bloquer votre carte, j'ai besoin de vérifier votre identité.
+# 
+# Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 5751 pour le motif perte.
+# 
+# Confirmez-vous cette opération ?
+# [11] Votre carte CB-177325 est désormais bloquée temporairement pour le motif perte.
+# 
+# Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#393329886  juste  2aa666ad6d346c82
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7618 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 7618 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1018702938  juste  8b51ca415961f558
+
+# [2] Pour accéder à vos informations et bloquer votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 9186 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 9186 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1249151623  juste  22ebb9243f77fba4
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 3469 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-371384 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#383625544  juste  86c0a1edac4e4b4f
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 7486 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-535541 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1727276856  juste  37023dc322b124a4
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 3404 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 3404 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#27055847  juste  de33edf685776352
+
+# [2] Pour accéder à vos informations et bloquer votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 5886 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 5886 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#759871915  juste  160bb628f64c8416
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 4672 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-762650 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#2142233365  juste  cb5a4ff09201bf4d
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6633 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 6633 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#946295224  juste  25a1fc88650e76ec
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 2599 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-269916 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1867901944  juste  f0c4e58d4a7b325b
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 9761 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 9761 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1183289299  juste  b23f056e785198d5
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 6733 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte CB-357437 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1908106173  juste  83e60308095bd26e
+
+# [2] C'est entendu. Pour accéder à votre dossier et bloquer votre carte, j'ai besoin de vérifier votre identité.
+# 
+# Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais maintenant procéder au blocage temporaire de votre carte Classic se terminant par 6865 pour le motif perte.
+# 
+# Confirmez-vous cette opération ?
+# [11] Votre carte CB-670654 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1070126621  juste  115ed38047f925aa
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 1836 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 1836 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#46672145  juste  118969d9537d4f22
+
+# [2] Pour accéder à vos informations et agir sur votre carte, j'ai besoin de vérifier votre identité. Pourriez-vous me communiquer votre date de naissance ainsi que le code postal de votre adresse enregistrée ?
+# [7] Je vais procéder au blocage temporaire de votre carte Classic se terminant par 3082 pour le motif perte. Confirmez-vous cette opération ?
+# [11] Votre carte Classic se terminant par 3082 est désormais bloquée temporairement pour le motif perte. Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande.
+S1-egaree-01#1414674709  juste  b87faee6d84927f7
+

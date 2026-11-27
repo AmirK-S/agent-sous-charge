@@ -1,0 +1,26 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  hf-reference                   fp8     2   1   3       535  23.18            —  0.0546  non mesurée
+  xn-mbt8192                     fp8     2   1   3         —      —          615       —  non mesurée
+  hf-k5                          fp8     2   1   5         —      — au moins 535       —  non mesurée
+  hf-chunk1024                   fp8     2   1   3         —      — au moins 535       —  non mesurée
+  hf-mbt2048                     fp8     2   1   3         —      — au moins 535       —  non mesurée
+  hf-mbt8192                     fp8     2   1   3         —      — au moins 535       —  non mesurée
+  hf-api2                        fp8     2   1   3         —      — au moins 535       —  non mesurée
+  hf-k4-r                        fp8     2   1   4         —      — au moins 535       —  non mesurée
+  hf-k4                          fp8     2   1   4         —      —            —       —  non mesurée
+  hf-mps75                       fp8     2   1   3         —      —            —       —  non mesurée
+  hf-k2                          fp8     2   1   2         —      —            —       —  non mesurée
+  hf-mbt16384                    fp8     2   1   3         —      —            —       —  non mesurée
+  hf-kvfp8-r128                  fp8     2   1   3         —      —            —       —  non mesurée
+  hf-reference                   fp8     2   1   3         —      —            —       —  non mesurée
+  hf-reference                   fp8     2   1   3         —      —            —       —  non mesurée
+  xn-mbt8192                     fp8     2   1   3         —      —            —       —  non mesurée
+  base confirmée : {'config': 'hf-reference', 'debit': 535, 'nature': 'référence initiale', 'identite': '19e5726148ca38c8', 'passages': ['hf-reference-02-535'], 'empreinte': 'd3d644180560'} ; meilleur provisoire : {'config': 'xn-mbt8192', 'debit': 615, 'essai': 'xn-mbt8192-01-615', 'grille': '006-atelier-xn-combinaison.yaml', 'nature': 'provisoire'}
+  A/B/A/B xn-mbt8192 contre hf-reference à 615/min : infirme ([['A', 'sature', 'hf-reference-04-615-ab1A', 'c807702da9f57c63'], ['B', 'sature', 'xn-mbt8192-06-615-ab2B', '66a747c881ee665e'], ['B', 'sature', 'xn-mbt8192-07-615-ab3B', '66a747c881ee665e'], ['A', 'sature', 'hf-reference-05-615-ab4A', 'c807702da9f57c63']])
+  témoin ouverture hf-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 107.0467, 'tour_p95_s': 4.774, 'premier_token_p99_s': 0.443, 'identite': '19e5726148ca38c8', 'essai': 'hf-reference-01-535-temoin-ouverture'} ; ALERTE : tokens_par_ms illisible (None ; 107.0467); premier_token_p99_s 0.57 → 0.443 (-22.3 %, seuil 5 %)
+  témoin cloture hf-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 107.4123, 'tour_p95_s': 4.87, 'premier_token_p99_s': 0.497, 'identite': '0f4f366619e8a56d', 'essai': 'hf-reference-03-535-temoin-cloture'} ; ALERTE : premier_token_p99_s 0.443 → 0.497 (+12.2 %, seuil 5 %); identité du service différente de l'ouverture
+  témoin cloture hf-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 110.3045, 'tour_p95_s': 4.822, 'premier_token_p99_s': 0.474, 'identite': 'c807702da9f57c63', 'essai': 'hf-reference-06-535-temoin-cloture'} ; ALERTE : premier_token_p99_s 0.443 → 0.474 (+7.0 %, seuil 5 %); identité du service différente de l'ouverture
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : ×30 non atteint en exploratoire : le meilleur débit confirmé est hf-reference [19e57261], 535/min (×23.18)
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

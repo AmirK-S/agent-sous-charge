@@ -1,0 +1,95 @@
+{
+ "configurations": {
+  "moteur": {
+   "rejouee": false
+  },
+  "mtp": {
+   "rejouee": false
+  },
+  "finale": {
+   "rejouee": false
+  },
+  "cumul": {
+   "rejouee": false
+  }
+ },
+ "classement": null,
+ "sans_reference": {
+  "officiel-bf16-f1": {
+   "paliers": [
+    {
+     "debit_par_min": 177.0,
+     "valide": true,
+     "tour_p95_s": 5.38,
+     "premier_token_p99_s": 0.815,
+     "recalcules_par_appel": 203.9,
+     "conditions_ratees": []
+    },
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 9.132,
+     "premier_token_p99_s": 1.913,
+     "recalcules_par_appel": 221.4,
+     "conditions_ratees": []
+    },
+    {
+     "debit_par_min": 220.0,
+     "valide": false,
+     "tour_p95_s": "inf",
+     "premier_token_p99_s": "inf",
+     "recalcules_par_appel": 236.9,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99",
+      "pannes",
+      "file_lot"
+     ]
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "borne basse (tour p95 au seuil ou infini au-dessus)",
+   "acceptation": 0.7753,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "g26-deux": {
+   "paliers": [
+    {
+     "debit_par_min": 296.0,
+     "valide": true,
+     "tour_p95_s": 4.13,
+     "premier_token_p99_s": 0.524,
+     "recalcules_par_appel": 171.9,
+     "conditions_ratees": []
+    },
+    {
+     "debit_par_min": 370.0,
+     "valide": true,
+     "tour_p95_s": 4.537,
+     "premier_token_p99_s": 0.611,
+     "recalcules_par_appel": 171.9,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 22200.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": 0.7145,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 2.0559
+  }
+ },
+ "tenu": false,
+ "complet": false,
+ "criteres": {
+  "ecart_limite_max": 0.03,
+  "classement": [
+   "moteur",
+   "mtp",
+   "finale",
+   "cumul"
+  ],
+  "acceptation_points": 0.01,
+  "recalcules_ecart_max": 0.05
+ }
+}

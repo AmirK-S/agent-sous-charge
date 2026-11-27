@@ -1,0 +1,10 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  mps-v1-plafond                 fp8     2   1   3         —      — au moins 615       —  non mesurée
+  base confirmée : None ; meilleur provisoire : {'config': 'mps-v1-plafond', 'debit': 615, 'essai': 'mps-v1-plafond-02-615', 'grille': '002-mps-v1-plafond.yaml', 'nature': 'provisoire'}
+  -- endurance (debug-mps : un facteur changé à la fois depuis la référence MPS + MTP 3 + hôte 400 Gio ; 15 min)
+  mps-v1                         [14a4de79] mps 1 n 2 mtp 3 à 465/min : observation interrompue (observation_interrompue) : rien à conclure, à rejouer
+  mps-graphes-none               [8c0a8ebb] mps 1 n 2 mtp 3 à 465/min : observation interrompue (observation_interrompue) : rien à conclure, à rejouer
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

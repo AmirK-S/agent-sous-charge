@@ -1,0 +1,1 @@
+--script pod/marches-h100.sh --nom marches-h100-20261109-1405 --loueur vast --id 59891019 --hote root@[IP] --port-ssh 40050 --cle ~/.ssh/runpod_ed25519 --nom marches-h100-20261109-1405 --env HOTE_GIO=200\ SHM_MIN_GIO=220\ MEMOIRE_MIN_GIO=230 

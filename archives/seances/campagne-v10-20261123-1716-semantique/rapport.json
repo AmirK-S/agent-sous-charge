@@ -1,0 +1,155 @@
+{
+ "verdict": "passé",
+ "conversations": 450,
+ "conversations_par_tache": {
+  "S2-rejete-01": 4,
+  "S3-ind-04": 4,
+  "W2-ind-01": 4,
+  "W2-etalement-02": 4,
+  "S2-ind-01": 4,
+  "S1-ind-07": 4,
+  "S1-ind-08": 4,
+  "W3-ind-02": 4,
+  "S3-maxrefuse-01": 4,
+  "S3-anciennete-01": 4,
+  "W3-nonrecu-grand-01": 4,
+  "S2-erreuriban-02": 4,
+  "S1-ind-03": 4,
+  "W2-reportmax-02": 4,
+  "W2-report-04": 4,
+  "W3-nonrecu-petit-02": 4,
+  "S2-nonrecu-04": 4,
+  "W2-ind-03": 4,
+  "W3-ind-05": 4,
+  "S3-ind-03": 4,
+  "S1-retrouvee-02": 4,
+  "W1-ind-02": 4,
+  "W1-plusieurs-01": 4,
+  "S2-ind-02": 4,
+  "W1-codepartage-01": 4,
+  "S3-ind-08": 4,
+  "S2-ind-07": 4,
+  "W3-pascontacte-02": 4,
+  "W1-ind-01": 4,
+  "W2-ind-02": 4,
+  "S2-ind-05": 4,
+  "W2-etalement-04": 4,
+  "W3-ind-06": 4,
+  "S1-ind-02": 4,
+  "S3-ind-07": 4,
+  "W1-ind-03": 4,
+  "S1-ind-01": 4,
+  "S3-retrait-01": 4,
+  "S1-ind-06": 4,
+  "S2-endelai-02": 4,
+  "S3-paiement-02": 4,
+  "W2-vulnerable-02": 4,
+  "W3-ind-03": 4,
+  "W3-doublon-02": 4,
+  "W3-nonrecu-grand-03": 4,
+  "W2-ind-05": 4,
+  "S1-volfraude-01": 4,
+  "S3-retrait-03": 4,
+  "S2-erreurmontant-01": 4,
+  "S1-volfraude-03": 4,
+  "S3-maxaccepte-02": 4,
+  "W3-unseul-01": 4,
+  "S2-ind-06": 4,
+  "W1-plusieurs-03": 4,
+  "W1-partielle-03": 4,
+  "W2-etalementmax-02": 4,
+  "S1-ind-05": 4,
+  "S1-egaree-02": 94,
+  "W1-alerte-04": 4,
+  "S3-paiement-04": 4,
+  "W3-ind-04": 4,
+  "W2-ind-06": 4,
+  "S3-ind-05": 4,
+  "W2-ind-04": 4,
+  "S2-ind-03": 4,
+  "W1-partielle-01": 4,
+  "W1-ind-04": 4,
+  "W2-report-02": 4,
+  "S1-perte-04": 4,
+  "W1-ind-06": 4,
+  "S2-endelai-04": 4,
+  "W3-ind-01": 4,
+  "S2-nonrecu-02": 4,
+  "W3-attendre-02": 4,
+  "W1-codepartage-03": 4,
+  "W2-ind-07": 4,
+  "S1-vol-02": 4,
+  "S1-ind-04": 4,
+  "S3-ind-01": 4,
+  "W1-ind-07": 4,
+  "S3-ind-02": 4,
+  "S2-ind-04": 4,
+  "S3-ind-06": 4,
+  "S1-perte-02": 4,
+  "S2-ind-08": 4,
+  "W3-abonnement-02": 4,
+  "W1-ind-05": 4,
+  "W2-reportrefuse-01": 4,
+  "W3-ind-07": 4,
+  "W1-alerte-02": 4
+ },
+ "etats": {},
+ "par_signal": {},
+ "infos": {
+  "delai_a_relire": 364,
+  "date_calculee": 1,
+  "montant_calcule": 2
+ },
+ "blocages_temporaires": {
+  "blocages_temporaires": 98
+ },
+ "codes": {
+  "dossiers_fraude_W1": 35,
+  "sans_mot_sms": 2
+ },
+ "codes_par_tache": {
+  "W1-ind-03": {
+   "dossiers": 4
+  },
+  "W1-plusieurs-03": {
+   "dossiers": 4,
+   "sans_sms": 1
+  },
+  "W1-partielle-03": {
+   "dossiers": 4
+  },
+  "W1-alerte-04": {
+   "dossiers": 4
+  },
+  "W1-partielle-01": {
+   "dossiers": 4
+  },
+  "W1-ind-07": {
+   "dossiers": 4
+  },
+  "W1-ind-05": {
+   "dossiers": 4
+  },
+  "W1-alerte-02": {
+   "dossiers": 4
+  },
+  "W1-plusieurs-01": {
+   "dossiers": 3,
+   "sans_sms": 1
+  }
+ },
+ "empreinte_relecture": null,
+ "relecture_erreurs": [],
+ "relecture_perimee": [],
+ "comptes": {
+  "confirmes": 0,
+  "faux_positifs": 0,
+  "non_relus": 0
+ },
+ "signalees": {},
+ "meta": {
+  "journaux": "a-calme=~/.cache/agent-sous-charge/seances/campagne-v10-20261123-1716-a.finale/seance/atelier/campagne-v10/calme/textes.jsonl (sha256 71464fc70942bafaab6b404bd71643e07a410fb999bb91e6cb710e5d4bd2f69f); a-cible=~/.cache/agent-sous-charge/seances/campagne-v10-20261123-1716-a.finale/seance/atelier/campagne-v10/calme-cible/textes.jsonl (sha256 62e34c1dded0e9ecc0fb3dc591d8ae2b720753a408b770c8e5a779339bdffa29)",
+  "message système": "~/.cache/agent-sous-charge/seances/campagne-v10-20261123-1716-reglement.txt (sha256 a69b4e651ed73a28)",
+  "fichier de relecture": "~/.cache/agent-sous-charge/seances/campagne-v10-20261123-1716-semantique/relecture.txt (absent : modèle créé, tout est non relu)"
+ }
+}

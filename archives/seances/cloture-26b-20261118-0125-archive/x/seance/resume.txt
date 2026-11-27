@@ -1,0 +1,17 @@
+== clôture v9 (pod/cloture-26b.sh) : repérage, rien d'officiel
+  instrument : sain
+  témoin : genou 328/min, seuil 378/min (rejete) ; paliers [[328, 'valide'], [378, 'rejete']]
+  qui limite (au genou) : carte — carte occupée 100 % du temps (nvidia-smi à 100 ms (seuil 95 %))
+  qui limite (sous le genou) : None — 
+  coût de l'instrumentation : {'ecarts': {'temps_par_token_s': 0.0, 'tour_p50_s': -0.0338, 'premier_token_p50_s': -0.0188}, 'depasse': [], 'alleger': False, 'regle': 'alléger si le temps par token se dégrade de plus de 2% ou le tour p50 de plus de 5% avec la collecte'} ; CPU de la collecte : {'cpu_collecte_pc_moyen': 3.42, 'enfants_pc_moyen': {'nvidia-smi': 0.17}}
+  montée sans MPS : genou 328/min, paliers [[328, 'valide'], [378, 'rejete']]
+  bras MPS : non joué ; genou None/min ; gain None ; recouvrement des moteurs sans/avec MPS None / None
+  carte avant tout : mode ['Default'], processus ['N/A'], MPS de l'hôte False
+  pas de l'instance 1 (profilé, 328.0/min) : période p50 35.10404 ms, durée p50 17.359 ms, droite {'fixe_ms': 15.152, 'par_token_ms': 0.00178, 'pas': 8088}
+  pas de l'instance 2 (profilé, 328.0/min) : période p50 34.675 ms, durée p50 17.826 ms, droite {'fixe_ms': 15.705, 'par_token_ms': 0.00084, 'pas': 8029}
+  les pas des deux instances se recouvrent 0.1588 du temps (un seul : 0.4723)
+  instance seule : joue ; coût du partage (période) 1.7811, (durée) 2.1342
+  criblage et comparaison : supprimés (clôture réduite à 6 $)
+  non joués faute de temps : aucun
+  états : {'d-nsys': 'complet', 'd-temoin': 'complet', 'etape-d': 'complet', 'etape-m': 'incompatible', 'etape-u': 'complet'}
+  décomposition du temps : une approximation (moyennes de populations différentes) ; robots : aucun (rejeu)

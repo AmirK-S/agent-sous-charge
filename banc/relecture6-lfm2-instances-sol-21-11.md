@@ -1,0 +1,7 @@
+1. **BLOQUANT — la fin du générateur reste insuffisamment réservée.** La réserve finale vaut **400 s**. Or [moteur_multi.py:701](<DEPOT>/charge/moteur_multi.py:701) autorise encore **120 s d’attente après les phases**, puis des attentes par travailleur. Ces délais précèdent l’arrêt du groupe réservé par le banc.
+
+   Simulation de la fonction réelle `essai`, horloge et fichiers en mémoire : préparatifs 130 s, relevés 40 s, uvloop 30 s, démarrage 30 s, phases 1 050 s, attente finale 120 s, relevés finaux 40 s, analyse/export 240 s, diagnostics 60 s. **Les trois gardes acceptent ; `essai.json` est écrit à 1 740 s pour une fermeture à 1 680 s.** À l’échéance, les diagnostics n’ont pas commencé. Ce dépassement existe même avec nettoyage thermique et calculs du résumé instantanés. Il faut réserver et borner toute la terminaison réelle du générateur.
+
+Vérifications positives : admissions **28 / 34,25 min** confirmées ; page et grille concordantes (**91 / 234 min**, **2,42 / 6,23 $** de travail prévu). Le plafond mécanique reste **5,80 $**, avec environ **154,66 min** de location après réserve. Les **18 grilles**, dont **59 configurations 26B** et leurs admissions normales/allongées, sont inchangées hors commentaires.
+
+non louable — 1. Fermeture encore possible avant l’écriture du résumé.

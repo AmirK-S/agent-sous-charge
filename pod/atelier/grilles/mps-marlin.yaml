@@ -1,0 +1,37 @@
+# La grille de la séance mps-marlin (18/11/2026, oui d'Amir, ≤ 5 $ tout compris), écrite avant la séance d'après la
+# cause nommée par debug-mps (mesures/debug-mps-18-11.md : _custom_ops.scaled_fp8_quant, la quantification FP8 dynamique
+# des activations à l'entrée des experts, chemin fused_moe/experts/triton_moe) et le contournement de Sol
+# (banc/contournement-mps-sol-18-11.md). Jouée dans l'ordre par pod/atelier/balayer.py ; une configuration conditionnelle
+# (si_tient / si_plante) vise une configuration d'ENDURANCE plus haut, et peut être d'un autre mode.
+#
+# Marlin FP8 en vLLM 0.32 : « --moe-backend marlin » (vllm/model_executor/layers/fused_moe/oracle/fp8.py l. 266-285,
+# map_fp8_backend) ; W8A16 : poids FP8, activations en 16 bits, donc plus de scaled_fp8_quant à l'entrée des experts ;
+# VLLM_MARLIN_INPUT_DTYPE (vllm/envs.py l. 193) réactiverait des activations quantifiées : servir.sh la retire toujours de
+# l'environnement des instances (env -u), et le moteur MoE de chaque instance (« Using MARLIN Fp8 MoE backend »,
+# oracle/fp8.py l. 418) est journalisé dans seance.log et dans chaque essai.json (champ « moe »).
+#
+# Le FP8 par blocs des seuls experts : la clé POIDS fp8 de l'atelier pose « --quantization fp8 » (pod/servir-gemma26.sh
+# l. 12), alias déprécié que vLLM 0.32 résout en fp8_per_tensor pour un point de contrôle non quantifié
+# (vllm/model_executor/model_loader/weight_utils.py l. 351-357), les champs de --quantization-config l'emportant
+# (vllm/config/quantization.py l. 275-283) : linéaires par tenseur, experts par blocs, comme la commande de Sol avec
+# « --quantization fp8_per_tensor ». Jamais --quantization dans ARGS_EN_PLUS (refusé par charge/x30.py).
+#
+# Base de comparaison : le témoin Triton sans MPS de l'atelier (465/min confirmé, 482 saturé : mesures/atelier-x30-18-11.md).
+# Lancer avec X30_ABAB_MAX=0 (pas d'A/B/A/B : le budget ne le paie pas ; les débits restent « provisoires » sauf le premier).
+nom: mps-marlin
+mode: endurance
+depart: 465
+configs:
+  # 1. Marlin sous MPS, 15 min à 465/min : tient-il là où Triton plantait en 2 à 8 min ?
+  - {NOM: mps-marlin, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ARGS_EN_PLUS: "--moe-backend marlin"}
+  # 2. si 1 plante : les experts en FP8 par blocs, MoE Triton (un autre quantificateur d'activations : Sol)
+  - {NOM: mps-fp8bloc, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, si_plante: mps-marlin,
+     ARGS_EN_PLUS: "--quantization-config '{\"moe\":\"fp8_per_block\"}' --moe-backend triton"}
+  # 3. si 1 tient : son plafond en mode moteur depuis 465 (465, 535, 615… × 1,15 puis bissection), 4 essais au plus ;
+  #    même identité de service que 1 (même configuration) : pas de redémarrage
+  - {NOM: mps-marlin-moteur, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ARGS_EN_PLUS: "--moe-backend marlin",
+     mode: moteur, depart: 465, max_essais: 4, si_tient: mps-marlin}
+  # 4. le témoin SANS MPS avec Marlin, en mode moteur depuis 465, 3 essais au plus : l'effet de Marlin seul, contre le
+  #    témoin Triton de l'atelier (465 confirmé / 482 saturé)
+  - {NOM: t-marlin-moteur, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, ARGS_EN_PLUS: "--moe-backend marlin",
+     mode: moteur, depart: 465, max_essais: 3}

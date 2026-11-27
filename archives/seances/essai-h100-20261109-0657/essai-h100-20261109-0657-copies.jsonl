@@ -1,0 +1,4 @@
+{"fichiers": 15, "octets": 80446, "manquants": [], "differents": ["mistral/sante.log", "mistral/service.log", "mistral/vllm.log"], "identique": false, "duree_s": 10.1, "heure": "2026-11-09T07:04:10"}
+{"heure": "2026-11-09T07:09:27", "erreur": "CalledProcessError(255, ['rsync', '-a', '--partial', '--inplace', '--timeout=60', '-z', '-e', 'ssh -p 40037 -o BatchMode=yes -o ConnectTimeout=20 -o StrictHostKeyChecking=accept-new -i ~/.ssh/runpod_ed25519', 'root@[IP]:/workspace/seance/', '~", "identique": false}
+{"fichiers": 30, "octets": 884102, "manquants": [], "differents": ["gemma/calme/journal.jsonl", "gemma/service.log", "gemma/vllm.log"], "identique": false, "duree_s": 11.3, "heure": "2026-11-09T07:19:37"}
+{"fichiers": 35, "octets": 939937, "manquants": [], "differents": [], "identique": true, "duree_s": 10.2, "heure": "2026-11-09T07:20:56"}

@@ -1,0 +1,8 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  hf-reference                   fp8     2   1   3         —      —            —       —  non mesurée
+  base confirmée : None ; meilleur provisoire : None
+  témoin ouverture hf-reference à 535/min : {'etat': 'bridage_thermique', 'tokens_par_ms': 12.2961, 'tour_p95_s': 'inf', 'premier_token_p99_s': 'inf', 'identite': '87cf8c062f79eaf9', 'essai': 'hf-reference-01-535-temoin-ouverture'} ; ALERTE : tokens_par_ms illisible (None ; 12.2961); tour_p95_s illisible (4.83 ; inf); premier_token_p99_s illisible (0.57 ; inf); témoin nouveau bridage_thermique
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

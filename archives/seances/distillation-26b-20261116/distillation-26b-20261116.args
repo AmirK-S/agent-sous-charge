@@ -1,0 +1,1 @@
+--script pod/distiller-26b.sh --nom distillation-26b-20261116 --periode 300 --loueur vast --id 60975733 --hote root@[IP] --port-ssh 46479 --cle ~/.ssh/runpod_ed25519 --env VARIANTE=maxi\ HF_HUB_DISABLE_XET=1 

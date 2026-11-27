@@ -1,0 +1,398 @@
+# Extraits de vLLM 0.32.0 (licence Apache-2.0), source locale ~/.cache/agent-sous-charge/sources/vllm-0.32.0/vllm
+
+== vllm/v1/engine/core.py l. 578-626
+  578      def capture_iteration_details(
+  579          self, scheduler_output: SchedulerOutput | None
+  580      ) -> Generator[SchedulerIterationDetails | None, None, None]:
+  581          enable_details = (
+  582              self.vllm_config.observability_config.enable_logging_iteration_details
+  583          )
+  584          if not self.log_stats or not enable_details:
+  585              yield None
+  586              return
+  587          # 0-token step: let the dummy_batch wrapper log it (avoids double-log).
+  588          if (
+  589              scheduler_output is not None
+  590              and scheduler_output.total_num_scheduled_tokens == 0
+  591          ):
+  592              yield None
+  593              return
+  594  
+  595          iteration_index = getattr(self, "_iteration_index", 0)
+  596          # scheduler_output=None marks a DP dummy iteration.
+  597          if scheduler_output is None:
+  598              iteration_details = SchedulerIterationDetails(
+  599                  iteration_index=iteration_index,
+  600                  num_ctx_requests=0,
+  601                  num_ctx_tokens=0,
+  602                  num_generation_requests=0,
+  603                  num_generation_tokens=0,
+  604                  elapsed_ms=0.0,
+  605                  is_dummy=True,
+  606              )
+  607          else:
+  608              details = compute_iteration_details(scheduler_output)
+  609              iteration_details = SchedulerIterationDetails(
+  610                  iteration_index=iteration_index,
+  611                  num_ctx_requests=details.num_ctx_requests,
+  612                  num_ctx_tokens=details.num_ctx_tokens,
+  613                  num_generation_requests=details.num_generation_requests,
+  614                  num_generation_tokens=details.num_generation_tokens,
+  615                  elapsed_ms=0.0,
+  616                  num_encoder_inputs=details.num_encoder_inputs,
+  617                  num_encoder_output_tokens=details.num_encoder_output_tokens,
+  618              )
+  619  
+  620          start_time = time.monotonic()
+  621          yield iteration_details
+  622          iteration_details.elapsed_ms = (time.monotonic() - start_time) * 1000
+  623          self._iteration_index = iteration_index + 1
+  624  
+  625      def _make_iteration_details_stats(
+  626          self, iteration_details: SchedulerIterationDetails
+
+== vllm/v1/engine/core.py l. 657-696
+  657      def step(self) -> tuple[dict[int, EngineCoreOutputs], bool]:
+  658          """Schedule, execute, and make output.
+  659  
+  660          Returns tuple of outputs and a flag indicating whether the model
+  661          was executed.
+  662          """
+  663          # Check for any requests remaining in the scheduler - unfinished,
+  664          # or finished and not yet removed from the batch.
+  665          if not self.scheduler.has_requests():
+  666              return {}, False
+  667          scheduler_output = self.scheduler.schedule(self._should_throttle_prefills())
+  668          future = self.model_executor.execute_model(scheduler_output, non_block=True)
+  669          grammar_output = self.scheduler.get_grammar_bitmask(scheduler_output)
+  670          with (
+  671              self.capture_iteration_details(scheduler_output) as iteration_details,
+  672              self.log_error_detail(scheduler_output),
+  673          ):
+  674              model_output = future.result()
+  675              if model_output is None:
+  676                  model_output = self.model_executor.sample_tokens(grammar_output)
+  677  
+  678          # Before processing the model output, process any aborts that happened
+  679          # during the model execution.
+  680          self._process_aborts_queue()
+  681          engine_core_outputs = self.scheduler.update_from_output(
+  682              scheduler_output, model_output
+  683          )
+  684          self._attach_iteration_details(engine_core_outputs, iteration_details)
+  685          self._attach_weight_version(engine_core_outputs)
+  686  
+  687          return engine_core_outputs, scheduler_output.total_num_scheduled_tokens > 0
+  688  
+  689      def post_step(self, model_executed: bool) -> None:
+  690          # When using async scheduling we can't get draft token ids in advance,
+  691          # so we update draft token ids in the worker process and don't
+  692          # need to update draft token ids here.
+  693          if self.check_for_draft_tokens and not self.async_scheduling and model_executed:
+  694              draft_token_ids = self.model_executor.take_draft_token_ids()
+  695              if draft_token_ids is not None:
+  696                  self.scheduler.update_draft_token_ids(draft_token_ids)
+
+== vllm/v1/engine/core.py l. 698-787
+  698      def step_with_batch_queue(
+  699          self,
+  700      ) -> tuple[dict[int, EngineCoreOutputs] | None, bool]:
+  701          """Schedule and execute batches with the batch queue.
+  702          Note that if nothing to output in this step, None is returned.
+  703  
+  704          The execution flow is as follows:
+  705          1. Try to schedule a new batch if the batch queue is not full.
+  706          If a new batch is scheduled, directly return an empty engine core
+  707          output. In other words, fulfilling the batch queue has a higher priority
+  708          than getting model outputs.
+  709          2. If there is no new scheduled batch, meaning that the batch queue
+  710          is full or no other requests can be scheduled, we block until the first
+  711          batch in the job queue is finished.
+  712          3. Update the scheduler from the output.
+  713          """
+  714          batch_queue = self.batch_queue
+  715          assert batch_queue is not None
+  716  
+  717          # Try to schedule a new batch if the batch queue is not full, but
+  718          # the scheduler may return an empty batch if all requests are scheduled.
+  719          # Note that this is not blocking.
+  720          assert len(batch_queue) < self.batch_queue_size
+  721  
+  722          model_executed = False
+  723          deferred_scheduler_output = None
+  724          if self.scheduler.has_requests():
+  725              scheduler_output = self.scheduler.schedule(self._should_throttle_prefills())
+  726              with self.log_error_detail(scheduler_output):
+  727                  exec_future = self.model_executor.execute_model(
+  728                      scheduler_output, non_block=True
+  729                  )
+  730              if not self.is_mm_encoder_only:
+  731                  model_executed = scheduler_output.total_num_scheduled_tokens > 0
+  732  
+  733              if self.is_pooling_model or not model_executed:
+  734                  # No sampling required (no requests scheduled).
+  735                  future = cast(Future[ModelRunnerOutput], exec_future)
+  736              else:
+  737                  if not scheduler_output.pending_structured_output_tokens:
+  738                      # We aren't waiting for any tokens, get any grammar output
+  739                      # and sample immediately.
+  740                      grammar_output = self.scheduler.get_grammar_bitmask(
+  741                          scheduler_output
+  742                      )
+  743                      future = self.model_executor.sample_tokens(
+  744                          grammar_output, non_block=True
+  745                      )
+  746                  else:
+  747                      # We need to defer sampling until we have processed the model output
+  748                      # from the prior step.
+  749                      deferred_scheduler_output = scheduler_output
+  750  
+  751              if not deferred_scheduler_output:
+  752                  # Add this step's future to the queue.
+  753                  batch_queue.appendleft((future, scheduler_output, exec_future))
+  754                  if len(batch_queue) < self.batch_queue_size and (
+  755                      model_executed or self.scheduler.has_requests()
+  756                  ):
+  757                      # Don't block on next worker response unless the queue is full
+  758                      # or there are no more requests to schedule.
+  759                      return None, model_executed
+  760  
+  761          elif not batch_queue:
+  762              # Queue is empty. We should not reach here since this method should
+  763              # only be called when the scheduler contains requests or the queue
+  764              # is non-empty.
+  765              return None, False
+  766  
+  767          # Block until the next result is available.
+  768          future, scheduler_output, exec_model_fut = batch_queue.pop()
+  769          with (
+  770              self.capture_iteration_details(scheduler_output) as iteration_details,
+  771              self.log_error_detail(scheduler_output),
+  772          ):
+  773              model_output = future.result()
+  774              if model_output is None:
+  775                  # None from sample_tokens() implies that the original execute_model()
+  776                  # call failed - raise that exception.
+  777                  exec_model_fut.result()
+  778                  raise RuntimeError("unexpected error")
+  779  
+  780          # Before processing the model output, process any aborts that happened
+  781          # during the model execution.
+  782          self._process_aborts_queue()
+  783          engine_core_outputs = self.scheduler.update_from_output(
+  784              scheduler_output, model_output
+  785          )
+  786          self._attach_iteration_details(engine_core_outputs, iteration_details)
+  787          self._attach_weight_version(engine_core_outputs)
+
+== vllm/v1/executor/uniproc_executor.py l. 90-132
+   90      def collective_rpc(  # type: ignore[override]
+   91          self,
+   92          method: str | Callable,
+   93          timeout: float | None = None,
+   94          args: tuple = (),
+   95          kwargs: dict | None = None,
+   96          non_block: bool = False,
+   97          single_value: bool = False,
+   98      ) -> Any:
+   99          if kwargs is None:
+  100              kwargs = {}
+  101  
+  102          if not non_block:
+  103              result = run_method(self.driver_worker, method, args, kwargs)
+  104              if isinstance(result, AsyncModelRunnerOutput):
+  105                  result = result.get_output()
+  106              return result if single_value else [result]
+  107  
+  108          try:
+  109              result = run_method(self.driver_worker, method, args, kwargs)
+  110              if isinstance(result, AsyncModelRunnerOutput):
+  111                  return AsyncOutputFuture(result, single_value)
+  112              future = Future[Any]()
+  113              future.set_result(result if single_value else [result])
+  114          except Exception as e:
+  115              future = Future[Any]()
+  116              future.set_exception(e)
+  117          return future
+  118  
+  119      def execute_model(  # type: ignore[override]
+  120          self, scheduler_output: SchedulerOutput, non_block: bool = False
+  121      ) -> ModelRunnerOutput | None | Future[ModelRunnerOutput | None]:
+  122          output = self.collective_rpc(
+  123              "execute_model",
+  124              args=(scheduler_output,),
+  125              non_block=non_block,
+  126              single_value=True,
+  127          )
+  128          # In non-blocking mode, surface any exception as early as possible.
+  129          if non_block and output.done():
+  130              # Raise the exception in-line if the task failed.
+  131              output.result()
+  132          return output
+
+== vllm/config/vllm.py l. 1585-1610
+ 1585          elif self.scheduler_config.async_scheduling is None:
+ 1586              # Enable async scheduling unless there is an incompatible option.
+ 1587              if (
+ 1588                  self.model_config is not None
+ 1589                  and self.model_config.runner_type == "pooling"
+ 1590              ):
+ 1591                  # The current implementation of asynchronous scheduling negatively
+ 1592                  # impacts performance of pooling models, so we disable by default.
+ 1593                  logger.debug(
+ 1594                      "Disabling asynchronous scheduling by default for pooling model."
+ 1595                  )
+ 1596                  self.scheduler_config.async_scheduling = False
+ 1597              elif (
+ 1598                  self.speculative_config is not None
+ 1599                  and self.speculative_config.method not in get_args(EagleModelTypes)
+ 1600                  and self.speculative_config.method not in get_args(NgramGPUTypes)
+ 1601                  and self.speculative_config.method != "draft_model"
+ 1602                  and self.speculative_config.method != "dspark"
+ 1603                  and self.speculative_config.method != "dflash"
+ 1604              ):
+ 1605                  logger.warning_once(
+ 1606                      "Async scheduling not supported with %s-based "
+ 1607                      "speculative decoding and will be disabled.",
+ 1608                      self.speculative_config.method,
+ 1609                  )
+ 1610                  self.scheduler_config.async_scheduling = False
+
+== vllm/v1/spec_decode/suffix_decoding.py l. 1-100
+    1  # SPDX-License-Identifier: Apache-2.0
+    2  # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+    3  import torch
+    4  
+    5  from vllm.config import VllmConfig
+    6  from vllm.v1.worker.gpu_input_batch import InputBatch
+    7  
+    8  
+    9  class SuffixDecodingProposer:
+   10      """Speculative decoding proposer for Suffix Decoding (https://arxiv.org/pdf/2411.04975).
+   11      This class imports and uses the official implementation from Arctic Inference
+   12      (https://github.com/snowflakedb/ArcticInference).
+   13      """
+   14  
+   15      def __init__(self, vllm_config: VllmConfig):
+   16          config = vllm_config.speculative_config
+   17          assert config is not None, "Speculative config must be set"
+   18          self.num_speculative_tokens = config.num_speculative_tokens
+   19          self.max_tree_depth = config.suffix_decoding_max_tree_depth
+   20          self.max_spec_factor = config.suffix_decoding_max_spec_factor
+   21          self.min_token_prob = config.suffix_decoding_min_token_prob
+   22          self.max_model_len = vllm_config.model_config.max_model_len
+   23  
+   24          # Lazy import to avoid error when Suffix Decoding is not used.
+   25          from arctic_inference.suffix_decoding import SuffixDecodingCache
+   26  
+   27          # Initialize and empty cache. This object will take care of caching request
+   28          # outputs, evicting old requests, and manages the per-prompt suffix trees.
+   29          self.suffix_cache = SuffixDecodingCache(
+   30              max_tree_depth=config.suffix_decoding_max_tree_depth,
+   31              max_cached_requests=config.suffix_decoding_max_cached_requests,
+   32          )
+   33  
+   34      def propose(
+   35          self,
+   36          num_speculative_tokens: int,
+   37          input_batch: InputBatch,
+   38          sampled_token_ids: list[list[int]],
+   39          slot_mappings: dict[str, torch.Tensor]
+   40          | list[dict[str, torch.Tensor]]
+   41          | None = None,  # unused
+   42      ) -> list[list[int]]:
+   43          assert num_speculative_tokens == self.num_speculative_tokens
+   44          """
+   45          Propose speculative tokens for each request in the input batch. Suffix Decoding
+   46          will speculate a dynamic number of tokens for each request every decoding step,
+   47          so each entry in the returned list may have different lengths.
+   48          """
+   49          draft_token_ids: list[list[int]] = []
+   50          for i, sampled_ids in enumerate(sampled_token_ids):
+   51              if not sampled_ids:
+   52                  # Skip speculative decoding for partial prefills.
+   53                  draft_token_ids.append([])
+   54                  continue
+   55  
+   56              req_id = input_batch.req_ids[i]
+   57              num_tokens = input_batch.num_tokens_no_spec[i]
+   58              if num_tokens >= self.max_model_len:
+   59                  # Skip requests that have already reached the max model length.
+   60                  draft_token_ids.append([])
+   61                  continue
+   62  
+   63              index = input_batch.req_id_to_index[req_id]
+   64              if req_id not in self.suffix_cache.active_requests:
+   65                  if req_id in self.suffix_cache.cached_requests:
+   66                      # Reset the suffix cache for this request.
+   67                      self.suffix_cache.evict_cached_response(req_id)
+   68                  num_prompt_tokens = input_batch.num_prompt_tokens[index]
+   69                  prompt_token_ids = input_batch.token_ids_cpu[index, :num_prompt_tokens]
+   70                  # Start a new request, this will build the suffix tree for that prompt.
+   71                  self.suffix_cache.start_request(req_id, prompt_token_ids)
+   72  
+   73              # Append the newly sampled ids to the suffix cache for this request.
+   74              self.suffix_cache.add_active_response(req_id, sampled_ids)
+   75  
+   76              # Suffix decoding only uses the most recent tokens up to max_tree_depth, so
+   77              # we extract the pattern from the end of the input.
+   78              start = max(0, num_tokens - self.max_tree_depth)
+   79              pattern = input_batch.token_ids_cpu[i, start:num_tokens]
+   80              draft = self.suffix_cache.speculate(
+   81                  req_id,
+   82                  pattern,
+   83                  max_spec_tokens=min(
+   84                      self.num_speculative_tokens, self.max_model_len - num_tokens - 1
+   85                  ),
+   86                  max_spec_factor=self.max_spec_factor,
+   87                  min_token_prob=self.min_token_prob,
+   88              )
+   89  
+   90              draft_token_ids.append(draft.token_ids)
+   91  
+   92          # Stop requests that were not seen in the input batch.
+   93          for req_id in (
+   94              self.suffix_cache.active_requests - input_batch.req_id_to_index.keys()
+   95          ):
+   96              self.suffix_cache.stop_request(req_id)
+   97  
+   98          return draft_token_ids
+   99  
+  100      def load_model(self, *args, **kwargs):
+
+== vllm/v1/utils.py l. 835-868
+  835  def compute_iteration_details(scheduler_output: SchedulerOutput) -> IterationDetails:
+  836      """Compute the number of context/generation requests and tokens
+  837      for the current iteration's scheduler output. A requests is regarded
+  838      as a context request if its output tokens are still 0, an extended chunk
+  839      of chunked prefill falls into this category.
+  840  
+  841      Args:
+  842          scheduler_output: The scheduler output for the current iteration.
+  843  
+  844      Returns:
+  845          An IterationDetails object containing the number of
+  846          context/generation requests and tokens.
+  847  
+  848      """
+  849      num_context_requests = 0
+  850      num_context_tokens = 0
+  851      num_generation_requests = 0
+  852      num_generation_tokens = 0
+  853      new_req_ids = {new_req.req_id for new_req in scheduler_output.scheduled_new_reqs}
+  854      for req_id, num_tokens in scheduler_output.num_scheduled_tokens.items():
+  855          if scheduler_output.scheduled_cached_reqs.is_context_phase(req_id) or (
+  856              req_id in new_req_ids
+  857          ):
+  858              num_context_requests += 1
+  859              num_context_tokens += num_tokens
+  860          else:
+  861              num_generation_requests += 1
+  862              num_generation_tokens += num_tokens
+  863      scheduled_encoder_input_stats = scheduler_output.scheduled_encoder_input_stats
+  864      num_encoder_inputs = 0
+  865      num_encoder_output_tokens = 0
+  866      if scheduled_encoder_input_stats is not None:
+  867          num_encoder_inputs = scheduled_encoder_input_stats.num_inputs
+  868          num_encoder_output_tokens = scheduled_encoder_input_stats.output_tokens
+

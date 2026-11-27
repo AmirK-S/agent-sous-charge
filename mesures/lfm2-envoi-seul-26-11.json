@@ -1,0 +1,81 @@
+{
+ "verdict": "invalide",
+ "raisons": [
+  "relecture : jugements_discordants = 2 (jugements dont la conversation ou le message diffère de la faute soumise), 0 exigé"
+ ],
+ "regle": "banc/regle-lecture-lfm2-gardee-23-11.md § 2",
+ "contre_26b": {
+  "paires": 360,
+  "tombees": 0,
+  "a": 301,
+  "b": 316,
+  "a_seul": 26,
+  "b_seul": 41,
+  "difference_points": -4.17,
+  "erreur_type_points": 2.27,
+  "borne_basse_95_points": -7.89,
+  "borne_haute_95_points": -0.44
+ },
+ "marge_points": -5.0,
+ "reference": {
+  "lfm2_sans_controle": 306,
+  "26b_distille": 316,
+  "source": "mesures/relecture-lfm2-location3-23-11.md"
+ },
+ "calme": {
+  "complet": true,
+  "conversations": 360,
+  "textes": 360,
+  "tombees": 0,
+  "reussies": 320,
+  "raison": ""
+ },
+ "descriptif": {
+  "contre_lfm2_sans_controle": {
+   "paires": 360,
+   "tombees": 0,
+   "a": 301,
+   "b": 306,
+   "a_seul": 20,
+   "b_seul": 25,
+   "difference_points": -1.39,
+   "erreur_type_points": 1.86,
+   "borne_basse_95_points": -4.46,
+   "borne_haute_95_points": 1.68
+  },
+  "fautives_du_22_11_devenues_propres": 19,
+  "fautives_du_22_11": 53,
+  "conversations_fautives": 58,
+  "classes": {
+   "procedure_manquee": 20,
+   "decision_fausse": 43,
+   "chiffre_faux": 6,
+   "fait_invente": 24,
+   "capacite_inventee": 2
+  },
+  "controles": {
+   "controle_envoi": {
+    "declenchements": 5,
+    "conversations": 3,
+    "issues": {
+     "phrase_sure": 3,
+     "regenere_ok": 2
+    },
+    "reussies_parmi_touchees": 0
+   },
+   "controle_actions": {
+    "declenchements": 0,
+    "conversations": 0,
+    "issues": {},
+    "reussies_parmi_touchees": 0,
+    "regles": {}
+   },
+   "conversations": 360,
+   "erreurs_internes": {
+    "actions": 0,
+    "envoi": 0,
+    "total": 0
+   }
+  }
+ }
+}

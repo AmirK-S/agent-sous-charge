@@ -1,0 +1,37 @@
+# La grille de criblage de l'atelier ×N (19/11/2026 ; oui d'Amir « perfect » à « Tu valides ces 25 $, atelier compris ? »,
+# atelier ≤ 20 $ ; protocole banc/protocole-atelier-v10.md ; leviers de Sol : banc/leviers-xn-sol-19-11.md).
+# Un essai moteur par levier, TOUS au même débit (535/min, palier tenu deux fois : mps-runner et plafond-mps) et à la même
+# graine par défaut (même trafic, vérifiable par trafic.json) ; hf-reference est la référence de comparaison, le témoin
+# (même configuration, graine du témoin) sert à voir la dérive entre l'ouverture et la clôture.
+# Chaque levier repart des défauts de la référence (deux FP8, MPS, MTP 3, MNS 64, MBT 4096, u 0,47, ancien runner) ;
+# aucun héritage implicite. Écartés d'après nos données : MNS 96 (64 jamais atteint : 43 à 46 au plus), graphes 1024 (lots
+# de décodage ≤ 4 × 46 = 184 jetons, sous les 512 capturés). Ordre : du levier le plus prometteur au plus incertain.
+# Lancer avec X30_ABAB_MAX=0 (résultats provisoires ; la combinaison et sa confirmation A/B/B/A viennent ensuite).
+nom: atelier-xn-criblage
+mode: moteur
+depart: 535
+temoin: {config: hf-reference, debit: 535, reference: {tour_p95_s: 4.83, premier_token_p99_s: 0.57}}
+configs:
+  - {NOM: hf-reference, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # MTP : plus de jetons proposés par vérification (acceptation 0,736 par position mesurée en v9)
+  - {NOM: hf-k4, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 4, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  - {NOM: hf-k5, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 5, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # ordonnancement : morceaux de préremplissage, taille des pas
+  - {NOM: hf-chunk1024, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     ARGS_EN_PLUS: "--long-prefill-token-threshold 1024", depart: 535, max_essais: 1}
+  - {NOM: hf-mbt2048, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MBT: 2048, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  - {NOM: hf-mbt8192, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MBT: 8192, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # cache en FP8 (moins d'octets lus par l'attention ; démarrage et contrôle du texte font foi, la qualité viendra après)
+  - {NOM: hf-kvfp8, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     ARGS_EN_PLUS: "--kv-cache-dtype fp8_e4m3", depart: 535, max_essais: 1}
+  # goulot CPU (le fil principal de chaque moteur à 0,85 s/s) : deux serveurs d'API par instance
+  - {NOM: hf-api2, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, API_SERVEURS: 2, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}
+  # partage MPS : chaque instance bornée à 75 % des SM (moins d'interférence entre les deux)
+  - {NOM: hf-mps75, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3,
+     ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0 CUDA_MPS_ACTIVE_THREAD_PERCENTAGE=75", depart: 535, max_essais: 1}

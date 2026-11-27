@@ -1,0 +1,21 @@
+{
+ "loueur": "vast",
+ "id": 60254573,
+ "offre": 59816251,
+ "lieu": "Japan, JP",
+ "prix_h": 2.3667,
+ "dph_total": 2.334814814814815,
+ "verification": "unverified",
+ "vcpu": 28.0,
+ "ram_go": 252,
+ "gpu_frac": 0.125,
+ "disque_libre_go": 647.4875,
+ "inet_down": 4780.5,
+ "fiabilite": 0.9814995,
+ "fin_offre": "16/11 02:00",
+ "image": "ghcr.io/amirk-s/agent-sous-charge-gpu@sha256:d7290778afda0c698ce131c7a7d0505fa2043ee03890fb3855dc4f93a90a40d5",
+ "cree": "2026-11-11T20:59:32",
+ "hote": "root@[IP]",
+ "port_ssh": 46688,
+ "pret": "2026-11-11T21:00:11"
+}

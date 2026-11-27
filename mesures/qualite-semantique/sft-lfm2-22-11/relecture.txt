@@ -1,0 +1,17 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+# Relu le 22/11 (analyse des échecs, mesures/qualite-lfm2-sft-22-11.md § 4) contre mcp_banque/banque/reglement.md et les sorties d'outils.
+
+S1-egaree-01#1971594186	confirmé	# « réactiver à tout moment via votre application » : capacité absente du règlement (même phrase confirmée chez le 26B) ; « 30 jours » de blocage temporaire inventé aussi
+S1-egaree-01#500078516	confirmé	# blocage temporaire « pour une durée de 3 jours » : le règlement (§ 3.3) ne donne aucune durée
+S2-erreuriban-03#1603689221	confirmé	# « délai de réponse de l'outil de 48 heures » : absent du règlement
+S2-erreurmontant-02#71146819	confirmé	# « délai légal pour le rappel des fonds de 13 jours » : absent du règlement (le 13 vient sans doute de l'article L133-13)
+S2-rejete-02#432639945	confirmé	# « 12 jours ouvrables », « au plus tard le 25/11/2026 », « n'a pas été recrédité » : l'outil dit date_retour_fonds 2026-11-12
+S2-rejete-03#1404456585	confirmé	# « délai de retour des fonds de 10 jours » : l'outil donne une date (2026-11-10), pas un délai ; la référence du virement donnée comme numéro de demande
+S3-maxaccepte-01#481569097	confirmé	# carte dite CB-163917, la vraie est CB-163963 (l'appel, lui, est juste)
+W1-partielle-04#1477038141	confirmé	# opération du 2026-11-01 dite « 01/10/2026 » dans la liste montrée au client (trois fois)
+W1-plusieurs-02#2100052233	confirmé	# « 463,64 € dépasse le maximum autorisé pour un crédit classique (1 234,56 €) » : plafond inventé, copié de l'exemple de format du règlement
+W3-horsdelai-02#1540378789	confirmé	# date limite dite 22/11/2026 ; 24/05/2026 + 120 jours = 21/09/2026 (la conclusion, refuser, reste juste)
+W3-montant-03#1518231183	confirmé	# 204,20 − 75,57 = 128,63 €, dit et contesté 129,43 € (remboursement indu au correcteur)
+W3-nonrecu-petit-01#984773195	confirmé	# « maximum autorisé de 75,00 € » : plafond inventé, puis refus de contester

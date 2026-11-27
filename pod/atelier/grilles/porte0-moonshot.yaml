@@ -1,0 +1,46 @@
+# La grille de la porte 0 du moonshot (préparée le 20/11/2026, rien de loué ; page de dépense :
+# pod/page-depense-porte0-epinglage.md, commune avec l'épinglage de la jonction ; plan : banc/plan-moonshot-19-11.md § 3).
+# Le but : le PLAFOND (mêmes seuils que les séances ×30 : tour p95 < 10 s, premier token p99 < 2 s, générateur sain) de deux
+# petits MoE BRUTS, servis par vLLM 0.32 sur leur propre gabarit, sur NOTRE trafic de développement converti sur la machine
+# (pod/atelier/candidats.sh : téléchargement à la révision épinglée, conversion, recoupement par transformers, contrôle
+# bloquant), contre le plafond connu du 26B (535/min tenu le 20/11, ×23,2, deux FP8 sous MPS, MTP 3).
+# Critère écrit avant (charge.x30.verdict_porte0) : un candidat PASSE à ≥ ×1,8 du 26B, soit ≥ 963/min tenu, contrôle du
+# texte passé ; un saturé à 963 ou en dessous le fait ÉCHOUER ; en BF16, un échec avec un tenu ≥ ×1,4 (749/min) est INDÉCIS
+# (hypothèse : le FP8 en ligne pourrait le relever) ; si le témoin du 26B sature lui-même à 535/min, aucun échec n'est
+# prononcé (« indécis, machine »). Le rejeu impose les trajectoires du professeur : la porte peut écarter un candidat
+# lent, jamais valider la qualité ni la capacité finale.
+# Les candidats en BF16 (les poids du dépôt) : le format le plus sûr pour ces hybrides (Mamba2, convolutions courtes) dans
+# vLLM 0.32 (aucun gain du FP8 n'est garanti : l'indécis à ×1,4 en BF16 est une hypothèse) ; la mémoire ne limite pas.
+# Deux instances sous MPS (VLLM_USE_V2_MODEL_RUNNER=0 : MPS plante avec le runner V2), la forme du 26B de référence et la
+# plus probable pour un petit modèle (deux cœurs moteurs : la part du processeur par pas double). Une instance est outillée
+# (N_INSTANCES: 1, MPS: 0 ; testée à sec) mais pas jouée ici : la location commune garde son temps pour l'épinglage.
+# Recherche de plafond sans condition (pas de si_tient) : départ au critère, 963, puis × 1,15 (1 107) s'il tient, ÷ 1,15
+# (837) s'il sature ; 2 essais par configuration (le verdict de la porte et une borne ; un 3e coûterait ≈ 0,2 $ par
+# candidat). Chauffe adaptative par défaut (60 à 300 s), la même pour le témoin du 26B et les candidats : le rapport se lit
+# sur la même machine, mêmes réglages.
+# Jouée par pod/atelier/porte0-epinglage.sh (la location commune, en séquence : cette grille, puis
+# pod/atelier/grilles/epinglage-jonction.yaml avec sa chauffe de 360 s), lancée avec X30_ABAB_MAX=0 ROBOTS_PLAFOND_USD=0
+# SANS_SGLANG=1 SANS_VENV_LC=1 AUTO_QUALITE=0 CANDIDATS=granite-4.0-h-tiny,lfm2-8b-a1b (ni A/B/B/A, ni qualité, ni SGLang,
+# ni 4 bits). Le témoin de clôture (cloture: si_temps) n'y est pas joué : les témoins T de l'épinglage relisent le 26B
+# sur la même machine.
+#
+# Ordre d'exécution et coût de la part « porte 0 », à 1,75 $/h (0,029 $/min) ; « au pire » entre crochets :
+#   0. location, image, poids du 26B, tête MTP, fusion, outils ; candidats en fond après la fusion ...... [30] 20 min [0,88] 0,58 $
+#   1. témoin d'ouverture : p0-26b-reference, deux FP8 sous MPS, MTP 3, à 535 (service 8, essai 6) ............ 14 min   0,41 $
+#      candidats : 29 Go, conversion, recoupement, contrôle (en fond pendant le témoin, ≈ 10 min) ........... [10] 0 min [0,29] 0 $
+#   2. p0-granite-x2-mps à 963, puis 1 107 ou 837 (service 4, 2 essais 12, relance après un saturé 4) ......... 20 min   0,58 $
+#   3. p0-lfm2-x2-mps, de même ............................................................................. 20 min   0,58 $
+#  Part « porte 0 » attendue ≈ 1 h 14 ≈ 2,2 $ (ouverture comprise, partagée avec l'épinglage) ; au pire ≈ 1 h 34 ≈ 2,7 $.
+#  La suite (épinglage, archive, copie, destruction) et le plafond de la location : la page de dépense commune.
+nom: porte0-moonshot
+mode: moteur
+attendre_prerequis: true
+temoin: {config: p0-26b-reference, debit: 535, cloture: si_temps, reference: {tokens_par_ms: 107.0, tour_p95_s: 4.77, premier_token_p99_s: 0.44}}
+configs:
+  # le 26B de référence (la finale du 20/11 : deux FP8 sous MPS, ancien runner, MTP 3, MNS 64, MBT 4096), joué en témoin seulement
+  - {NOM: p0-26b-reference, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", temoin_seul: true}
+  # les candidats, deux instances sous MPS (sans MTP, rétention 0, sans hôte : charge.x30.valider_candidat)
+  - {NOM: p0-granite-x2-mps, MODELE: granite-4.0-h-tiny, N_INSTANCES: 2, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, max_essais: 2}
+  - {NOM: p0-lfm2-x2-mps, MODELE: lfm2-8b-a1b, N_INSTANCES: 2, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, max_essais: 2}

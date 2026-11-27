@@ -1,0 +1,11 @@
+{
+  "famille": "31",
+  "mbt": 512,
+  "mtp": 4,
+  "api": 1,
+  "moteur": "vllm",
+  "debit": 240.0,
+  "fenetre_s": 600.0,
+  "graine": 42,
+  "sel_base": 271828
+}

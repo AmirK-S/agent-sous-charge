@@ -1,0 +1,14 @@
+# La combinaison de l'atelier ×N (19/11), écrite après le criblage à 535/min, même trafic (outils/criblage.py) :
+#   MBT 8192 +23,9 % de jetons émis par ms de calcul (tour p95 4,83 s, 1er token p99 0,75 s) ; MBT 2048 +9,4 % ;
+#   préremplissage 1024 +6,3 % mais 1er token ×2,5 ; MTP 4 −15 %, MTP 5 −22 % ; API 2 sans gain visible ; MPS 75 % saturé ;
+#   cache FP8 refusé (rétention 32 contre blocs de 128), rejoué à part ; MTP 2 saturé (1er token p99 2,72 s), MBT 16384
+#   saturé (1er token p99 2,61 s pour 2 s permis) : MTP 3 et MBT 8192 sont les optimums de ces deux axes.
+# Le gagnant repris EXPLICITEMENT (aucun héritage), recherche de son plafond : départ 615 (la marge à 535 le permet :
+# tour p95 4,8 s pour 10 s permis), ×1,15 puis bissection à 3 %, 5 essais au plus. Jouée par un balayage lancé avec
+# X30_ABAB_MAX=1 : s'il dépasse la base confirmée de plus de 5 %, A/B/B/A contre elle.
+nom: atelier-xn-combinaison
+mode: moteur
+depart: 615
+configs:
+  - {NOM: xn-mbt8192, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, MBT: 8192, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 615, max_essais: 5}

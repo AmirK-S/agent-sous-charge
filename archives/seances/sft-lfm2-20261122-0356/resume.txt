@@ -1,0 +1,12 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  s2-lfm2-x3-brut                bf16    3   1   0         —      — au moins 963       —  non mesurée
+  s2-lfm2-x3-suffix4             bf16    3   1   0         —      —            —       —  non mesurée
+  base confirmée : None ; meilleur provisoire : {'config': 's2-lfm2-x3-brut', 'debit': 963, 'essai': 's2-lfm2-x3-brut-01-963', 'grille': '001-sft-lfm2-controle.yaml', 'nature': 'provisoire'}
+  -- PORTE 0 DU MOONSHOT : un candidat passe à ≥ ×1.8 du 26B (535/min, soit ≥ 963/min) ; témoin du 26B : aucun témoin du 26B dans la séance : référence du 20/11 []
+  s2-lfm2-x3-brut                lfm2-8b-a1b bf16 ×3 mps 1 : tenu au moins 963/min (×1.8 du 26B), saturé au-dessus None : PASSE [(963, 'tenu')]
+  s2-lfm2-x3-suffix4             lfm2-8b-a1b bf16 ×3 mps 1 : tenu None/min (×None du 26B), saturé au-dessus 963 : ECHOUE [(963, 'sature')]
+  PORTE 0 : OUVERTE (exploratoire : trajectoires du professeur imposées ; ne valide ni la qualité ni la capacité finale)
+  robots (nos journaux) : 0.0 $ sur 1.5 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Le python de la machine pour la voie du kernel, à sec (pod/kernel-fp8-h100-a-sec.sh) : un faux noyau. Il répond aux
+# seuls appels de pod/kernel-fp8-h100.sh qui demandent la carte (FA4 installé, correctif, banc de l'attention) et passe
+# tout le reste au vrai python. Les décisions K1 et K2 sont prises par le VRAI kernel/fa4_fp8_pages/decisions.py, sur des
+# temps et des écarts simulés :
+#   FAUX_K0=refus           le correctif refuse la copie (version de FA4 différente)
+#   FAUX_VOIE=noyau|triton  K1 : Triton FP8 trop lent (noyau, défaut) ou à 10 % de FA4 (triton)
+#   FAUX_K2=refus           K2 : le noyau corrigé est 8 % plus lent (refusé)
+ICI="$(cd "$(dirname "$(readlink "$0" || echo "$0")")" && pwd)"   # appelé par un lien ($W/venv/bin/python)
+DEPOT="$(cd "$ICI/../.." && pwd)"
+KDIR="$DEPOT/kernel/fa4_fp8_pages"
+case "$*" in
+  *find_spec*vllm_flash_attn*) mkdir -p "${W:-/tmp}/faux-fa4/cute"; echo "${W:-/tmp}/faux-fa4/cute"; exit 0 ;;
+esac
+case "${1:-}" in
+  *patcher.py)
+    [ "${FAUX_K0:-}" = refus ] && { echo "ancre introuvable : version de FA4 différente (faux noyau)"; exit 1; }
+    # la copie a la forme que le vrai greffon vérifie (interface.py), sans aucun noyau
+    mkdir -p "$3" && : > "$3/__init__.py" && echo "# faux noyau (répétition à sec)" > "$3/interface.py" \
+      && echo "faux noyau : copie de $2 corrigée dans $3 (pages de 32)"; exit 0 ;;
+  *banc_attention.py)
+    shift
+    exec python3 - "$KDIR" "${FAUX_VOIE:-noyau}" "${FAUX_K2:-}" "$@" <<'EOF'
+import json, sys
+kdir, voie, k2, cmd, *reste = sys.argv[1:]
+sys.path.insert(0, kdir)
+import decisions
+arg = lambda n: reste[reste.index(n) + 1]
+if cmd == "temps":
+    tr = 1.05 if voie == "triton" else 1.30
+    t = {("fa4_bf16", "decodage"): 1.0, ("fa4_bf16", "preremplissage"): 1.0,
+         ("triton_fp8", "decodage"): tr, ("triton_fp8", "preremplissage"): tr}
+    out = {"faux_noyau": True, "total": {f"{m}|{f}": v for (m, f), v in t.items()}, "decision_k1": decisions.k1(t)}
+    open(arg("--sortie"), "w").write(json.dumps(out, ensure_ascii=False, indent=1))
+    print(json.dumps(out["decision_k1"], ensure_ascii=False))
+elif cmd == "sorties":
+    open(arg("--sortie"), "w").write(json.dumps({"faux_noyau": True, "page_pleine": int(arg("--page-pleine"))}))
+    print(f"sorties -> {arg('--sortie')}")
+elif cmd == "comparer":
+    d = decisions.k2(0, 0.0, True, 1.08 if k2 == "refus" else 1.01, 1.0)
+    open(arg("--sortie"), "w").write(json.dumps({"faux_noyau": True, "decision": d}, ensure_ascii=False, indent=1))
+    print(json.dumps(d, ensure_ascii=False))
+    sys.exit(0 if d["suite"] else 1)
+EOF
+    ;;
+esac
+exec python3 "$@"

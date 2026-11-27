@@ -1,0 +1,27 @@
+# La grille de la séance mps-runner (18/11/2026 au soir, « go » d'Amir, ≈ 4 $ tout compris), écrite après relecture
+# gratuite de nos journaux (mesures/debug-mps-18-11.md § 6) :
+# - juste avant chaque plantage MPS, une instance a reçu des numéros de jetons aberrants qui se décodent en activations
+#   (ex. 0xc0e2405f40a9bfc1 = deux float32 5,30 et −7,07) : le tampon des jetons échantillonnés est écrasé AVANT l'erreur
+#   fatale ; le jeton aberrant, réinjecté au pas suivant, fait l'accès illégal. Le noyau fautif varie donc (scaled_fp8_quant,
+#   Marlin…) : ce n'est que le lecteur. Jamais vu dans les ≈ 170 journaux sans MPS.
+# - les instances tournent sur le « V2 Model Runner » de vLLM 0.32 (gpu_worker.py l. 518) ; vLLM #35288 décrit des sorties
+#   corrompues + accès illégal avec le MTP sous concurrence (course entre copies asynchrones et lot), sans correctif fusionné.
+# Hypothèse testée en premier : une course du runner V2 avec le MTP, révélée par le partage MPS.
+# Lancer avec X30_ABAB_MAX=0.
+nom: mps-runner
+mode: endurance
+depart: 465
+configs:
+  # 1. MPS avec l'ancien runner (V1) de vLLM, 15 min à 465/min : tient-il là où le V2 plantait en 1,5 à 8 min ?
+  - {NOM: mps-v1, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0"}
+  # 2. si 1 tient : son plafond en mode moteur depuis 465, 3 essais au plus, même service
+  - {NOM: mps-v1-moteur, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     mode: moteur, depart: 465, max_essais: 3, si_tient: mps-v1}
+  # 3. toujours (relecture de Sol : une condition « si_plante » sauterait cet essai si 1 était REFUSÉ au démarrage) :
+  #    runner V2 sans graphes CUDA sous MPS ; si 1 tient, il dit en plus si les graphes suffisent à expliquer le défaut
+  - {NOM: mps-graphes-none, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3,
+     ARGS_EN_PLUS: "--compilation-config '{\"cudagraph_mode\":\"NONE\"}'"}
+  # 4. une seule grosse instance SANS MPS (u 0,94, tout l'hôte), mode moteur depuis 465, 3 essais au plus :
+  #    le partage de la carte disparaît sans MPS ; contre le témoin v9 (465 confirmé, 482 saturé)
+  - {NOM: une-instance, N_INSTANCES: 1, MPS: 0, POIDS: fp8, MTP_K: 3, U_INSTANCE: 0.94,
+     mode: moteur, depart: 465, max_essais: 3}

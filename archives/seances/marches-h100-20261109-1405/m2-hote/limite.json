@@ -1,0 +1,71 @@
+{
+ "points_clients_h_tour_p95_s": [
+  [
+   2460.0,
+   8.314
+  ],
+  [
+   3180.0,
+   11.465
+  ],
+  [
+   3960.0,
+   18.742
+  ]
+ ],
+ "limite_tour_p95_10s": {
+  "limite": 2845.249,
+  "methode": "linéaire",
+  "encadrement": [
+   2460.0,
+   3180.0
+  ]
+ },
+ "paliers": [
+  {
+   "debit_h": 2460.0,
+   "clients": 394,
+   "valide": true,
+   "tour_p95_s": 8.314,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true
+   }
+  },
+  {
+   "debit_h": 3180.0,
+   "clients": 522,
+   "valide": false,
+   "tour_p95_s": 11.465,
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true
+   }
+  },
+  {
+   "debit_h": 3960.0,
+   "clients": 658,
+   "valide": false,
+   "tour_p95_s": 18.742,
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": true,
+    "regime_stable": false,
+    "carte_saine": true,
+    "orphelines": false,
+    "generateur": true
+   }
+  }
+ ]
+}

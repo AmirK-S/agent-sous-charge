@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Faux `nsys` (répétition à sec) : note ses appels ; « launch » exécute la commande ; « start --output=X » crée X.nsys-rep.
+echo "nsys $*" >> "${FAUX_ARGS:-/dev/null}"
+case "${1:-}" in
+  # FAUX_NSYS_STATUS=echec : comme le conteneur de Vast du 11/11 (« Linux Kernel Paranoid Level = 4 », échantillonnage du
+  # CPU impossible ; la trace CUDA seule n'en a pas besoin)
+  status) if [ "${FAUX_NSYS_STATUS:-}" = echec ]; then echo "Linux Kernel Paranoid Level = 4"; echo "CPU Profiling Environment (process-tree): Fail"; exit 1; fi
+          echo "Sampling Environment Check : OK (faux)"; exit 0 ;;
+  launch) shift; while [ $# -gt 0 ] && [ "${1#--}" != "$1" ]; do shift; done; exec "$@" ;;
+  # le rapport garde combien de faux vLLM étaient clients d'un démon MPS vivant au début de la capture (faux-smi-mps)
+  start) n=$(bash "${FAUX_DEPOT:?}/pod/a-sec-h100/faux-smi-mps" | grep -c "M+C")
+         for a in "$@"; do case "$a" in --output=*) echo "faux clients_mps=$n" > "${a#--output=}.nsys-rep" ;; esac; done; exit 0 ;;
+  stop) exit 0 ;;
+  # clôture : « export --type sqlite --output X.sqlite RAPPORT » : la base que lit charge.cloture.nsys_sqlite
+  export) o=""; prec=""; rep=""
+          for a in "$@"; do [ "$prec" = "--output" ] && o="$a"; prec="$a"; rep="$a"; done
+          python3 "${FAUX_DEPOT:?}/pod/a-sec-h100/faux_nsys_sqlite.py" "$o" "$rep"; exit $? ;;
+  # clôture : « stats --report R --format csv --output X fichier » écrit X_R.csv (comme nsys 2025) ; la trace des noyaux
+  # avec des trous (3 s : 2 s à moitié occupées, puis 1 s pleine)
+  stats) r=""; o=""; prec=""
+         for a in "$@"; do [ "$prec" = "--report" ] && r="$a"; [ "$prec" = "--output" ] && o="$a"; prec="$a"; done
+         case "$r" in
+           cuda_gpu_trace) python3 -c "
+print('Start (ns),Duration (ns),CorrId,Device,Strm,Name')
+t = 1000
+# 3 s de trace (la capture à sec dure 3 s) : 2 s à moitié occupées (1 ms toutes les 2 ms), puis 1 s pleine : 2/3 occupée
+for k in range(2000):
+    print(f'{t},1000000,{k},0,7,\"faux_noyau_{k % 3}\"'); t += 2000000 if k < 1000 else 1000000
+" > "${o}_${r}.csv" ;;
+           cuda_gpu_kern_sum) printf '%s\n' 'Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name' '60.0,60000000,1200,50000,50000,50000,50000,0,"faux_gemm_fp8"' '40.0,40000000,800,50000,50000,50000,50000,0,"faux_attention"' > "${o}_${r}.csv" ;;
+           cuda_gpu_mem_size_sum) printf '%s\n' 'Total (MB),Count,Avg (MB),Med (MB),Min (MB),Max (MB),StdDev (MB),Operation' '120.5,4000,0.03,0.03,0.01,2.0,0.1,"[CUDA memcpy Host-to-Device]"' > "${o}_${r}.csv" ;;
+           *) : > "${o}_${r}.csv" ;;
+         esac; exit 0 ;;
+  *) exit 2 ;;
+esac

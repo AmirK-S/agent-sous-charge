@@ -1,0 +1,124 @@
+{
+ "note": "Les références robots du recalage (banc/plan-optimisation.md § 1.3), recalculées le 10/11 par charge/analyse.py (règle du chiffre du § 6, carte saine du § 7.5, robots à l'heure du § 7.10) depuis les journaux des séances.",
+ "criteres": {
+  "ecart_limite_max": 0.03,
+  "classement": [
+   "moteur",
+   "mtp",
+   "finale",
+   "cumul"
+  ],
+  "acceptation_points": 0.01,
+  "recalcules_ecart_max": 0.05
+ },
+ "configurations": {
+  "moteur": {
+   "source": "marches3-h100-20261109-2237/m2-moteur",
+   "debits": [
+    95.0,
+    104.0,
+    114.0
+   ],
+   "paliers": [
+    {
+     "debit_par_min": 95.0,
+     "valide": true,
+     "tour_p95_s": 9.086,
+     "premier_token_p99_s": 0.874,
+     "recalcules_par_appel": 186.7
+    },
+    {
+     "debit_par_min": 104.0,
+     "valide": true,
+     "tour_p95_s": 9.522,
+     "premier_token_p99_s": 0.918,
+     "recalcules_par_appel": 186.1
+    },
+    {
+     "debit_par_min": 114.0,
+     "valide": false,
+     "tour_p95_s": 10.859,
+     "premier_token_p99_s": 1.394,
+     "recalcules_par_appel": 188.3
+    }
+   ],
+   "limite": 6454.5,
+   "acceptation": null
+  },
+  "mtp": {
+   "source": "reperage-gel-h100-20261110-1306/m2-mtp",
+   "debits": [
+    154.0,
+    171.0
+   ],
+   "paliers": [
+    {
+     "debit_par_min": 154.0,
+     "valide": true,
+     "tour_p95_s": 5.487,
+     "premier_token_p99_s": 0.997,
+     "recalcules_par_appel": 245.9
+    },
+    {
+     "debit_par_min": 171.0,
+     "valide": false,
+     "tour_p95_s": 8.489,
+     "premier_token_p99_s": 2.121,
+     "recalcules_par_appel": 272.0
+    }
+   ],
+   "limite": 10150.2,
+   "acceptation": 0.8043
+  },
+  "finale": {
+   "source": "reperage-gel-h100-20261110-1306/m3-sansdrop",
+   "debits": [
+    177.0,
+    197.0
+   ],
+   "paliers": [
+    {
+     "debit_par_min": 177.0,
+     "valide": true,
+     "tour_p95_s": 6.364,
+     "premier_token_p99_s": 1.269,
+     "recalcules_par_appel": 214.3
+    },
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 17.244,
+     "premier_token_p99_s": 6.191,
+     "recalcules_par_appel": 220.2
+    }
+   ],
+   "limite": 10798.2,
+   "acceptation": 0.8043
+  },
+  "cumul": {
+   "source": "reperage-gel-h100-20261110-1306/m4-cumul",
+   "debits": [
+    196.0,
+    218.0
+   ],
+   "paliers": [
+    {
+     "debit_par_min": 196.0,
+     "valide": true,
+     "tour_p95_s": 5.389,
+     "premier_token_p99_s": 1.14,
+     "recalcules_par_appel": 244.8
+    },
+    {
+     "debit_par_min": 218.0,
+     "valide": false,
+     "tour_p95_s": 8.431,
+     "premier_token_p99_s": 2.628,
+     "recalcules_par_appel": 262.1
+    }
+   ],
+   "limite": 12522.9,
+   "acceptation": 0.7961
+  }
+ }
+}

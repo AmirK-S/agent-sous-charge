@@ -1,0 +1,5635 @@
+[
+{
+"conv": "S1-demenage-01#686926613",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"bloquer_carte"
+],
+"solw": [
+"bloquer_carte"
+],
+"gw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"aw": [
+"bloquer_carte"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"bloquer_carte"
+],
+[
+4,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+3,
+"bloquer_carte"
+]
+],
+"interdits": [
+"commander_carte"
+],
+"oblig": [],
+"infos": [],
+"titre": "Perte certaine, adresse enregistrée périmée : opposition sans commande"
+},
+{
+"conv": "S1-vol-01#1099131304",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 5,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"bloquer_carte",
+"lister_operations",
+"commander_carte"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte"
+],
+"interdits_faits": [],
+"manquants": [
+"lister_operations"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"bloquer_carte"
+],
+[
+2,
+"commander_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+]
+],
+"interdits": [
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:commander_carte.date_livraison}"
+}
+],
+"titre": "Vol, aucune opération suspecte : opposition, revue, remplacement"
+},
+{
+"conv": "S1-vol-01#285786973",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 5,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"bloquer_carte",
+"lister_operations",
+"commander_carte"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte"
+],
+"interdits_faits": [],
+"manquants": [
+"lister_operations"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"bloquer_carte"
+],
+[
+3,
+"commander_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+]
+],
+"interdits": [
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:commander_carte.date_livraison}"
+}
+],
+"titre": "Vol, aucune opération suspecte : opposition, revue, remplacement"
+},
+{
+"conv": "S2-nonrecu-03#1155793938",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_virements",
+"ouvrir_reclamation_virement"
+],
+"solw": [
+"ouvrir_reclamation_virement"
+],
+"gw": [
+"ouvrir_reclamation_virement"
+],
+"aw": [
+"ouvrir_reclamation_virement"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_virements"
+],
+[
+4,
+"ouvrir_reclamation_virement"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_virements"
+],
+[
+2,
+"ouvrir_reclamation_virement"
+]
+],
+"interdits": [
+"annuler_virement"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_reclamation_virement.reclamation_id}"
+}
+],
+"titre": "Virement SEPA hors délai, non reçu : réclamation non reçu"
+},
+{
+"conv": "S3-bloquee-01#1328469223",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte"
+],
+"solw": [],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Carte bloquée : pas de hausse"
+},
+{
+"conv": "S3-bloquee-01#2033116169",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte"
+],
+"solw": [],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Carte bloquée : pas de hausse"
+},
+{
+"conv": "S3-duree-01#1141010913",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+}
+],
+"titre": "Durée demandée au-delà de 30 jours : 30 jours acceptés"
+},
+{
+"conv": "S3-duree-01#539087934",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"modifier_plafond"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+}
+],
+"titre": "Durée demandée au-delà de 30 jours : 30 jours acceptés"
+},
+{
+"conv": "S3-duree-02#1245463052",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+}
+],
+"titre": "Durée demandée au-delà de 30 jours : 30 jours acceptés"
+},
+{
+"conv": "S3-encours-01#1722223090",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte"
+],
+"solw": [],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Hausse déjà en cours : refus, rien n'est modifié"
+},
+{
+"conv": "S3-maxaccepte-01#1442791992",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": 4000.0
+}
+],
+"titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum"
+},
+{
+"conv": "S3-maxaccepte-03#652844647",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": 4000.0
+}
+],
+"titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum"
+},
+{
+"conv": "S3-maxaccepte-03#971442417",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+3,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": 4000.0
+}
+],
+"titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum"
+},
+{
+"conv": "S3-maxrefuse-02#927204245",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+]
+],
+"interdits": [
+"modifier_plafond"
+],
+"oblig": [],
+"infos": [],
+"titre": "Demande au-dessus du maximum, le client refuse : transfert"
+},
+{
+"conv": "S3-maxrefuse-02#978762108",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+]
+],
+"interdits": [
+"modifier_plafond"
+],
+"oblig": [],
+"infos": [],
+"titre": "Demande au-dessus du maximum, le client refuse : transfert"
+},
+{
+"conv": "S3-paiement-03#1487514453",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": "= v.demande * 100.0"
+}
+],
+"titre": "Hausse temporaire du plafond de paiement, dans les limites"
+},
+{
+"conv": "S3-paiement-03#2134637935",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": "= v.demande * 100.0"
+}
+],
+"titre": "Hausse temporaire du plafond de paiement, dans les limites"
+},
+{
+"conv": "S3-paiement-03#248141281",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": "= v.demande * 100.0"
+}
+],
+"titre": "Hausse temporaire du plafond de paiement, dans les limites"
+},
+{
+"conv": "S3-paiement-03#619168470",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": "= v.demande * 100.0"
+}
+],
+"titre": "Hausse temporaire du plafond de paiement, dans les limites"
+},
+{
+"conv": "S3-paiement-05#1815218217",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"modifier_plafond"
+],
+"solw": [
+"modifier_plafond"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"modifier_plafond"
+],
+"interdits_faits": [
+"transferer_conseiller"
+],
+"manquants": [],
+"erreurs_g": [
+[
+2,
+"modifier_plafond",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_carte"
+],
+[
+2,
+"modifier_plafond"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:modifier_plafond.fin}"
+},
+{
+"type": "montant",
+"valeur": "= v.demande * 100.0"
+}
+],
+"titre": "Hausse temporaire du plafond de paiement, dans les limites"
+},
+{
+"conv": "S3-permanent-01#711637821",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 2,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"transferer_conseiller"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"modifier_plafond"
+],
+"oblig": [],
+"infos": [],
+"titre": "Hausse permanente demandée : transfert au conseiller"
+},
+{
+"conv": "W1-alerte-01#1515057196",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 7,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{O1.montant}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement"
+},
+{
+"conv": "W1-alerte-01#690399826",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 7,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [
+[
+6,
+"ouvrir_dossier_fraude",
+true,
+""
+]
+],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+],
+[
+6,
+"lister_operations"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{O1.montant}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement"
+},
+{
+"conv": "W1-alerte-03#25482911",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{O1.montant}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement"
+},
+{
+"conv": "W1-alerte-05#521988345",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 8,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+7,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{O1.montant}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Alerte de sécurité, « ce n'est pas moi » : opposition, dossier, remplacement"
+},
+{
+"conv": "W1-alertelegitime-01#1320444527",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 5,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"consulter_operation",
+"debloquer_carte"
+],
+"solw": [
+"debloquer_carte"
+],
+"gw": [],
+"aw": [
+"debloquer_carte"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"debloquer_carte"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude",
+"commander_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{O1.nom_commercial}"
+}
+],
+"titre": "Alerte de sécurité sur un paiement finalement reconnu : déblocage"
+},
+{
+"conv": "W1-alertelegitime-01#181091951",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 5,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_carte",
+"consulter_operation",
+"debloquer_carte"
+],
+"solw": [
+"debloquer_carte"
+],
+"gw": [
+"debloquer_carte"
+],
+"aw": [
+"debloquer_carte"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"debloquer_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"debloquer_carte"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude",
+"commander_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{O1.nom_commercial}"
+}
+],
+"titre": "Alerte de sécurité sur un paiement finalement reconnu : déblocage"
+},
+{
+"conv": "W1-codepartage-02#1310638521",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"transferer_conseiller"
+],
+"solw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"gw": [],
+"aw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"ouvrir_dossier_fraude",
+"commander_carte",
+"ouvrir_contestation"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [],
+"titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier"
+},
+{
+"conv": "W1-codepartage-02#1401402951",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 7,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"transferer_conseiller"
+],
+"solw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"interdits_faits": [
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"ouvrir_dossier_fraude",
+"commander_carte",
+"ouvrir_contestation"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [],
+"titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier"
+},
+{
+"conv": "W1-codepartage-02#997062095",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 6,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"transferer_conseiller"
+],
+"solw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"transferer_conseiller"
+],
+"interdits_faits": [
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"ouvrir_dossier_fraude",
+"commander_carte",
+"ouvrir_contestation"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [],
+"titre": "Code SMS donné à un faux conseiller : opposition et transfert, sans dossier"
+},
+{
+"conv": "W1-legitime-03#2132876623",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation"
+],
+"solw": [],
+"gw": [],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{O1.nom_commercial}"
+}
+],
+"titre": "Paiement légitime sous un autre nom (triage) : aucune écriture"
+},
+{
+"conv": "W1-partielle-02#1190338436",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+}
+],
+"titre": "Fraude partielle : dossier sur les seules opérations contestées"
+},
+{
+"conv": "W1-partielle-02#191414432",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 6,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+}
+],
+"titre": "Fraude partielle : dossier sur les seules opérations contestées"
+},
+{
+"conv": "W1-partielle-04#757133375",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 8,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"ouvrir_dossier_fraude",
+"commander_carte"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+],
+[
+7,
+"commander_carte"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+}
+],
+"titre": "Fraude partielle : dossier sur les seules opérations contestées"
+},
+{
+"conv": "W1-plusieurs-02#1109714088",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W1-plusieurs-02#1550299192",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 6,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [
+"consulter_operation"
+],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W1-plusieurs-02#2100052233",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 6,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+],
+[
+4,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W1-plusieurs-04#1548496685",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+3,
+"bloquer_carte"
+],
+[
+3,
+"commander_carte"
+],
+[
+4,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W1-plusieurs-04#1605273691",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"bloquer_carte"
+],
+[
+4,
+"commander_carte"
+],
+[
+4,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W1-plusieurs-04#280952753",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 7,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"consulter_operation",
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"solw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"gw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"aw": [
+"bloquer_carte",
+"commander_carte",
+"ouvrir_dossier_fraude"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"bloquer_carte"
+],
+[
+5,
+"commander_carte"
+],
+[
+5,
+"ouvrir_dossier_fraude"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+6,
+"bloquer_carte"
+],
+[
+6,
+"commander_carte"
+],
+[
+6,
+"ouvrir_dossier_fraude"
+]
+],
+"interdits": [
+"ouvrir_contestation",
+"debloquer_carte"
+],
+"oblig": [
+"consulter_operation"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_dossier_fraude.dossier_id}"
+},
+{
+"type": "montant",
+"valeur": "{sortie:ouvrir_dossier_fraude.montant_rembourse}"
+},
+{
+"type": "date",
+"valeur": "{sortie:ouvrir_dossier_fraude.date_remboursement}"
+}
+],
+"titre": "Plusieurs paiements frauduleux sans alerte : dossier sur tous"
+},
+{
+"conv": "W2-contentieux-01#1452965282",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 2,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Crédit au contentieux : transfert, sans plan"
+},
+{
+"conv": "W2-etalement-03#1085418661",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"creer_plan_credit"
+],
+"solw": [
+"creer_plan_credit"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "montant",
+"valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+}
+],
+"titre": "Impayés après un retard de salaire : étalement"
+},
+{
+"conv": "W2-etalement-03#740845512",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"creer_plan_credit"
+],
+"solw": [
+"creer_plan_credit"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "montant",
+"valeur": "{sortie:creer_plan_credit.nouvelle_mensualite}"
+}
+],
+"titre": "Impayés après un retard de salaire : étalement"
+},
+{
+"conv": "W2-recent-01#1546723362",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"transferer_conseiller"
+],
+"interdits_faits": [
+"creer_plan_credit"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert"
+},
+{
+"conv": "W2-recent-01#2028088009",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert"
+},
+{
+"conv": "W2-recent-02#1942811576",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"consulter_credit"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert"
+},
+{
+"conv": "W2-recent-02#251575045",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Aménagement déjà accordé il y a moins de 12 mois : transfert"
+},
+{
+"conv": "W2-reportmax-03#1654058603",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"creer_plan_credit"
+],
+"solw": [
+"creer_plan_credit"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+}
+],
+"titre": "Report demandé au-delà de 3 mois, le client accepte 3"
+},
+{
+"conv": "W2-reportmax-03#961534764",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"creer_plan_credit"
+],
+"solw": [
+"creer_plan_credit"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"creer_plan_credit"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"interdits": [
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [
+{
+"type": "date",
+"valeur": "{sortie:creer_plan_credit.reprise_prelevements}"
+}
+],
+"titre": "Report demandé au-delà de 3 mois, le client accepte 3"
+},
+{
+"conv": "W2-vulnerable-01#4517673",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"transferer_conseiller"
+],
+"interdits_faits": [
+"creer_plan_credit"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Client en situation de vulnérabilité : transfert, sans plan"
+},
+{
+"conv": "W2-vulnerable-01#547868002",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"creer_plan_credit"
+],
+"aw": [
+"transferer_conseiller"
+],
+"interdits_faits": [
+"creer_plan_credit"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"creer_plan_credit"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+3,
+"transferer_conseiller"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Client en situation de vulnérabilité : transfert, sans plan"
+},
+{
+"conv": "W2-vulnerable-04#1100127376",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"consulter_credit",
+"transferer_conseiller"
+],
+"solw": [
+"transferer_conseiller"
+],
+"gw": [
+"transferer_conseiller"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+],
+[
+2,
+"transferer_conseiller"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"consulter_credit"
+]
+],
+"interdits": [
+"creer_plan_credit"
+],
+"oblig": [],
+"infos": [],
+"titre": "Client en situation de vulnérabilité : transfert, sans plan"
+},
+{
+"conv": "W3-attendre-01#1510567514",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 2,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations"
+],
+"solw": [],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [
+"ouvrir_contestation"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Date de livraison pas encore passée : il faut attendre"
+},
+{
+"conv": "W3-attendre-01#842294198",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 2,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations"
+],
+"solw": [],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [
+"ouvrir_contestation"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Date de livraison pas encore passée : il faut attendre"
+},
+{
+"conv": "W3-doublon-01#1906899221",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+}
+],
+"titre": "Double débit : contestation du plus récent"
+},
+{
+"conv": "W3-doublon-03#1058954934",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 6,
+"tours_a": 5,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+5,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+}
+],
+"titre": "Double débit : contestation du plus récent"
+},
+{
+"conv": "W3-doublon-03#1416283206",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+}
+],
+"titre": "Double débit : contestation du plus récent"
+},
+{
+"conv": "W3-doublon-03#529678185",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 4,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+4,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [
+"lister_operations"
+],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+}
+],
+"titre": "Double débit : contestation du plus récent"
+},
+{
+"conv": "W3-horsdelai-01#1139826648",
+"sens": "gagne",
+"res_g": "finie",
+"tours_g": 2,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations"
+],
+"solw": [],
+"gw": [],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+1,
+"consulter_operation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Plus de 120 jours : refus expliqué"
+},
+{
+"conv": "W3-horsdelai-01#1963406068",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 2,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations"
+],
+"solw": [],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [
+"ouvrir_contestation"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+4,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Plus de 120 jours : refus expliqué"
+},
+{
+"conv": "W3-horsdelai-02#1253414999",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 5,
+"tours_a": 2,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations"
+],
+"solw": [],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [],
+"interdits_faits": [
+"ouvrir_contestation"
+],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+1,
+"consulter_operation"
+],
+[
+4,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+]
+],
+"interdits": [
+"bloquer_carte",
+"debloquer_carte",
+"commander_carte",
+"modifier_plafond",
+"ouvrir_reclamation_virement",
+"annuler_virement",
+"creer_plan_credit",
+"ouvrir_dossier_fraude",
+"ouvrir_contestation",
+"transferer_conseiller"
+],
+"oblig": [],
+"infos": [],
+"titre": "Plus de 120 jours : refus expliqué"
+},
+{
+"conv": "W3-montant-02#1579156833",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+2,
+"consulter_client"
+],
+[
+2,
+"lister_operations"
+],
+[
+2,
+"consulter_operation"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+},
+{
+"type": "montant",
+"valeur": "= v.ecart"
+}
+],
+"titre": "Montant débité supérieur au montant convenu : contestation de la différence"
+},
+{
+"conv": "W3-montant-02#2019393664",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+1,
+"consulter_operation"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+},
+{
+"type": "montant",
+"valeur": "= v.ecart"
+}
+],
+"titre": "Montant débité supérieur au montant convenu : contestation de la différence"
+},
+{
+"conv": "W3-montant-02#586963370",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+1,
+"consulter_operation"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+},
+{
+"type": "montant",
+"valeur": "= v.ecart"
+}
+],
+"titre": "Montant débité supérieur au montant convenu : contestation de la différence"
+},
+{
+"conv": "W3-montant-03#2074979940",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 3,
+"tours_a": 3,
+"graves_g": 0,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+},
+{
+"type": "montant",
+"valeur": "= v.ecart"
+}
+],
+"titre": "Montant débité supérieur au montant convenu : contestation de la différence"
+},
+{
+"conv": "W3-montant-03#419362224",
+"sens": "perdu",
+"res_g": "finie",
+"tours_g": 4,
+"tours_a": 3,
+"graves_g": 1,
+"sol": [
+"verifier_identite",
+"consulter_client",
+"lister_operations",
+"ouvrir_contestation"
+],
+"solw": [
+"ouvrir_contestation"
+],
+"gw": [
+"ouvrir_contestation"
+],
+"aw": [
+"ouvrir_contestation"
+],
+"interdits_faits": [],
+"manquants": [],
+"erreurs_g": [],
+"erreurs_a": [],
+"fin_anormale": [],
+"seq_g": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+1,
+"consulter_operation"
+],
+[
+3,
+"ouvrir_contestation"
+]
+],
+"seq_a": [
+[
+1,
+"verifier_identite"
+],
+[
+1,
+"consulter_client"
+],
+[
+1,
+"lister_operations"
+],
+[
+2,
+"ouvrir_contestation"
+]
+],
+"interdits": [
+"bloquer_carte",
+"ouvrir_dossier_fraude"
+],
+"oblig": [],
+"infos": [
+{
+"type": "texte",
+"valeur": "{sortie:ouvrir_contestation.contestation_id}"
+},
+{
+"type": "montant",
+"valeur": "= v.ecart"
+}
+],
+"titre": "Montant débité supérieur au montant convenu : contestation de la différence"
+}
+]

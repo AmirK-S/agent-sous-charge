@@ -1,0 +1,1 @@
+--script pod/reperage-gel-h100.sh --nom reperage-gel-h100-20261110-1306 --loueur vast --id 60065136 --hote root@[IP] --port-ssh 40084 --cle ~/.ssh/runpod_ed25519 --nom reperage-gel-h100-20261110-1306 

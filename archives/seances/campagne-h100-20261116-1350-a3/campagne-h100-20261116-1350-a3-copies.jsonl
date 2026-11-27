@@ -1,0 +1,14 @@
+{"fichiers": 10, "octets": 4141, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-16T16:41:24"}
+{"fichiers": 10, "octets": 4141, "manquants": [], "differents": [], "identique": true, "duree_s": 2.7, "heure": "2026-11-16T16:46:42"}
+{"fichiers": 10, "octets": 4141, "manquants": [], "differents": [], "identique": true, "duree_s": 2.7, "heure": "2026-11-16T16:52:00"}
+{"fichiers": 19, "octets": 45367, "manquants": [], "differents": [], "identique": true, "duree_s": 2.7, "heure": "2026-11-16T16:57:18"}
+{"fichiers": 23, "octets": 141930, "manquants": [], "differents": ["m1-reference/sante.log", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 2.8, "heure": "2026-11-16T17:02:36"}
+{"fichiers": 27, "octets": 928136, "manquants": [], "differents": ["m1-reference/calme/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.3, "heure": "2026-11-16T17:07:55"}
+{"fichiers": 28, "octets": 2176632, "manquants": [], "differents": ["m1-reference/calme/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.4, "heure": "2026-11-16T17:13:13"}
+{"fichiers": 34, "octets": 3329560, "manquants": [], "differents": ["m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.8, "heure": "2026-11-16T17:18:31"}
+{"fichiers": 34, "octets": 4093693, "manquants": [], "differents": ["m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.3, "heure": "2026-11-16T17:23:49"}
+{"fichiers": 35, "octets": 5115182, "manquants": [], "differents": ["conversations-texte.jsonl", "m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.5, "heure": "2026-11-16T17:29:07"}
+{"fichiers": 35, "octets": 5997105, "manquants": [], "differents": ["m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.9, "heure": "2026-11-16T17:34:26"}
+{"fichiers": 35, "octets": 6891499, "manquants": [], "differents": ["m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.8, "heure": "2026-11-16T17:39:44"}
+{"fichiers": 36, "octets": 7925287, "manquants": [], "differents": ["m1-reference/p28/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.9, "heure": "2026-11-16T17:45:02"}
+{"fichiers": 41, "octets": 8748344, "manquants": [], "differents": ["m1-reference/p25/journal.jsonl", "m1-reference/service/service.log", "m1-reference/service/vllm.log"], "identique": false, "duree_s": 3.8, "heure": "2026-11-16T17:50:20"}

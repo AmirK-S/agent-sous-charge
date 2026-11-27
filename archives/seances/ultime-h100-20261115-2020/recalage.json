@@ -1,0 +1,415 @@
+{
+ "configurations": {
+  "moteur": {
+   "rejouee": false
+  },
+  "mtp": {
+   "rejouee": false
+  },
+  "finale": {
+   "rejouee": false
+  },
+  "cumul": {
+   "rejouee": false
+  }
+ },
+ "classement": null,
+ "sans_reference": {
+  "prefill1024-t1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 13.596,
+     "premier_token_p99_s": 3.306,
+     "recalcules_par_appel": 216.2,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "prefill1024-l1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 7.112,
+     "premier_token_p99_s": 1.399,
+     "recalcules_par_appel": 222.1,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "prefill1024-t2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.666,
+     "premier_token_p99_s": 2.584,
+     "recalcules_par_appel": 221.1,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "prefill1024-l2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 8.223,
+     "premier_token_p99_s": 2.592,
+     "recalcules_par_appel": 225.8,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "prefill512-t1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 10.44,
+     "premier_token_p99_s": 2.807,
+     "recalcules_par_appel": 222.5,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "prefill512-l1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 6.457,
+     "premier_token_p99_s": 1.307,
+     "recalcules_par_appel": 227.7,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "prefill512-t2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.866,
+     "premier_token_p99_s": 2.239,
+     "recalcules_par_appel": 220.0,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "prefill512-l2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 6.286,
+     "premier_token_p99_s": 1.295,
+     "recalcules_par_appel": 226.9,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "mtp2-t1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 9.057,
+     "premier_token_p99_s": 1.952,
+     "recalcules_par_appel": 221.8,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "mtp2-l1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": "inf",
+     "premier_token_p99_s": 7.726,
+     "recalcules_par_appel": 220.0,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99",
+      "pannes",
+      "regime_stable",
+      "file_lot"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp2-t2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.383,
+     "premier_token_p99_s": 2.54,
+     "recalcules_par_appel": 221.3,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp2-l2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 28.889,
+     "premier_token_p99_s": 7.014,
+     "recalcules_par_appel": 221.4,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99",
+      "pannes",
+      "regime_stable",
+      "file_lot"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp4-t1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.189,
+     "premier_token_p99_s": 2.622,
+     "recalcules_par_appel": 222.4,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp4-l1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 8.743,
+     "premier_token_p99_s": 2.322,
+     "recalcules_par_appel": 219.3,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp4-t2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.602,
+     "premier_token_p99_s": 2.821,
+     "recalcules_par_appel": 222.5,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "mtp4-l2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": true,
+     "tour_p95_s": 7.945,
+     "premier_token_p99_s": 1.801,
+     "recalcules_par_appel": 220.5,
+     "conditions_ratees": []
+    }
+   ],
+   "limite": 11820.0,
+   "methode": "au moins le dernier palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.0946
+  },
+  "combinaison-t1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.874,
+     "premier_token_p99_s": 2.423,
+     "recalcules_par_appel": 221.3,
+     "conditions_ratees": [
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "combinaison-l1": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 10.306,
+     "premier_token_p99_s": 2.19,
+     "recalcules_par_appel": 219.4,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "combinaison-t2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 9.738,
+     "premier_token_p99_s": 2.359,
+     "recalcules_par_appel": 219.3,
+     "conditions_ratees": [
+      "premier_token_p99",
+      "regime_stable"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  },
+  "combinaison-l2": {
+   "paliers": [
+    {
+     "debit_par_min": 197.0,
+     "valide": false,
+     "tour_p95_s": 10.094,
+     "premier_token_p99_s": 2.61,
+     "recalcules_par_appel": 221.3,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99"
+     ]
+    }
+   ],
+   "limite": null,
+   "methode": "aucun palier validé",
+   "acceptation": null,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": null
+  }
+ },
+ "tenu": false,
+ "complet": false,
+ "criteres": {
+  "ecart_limite_max": 0.03,
+  "classement": [
+   "moteur",
+   "mtp",
+   "finale",
+   "cumul"
+  ],
+  "acceptation_points": 0.01,
+  "recalcules_ecart_max": 0.05
+ }
+}

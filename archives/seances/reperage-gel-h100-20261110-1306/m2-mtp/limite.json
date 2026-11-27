@@ -1,0 +1,60 @@
+{
+ "points_clients_h_tour_p95_s": [
+  [
+   9240.0,
+   5.487
+  ],
+  [
+   10260.0,
+   8.489
+  ]
+ ],
+ "limite_tour_p95_10s": {
+  "limite": 9240.0,
+  "methode": "borne basse : le palier suivant est rejeté sans dépasser le seuil",
+  "encadrement": [
+   9240.0,
+   10260.0
+  ]
+ },
+ "limite_tous_paliers": {
+  "limite": null,
+  "methode": "au-delà du plus haut débit mesuré (10260.0)"
+ },
+ "paliers": [
+  {
+   "debit_h": 9240.0,
+   "clients": 1515,
+   "valide": true,
+   "tour_p95_s": 5.487,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true
+   }
+  },
+  {
+   "debit_h": 10260.0,
+   "clients": 1707,
+   "valide": false,
+   "tour_p95_s": 8.489,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": false,
+    "pannes": true,
+    "regime_stable": false,
+    "carte_saine": false,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true
+   }
+  }
+ ]
+}

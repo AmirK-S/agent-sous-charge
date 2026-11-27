@@ -1,0 +1,195 @@
+{
+ "journal": "/workspace/seance/nsys/charge/journal.jsonl",
+ "seance": {
+  "debut_mur": 1794432628.9803994,
+  "graine": 2026,
+  "empreinte": null,
+  "banc": {
+   "nom": "aucun (rejeu sans robots)",
+   "variante": []
+  },
+  "robot": {
+   "type": "rejeu",
+   "enregistrement": "/workspace/seance/rejeu/conversations.jsonl",
+   "empreinte": "c48b9ba4a14bb004",
+   "conversations": 200,
+   "appels": 1482,
+   "prefixe_commun": 5578,
+   "prompt_moyen": 6297.7,
+   "generes_moyen": 51.29,
+   "gabarit_sha256": "c86277cb70c34ab61aa7d17619cd227961e130a310dc70d57fff97055ff0a20b",
+   "mots": "/workspace/seance/rejeu/journal-enregistrement.jsonl",
+   "latences_robot": 914,
+   "latence_mediane_s": 1.6,
+   "sel_chiffres": [
+    236771,
+    236770,
+    236778,
+    236800,
+    236812,
+    236810,
+    236825,
+    236832,
+    236828,
+    236819
+   ],
+   "sel_base": 6899188,
+   "sel_longueur": 7,
+   "priorite": false,
+   "delai_outil_s": 0.3,
+   "melange": null
+  },
+  "depot": ""
+ },
+ "paliers": [
+  {
+   "palier": 0,
+   "debit_par_min": 177.0,
+   "debit_par_heure": 10240.0,
+   "fenetre": [
+    241.4236,
+    286.4238
+   ],
+   "chauffe_s": 240.4,
+   "clients": 128,
+   "clients_par_heure_prevue": 128,
+   "accord_fenetre": true,
+   "resultats": {
+    "non_finie": 114,
+    "finie": 14
+   },
+   "finies": 14,
+   "reussies": 0,
+   "graves": 0,
+   "pannes": {
+    "nombre": 114,
+    "taux": 0.8906,
+    "fourchette_95": [
+     0.8233,
+     0.9389
+    ],
+    "note": "règle à compter sur les deux séances réunies (I2)"
+   },
+   "instrument": 0,
+   "tours": {
+    "nombre": 204,
+    "p50_s": 1.194,
+    "p95_s": 4.767,
+    "max_s": 5.812,
+    "raccroches": 0
+   },
+   "premier_token": {
+    "appels": 407,
+    "depassements": 0,
+    "toleres": -1,
+    "appels_minimum": 459,
+    "p99_observe_s": 0.696,
+    "p50_s": 0.255
+   },
+   "temps_par_token": {
+    "moyenne_s": 0.0132,
+    "p99_s": 0.0265,
+    "note": "diagnostic (M2)"
+   },
+   "appels_par_tour": {
+    "1": 118,
+    "2": 32,
+    "3": 10,
+    "4": 43,
+    "5": 1
+   },
+   "derive": {
+    "tour_p95_s": {
+     "moitie_1": 4.729,
+     "moitie_2": 4.387,
+     "borne": 5.675,
+     "tenu": true
+    },
+    "attente": {
+     "moitie_1": 1.364,
+     "moitie_2": 1.174,
+     "borne": 2.364,
+     "tenu": true
+    },
+    "kv": {
+     "moitie_1": 0.267,
+     "moitie_2": 0.235,
+     "borne": 0.32,
+     "tenu": true
+    },
+    "age_attente_s": {
+     "moitie_1": 0.278,
+     "moitie_2": 0.238,
+     "borne": 0.528,
+     "tenu": true
+    }
+   },
+   "carte": {
+    "frequence_chauffe": 1954.0,
+    "frequence_fenetre": 1914.0,
+    "baisse_frequence": 0.0205,
+    "bridage_vu": "0x4",
+    "ralentissements": {},
+    "temperature_max_c": 60.0,
+    "releves_fenetre": 45,
+    "simulee": false
+   },
+   "generateur": {
+    "retard_envoi_p99_s": 0.0045,
+    "retard_envoi_max_s": 0.2644,
+    "mesures": 5222,
+    "robot_en_retard": 0,
+    "robots_a_l_heure": {
+     "premiers_tours": 143,
+     "en_retard": 0,
+     "part": 0.0,
+     "max_s": 0.0,
+     "somme_s": 0,
+     "effet": 0.0,
+     "sans_objet_rejeu": true
+    },
+    "cpu_generateur_moyen": 20.5,
+    "cpu_generateur_max": 122.2,
+    "retard_boucle_p99_s": 0.0076,
+    "cpu_modele_moyen": 103.3
+   },
+   "orphelines": {
+    "exces_consecutifs_max": 2,
+    "secondes_avec_exces": 8
+   },
+   "little": {
+    "L_mesure": 411.51,
+    "lambda_W": 234.22,
+    "ecart": 0.757
+   },
+   "cache": {
+    "tokens_prefixe_partage": 5568,
+    "premiers_appels": 118,
+    "part_au_dela_du_prefixe": 0.0
+   },
+   "file_lot": {
+    "file_moyenne": 1.27,
+    "lot_moyen": 14.29
+   },
+   "tokens": {
+    "entree_moy": 6007.0,
+    "cache_moy": 5835.6,
+    "generes_moy": 43.3
+   },
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": false,
+    "pannes": false,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   },
+   "valide": false,
+   "a_rejouer": false
+  }
+ ]
+}

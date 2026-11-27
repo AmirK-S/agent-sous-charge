@@ -1,0 +1,33 @@
+{
+ "loueur": "vast",
+ "id": 61270862,
+ "offre": 59816227,
+ "lieu": "Japan, JP",
+ "prix_h": 1.7363,
+ "dph_total": 1.7081481481481482,
+ "verification": "unverified",
+ "vcpu": 28.0,
+ "ram_go": 252,
+ "gpu_frac": 0.125,
+ "machine_id": 154060,
+ "disque_libre_go": 373.86875000000003,
+ "inet_down": 4189.2,
+ "fiabilite": 0.9950433,
+ "fin_offre": "22/11 02:00",
+ "image": "ghcr.io/amirk-s/agent-sous-charge-gpu@sha256:d7290778afda0c698ce131c7a7d0505fa2043ee03890fb3855dc4f93a90a40d5",
+ "cree": "2026-11-18T16:08:18",
+ "options_docker": null,
+ "debut_facturation": 1795014496,
+ "plafond_usd": 5.0,
+ "reserve_trafic_usd": 1.4722,
+ "reserve_detail": {
+  "trafic": 0.05,
+  "disque_arrete_48h": 1.4222
+ },
+ "cle_ssh": "~/.ssh/runpod_ed25519",
+ "fin_absolue": 1795021811,
+ "fin_machine": "armée par onstart",
+ "hote": "root@[IP]",
+ "port_ssh": 40028,
+ "pret": "2026-11-18T16:08:54"
+}

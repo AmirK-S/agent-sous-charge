@@ -1,0 +1,178 @@
+{
+ "journal": "/workspace/seance/m1-reference/p25/journal.jsonl",
+ "seance": {
+  "debut_mur": 1794851880.086636,
+  "graine": "officielle",
+  "empreinte": "134072538d27d3dec036a76cdc9dc67c1065bb7294b568d52f1b9015d7900c40",
+  "banc": {
+   "nom": "e1",
+   "empreinte_reglement_outils": "5865e4638cd6d695",
+   "outils": 17,
+   "variante": [],
+   "gabarits": {
+    "dev": 90,
+    "test": 90
+   },
+   "mcp": "http://[IP]:8765/mcp"
+  },
+  "robot": {
+   "type": "ia",
+   "modele": "openai/gpt-6-luna",
+   "fournisseur": "openai,azure,amazon-bedrock",
+   "temperature": 0.0,
+   "max_tokens": 200,
+   "empreinte_prompt": "b69bce3d35d12704"
+  },
+  "depot": ""
+ },
+ "paliers": [
+  {
+   "palier": 0,
+   "debit_par_min": 25.0,
+   "debit_par_heure": 1532.0,
+   "fenetre": [
+    603.0398,
+    1503.0401
+   ],
+   "chauffe_s": 600.5,
+   "clients": 383,
+   "clients_par_heure_prevue": 383,
+   "accord_fenetre": true,
+   "resultats": {
+    "finie": 383
+   },
+   "finies": 383,
+   "reussies": 351,
+   "graves": 0,
+   "pannes": {
+    "nombre": 0,
+    "taux": 0.0,
+    "fourchette_95": [
+     0.0,
+     0.0096
+    ],
+    "note": "règle à compter sur les deux séances réunies (I2)"
+   },
+   "instrument": 0,
+   "tours": {
+    "nombre": 1423,
+    "p50_s": 4.103,
+    "p95_s": 11.357,
+    "max_s": 25.733,
+    "raccroches": 0
+   },
+   "premier_token": {
+    "appels": 2903,
+    "depassements": 26,
+    "toleres": 16,
+    "appels_minimum": 459,
+    "p99_observe_s": 1.954,
+    "p50_s": 0.483
+   },
+   "temps_par_token": {
+    "moyenne_s": 0.0295,
+    "p99_s": 0.0719,
+    "note": "diagnostic (M2)"
+   },
+   "appels_par_tour": {
+    "1": 631,
+    "2": 398,
+    "3": 116,
+    "4": 252,
+    "5": 26
+   },
+   "derive": {
+    "tour_p95_s": {
+     "moitie_1": 11.313,
+     "moitie_2": 10.913,
+     "borne": 13.576,
+     "tenu": true
+    },
+    "attente": {
+     "moitie_1": 0.013,
+     "moitie_2": 0.009,
+     "borne": 1.013,
+     "tenu": true
+    },
+    "kv": {
+     "moitie_1": 0.19,
+     "moitie_2": 0.195,
+     "borne": 0.228,
+     "tenu": true
+    },
+    "age_attente_s": {
+     "moitie_1": 0.301,
+     "moitie_2": 0.33,
+     "borne": 0.551,
+     "tenu": true
+    }
+   },
+   "carte": {
+    "frequence_chauffe": 1874.9,
+    "frequence_fenetre": 1841.2,
+    "baisse_frequence": 0.0179,
+    "bridage_vu": "0x4",
+    "ralentissements": {},
+    "temperature_max_c": 64.0,
+    "releves_fenetre": 898,
+    "simulee": false
+   },
+   "generateur": {
+    "retard_envoi_p99_s": 0.002,
+    "retard_envoi_max_s": 0.0207,
+    "mesures": 5597,
+    "robot_en_retard": 0,
+    "robots_a_l_heure": {
+     "premiers_tours": 378,
+     "en_retard": 0,
+     "part": 0.0,
+     "max_s": 0.0,
+     "somme_s": 0,
+     "effet": 0.0,
+     "sans_objet_rejeu": false
+    },
+    "cpu_generateur_moyen": 12.2,
+    "cpu_generateur_max": 315.5,
+    "retard_boucle_p99_s": 0.0027,
+    "cpu_modele_moyen": 65.5
+   },
+   "orphelines": {
+    "exces_consecutifs_max": 1,
+    "secondes_avec_exces": 36
+   },
+   "little": {
+    "L_mesure": 70.18,
+    "lambda_W": 71.18,
+    "ecart": -0.014
+   },
+   "cache": {
+    "tokens_prefixe_partage": 3520,
+    "premiers_appels": 383,
+    "part_au_dela_du_prefixe": 0.0
+   },
+   "file_lot": {
+    "file_moyenne": 0.01,
+    "lot_moyen": 6.39
+   },
+   "tokens": {
+    "entree_moy": 6353.4,
+    "cache_moy": 4913.3,
+    "generes_moy": 53.6
+   },
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   },
+   "valide": false,
+   "a_rejouer": false
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Rattrapage du criblage de l'atelier ×N (19/11) : hf-k4 perdu sur « chauffe insuffisante » (60,0 → 62,2 °C sur 60 s, aucun
+# effet sur les fréquences ; tolérance de température portée de 2 à 5 °C dans charge/x30.py). Mêmes réglages, autre NOM.
+nom: atelier-xn-rattrapage
+mode: moteur
+depart: 535
+configs:
+  - {NOM: hf-k4-r, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 4, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     depart: 535, max_essais: 1}

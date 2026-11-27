@@ -1,0 +1,16 @@
+[project]
+name = "gabarit-outils"
+version = "0.1.0"
+description = "Marche E3 : figer les schémas d'outils dans le préfixe partagé (Mistral Small 3.2, mistral_common v11), greffon vLLM"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."vllm.general_plugins"]
+gabarit_outils = "gabarit_outils:activer"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["gabarit_outils"]

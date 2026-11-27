@@ -1,0 +1,9 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  base confirmée : None ; meilleur provisoire : None
+  -- endurance (debug-mps : un facteur changé à la fois depuis la référence MPS + MTP 3 + hôte 400 Gio ; 15 min)
+  mps-async-non                  [3b78a7e4] mps 1 n 2 mtp 3 à 465/min : plante à la minute 4.8 ; opération ou noyau : /opt/venv/lib/python3.12/site-packages/torch/cuda/streams.py", line 254, in synchronize ; torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+  mps-hote0                      [5eb5e9a4] mps 1 n 2 mtp 3 à 465/min : plante à la minute 2.2 ; opération ou noyau : /opt/venv/lib/python3.12/site-packages/torch/cuda/streams.py", line 254, in synchronize ; torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

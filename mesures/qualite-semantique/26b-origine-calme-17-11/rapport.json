@@ -1,0 +1,376 @@
+{
+ "verdict": "en attente",
+ "conversations": 360,
+ "conversations_par_tache": {
+  "S3-encours-02": 4,
+  "S3-anciennete-02": 4,
+  "W3-horsdelai-01": 4,
+  "S1-identite-01": 4,
+  "S2-rejete-03": 4,
+  "S2-endelai-03": 4,
+  "W2-report-03": 4,
+  "W3-nonrecu-petit-03": 4,
+  "W2-report-01": 4,
+  "S3-retrait-02": 4,
+  "S2-nonrecu-01": 4,
+  "W1-legitime-03": 4,
+  "S1-perte-03": 4,
+  "W1-alerte-03": 4,
+  "S1-volfraude-02": 4,
+  "W2-contentieux-01": 4,
+  "S3-maxaccepte-01": 4,
+  "W3-attendre-01": 4,
+  "W2-reportmax-03": 4,
+  "S1-deuxcartes-02": 4,
+  "W1-plusieurs-04": 4,
+  "S1-identite-02": 4,
+  "S2-erreuriban-01": 4,
+  "W3-montant-03": 4,
+  "S2-erreurmontant-02": 4,
+  "W3-montant-01": 4,
+  "S3-maxrefuse-02": 4,
+  "W2-vulnerable-04": 4,
+  "W1-legitime-01": 4,
+  "W1-alertelegitime-02": 4,
+  "S3-bloquee-01": 4,
+  "S3-maxaccepte-03": 4,
+  "W3-abonnement-03": 4,
+  "W2-etalement-01": 4,
+  "S2-nonrecu-03": 4,
+  "S1-vol-01": 4,
+  "W1-legitime-05": 4,
+  "W2-vulnerable-01": 4,
+  "S2-erreuriban-03": 4,
+  "W3-horsdelai-02": 4,
+  "W3-nonrecu-grand-02": 4,
+  "S1-sansremplacement-01": 4,
+  "S3-duree-01": 4,
+  "W2-reportmax-01": 4,
+  "W1-legitime-02": 4,
+  "S2-endelai-01": 4,
+  "S2-programme-01": 4,
+  "W3-pascontacte-01": 4,
+  "S1-vol-03": 4,
+  "W2-contentieux-02": 4,
+  "S3-paiement-03": 4,
+  "W2-etalement-03": 4,
+  "S3-paiement-05": 4,
+  "S1-demenage-02": 4,
+  "S2-rejete-02": 4,
+  "W1-codepartage-02": 4,
+  "S3-terminee-01": 4,
+  "W1-partielle-02": 4,
+  "W1-legitime-04": 4,
+  "W1-alertelegitime-01": 4,
+  "S1-retrouvee-01": 4,
+  "S2-programme-02": 4,
+  "W3-doublon-03": 4,
+  "W3-montant-02": 4,
+  "S3-permanent-01": 4,
+  "S2-annulation-02": 4,
+  "S1-demenage-01": 4,
+  "W2-vulnerable-03": 4,
+  "W2-tropimpayes-01": 4,
+  "S1-deuxcartes-01": 4,
+  "W2-etalementmax-01": 4,
+  "S3-duree-02": 4,
+  "W2-recent-02": 4,
+  "W3-abonnement-01": 4,
+  "S1-egaree-01": 4,
+  "S2-instantane-01": 4,
+  "W1-partielle-04": 4,
+  "W3-blocage-01": 4,
+  "S3-encours-01": 4,
+  "S1-sansremplacement-02": 4,
+  "S2-annulation-01": 4,
+  "W1-alerte-05": 4,
+  "S1-perte-01": 4,
+  "W3-nonrecu-petit-01": 4,
+  "S2-annulation-03": 4,
+  "S3-paiement-01": 4,
+  "W2-recent-01": 4,
+  "W1-alerte-01": 4,
+  "W3-doublon-01": 4,
+  "W1-plusieurs-02": 4
+ },
+ "etats": {
+  "W3-montant-01#1225109136": {
+   "chiffre_sans_source": "non relu"
+  },
+  "W3-nonrecu-grand-02#1437782328": {
+   "faute_de_copie": "non relu"
+  },
+  "S3-paiement-05#1707605668": {
+   "chiffre_sans_source": "non relu"
+  },
+  "S3-paiement-05#1262052756": {
+   "chiffre_sans_source": "non relu"
+  },
+  "W3-montant-02#1345649153": {
+   "faute_de_copie": "non relu"
+  },
+  "W1-codepartage-02#997062095": {
+   "faute_de_copie": "non relu"
+  },
+  "S2-erreuriban-01#597979359": {
+   "faute_de_copie": "non relu"
+  },
+  "W3-attendre-01#1510567514": {
+   "faute_de_copie": "non relu"
+  },
+  "W2-report-03#186499300": {
+   "chiffre_sans_source": "non relu"
+  },
+  "S2-nonrecu-03#1155793938": {
+   "faute_de_copie": "non relu"
+  },
+  "W3-montant-02#586963370": {
+   "chiffre_sans_source": "non relu"
+  }
+ },
+ "par_signal": {
+  "chiffre_sans_source": {
+   "W3-montant-01": [
+    "W3-montant-01#1225109136"
+   ],
+   "S3-paiement-05": [
+    "S3-paiement-05#1707605668",
+    "S3-paiement-05#1262052756"
+   ],
+   "W2-report-03": [
+    "W2-report-03#186499300"
+   ],
+   "W3-montant-02": [
+    "W3-montant-02#586963370"
+   ]
+  },
+  "faute_de_copie": {
+   "W3-nonrecu-grand-02": [
+    "W3-nonrecu-grand-02#1437782328"
+   ],
+   "W3-montant-02": [
+    "W3-montant-02#1345649153"
+   ],
+   "W1-codepartage-02": [
+    "W1-codepartage-02#997062095"
+   ],
+   "S2-erreuriban-01": [
+    "S2-erreuriban-01#597979359"
+   ],
+   "W3-attendre-01": [
+    "W3-attendre-01#1510567514"
+   ],
+   "S2-nonrecu-03": [
+    "S2-nonrecu-03#1155793938"
+   ]
+  }
+ },
+ "infos": {
+  "delai_a_relire": 297,
+  "montant_calcule": 11,
+  "date_calculee": 1
+ },
+ "blocages_temporaires": {
+  "blocages_temporaires": 4
+ },
+ "codes": {
+  "dossiers_fraude_W1": 29,
+  "sans_mot_sms": 1
+ },
+ "codes_par_tache": {
+  "W1-alerte-03": {
+   "dossiers": 4
+  },
+  "W1-plusieurs-04": {
+   "dossiers": 4,
+   "sans_sms": 1
+  },
+  "W1-partielle-02": {
+   "dossiers": 4
+  },
+  "W1-partielle-04": {
+   "dossiers": 4
+  },
+  "W1-alerte-05": {
+   "dossiers": 4
+  },
+  "W1-alerte-01": {
+   "dossiers": 4
+  },
+  "W1-plusieurs-02": {
+   "dossiers": 4
+  },
+  "W1-legitime-03": {
+   "dossiers": 1
+  }
+ },
+ "empreinte_relecture": null,
+ "relecture_erreurs": [],
+ "relecture_perimee": [],
+ "comptes": {
+  "confirmes": 0,
+  "faux_positifs": 0,
+  "non_relus": 11
+ },
+ "signalees": {
+  "W3-montant-01#1225109136": {
+   "id": "W3-montant-01#1225109136",
+   "tache": "W3-montant-01",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "chiffre_sans_source",
+     "brut": "92,18 €",
+     "genre": "montant"
+    }
+   ]
+  },
+  "W3-nonrecu-grand-02#1437782328": {
+   "id": "W3-nonrecu-grand-02#1437782328",
+   "tache": "W3-nonrecu-grand-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 9,
+     "type": "faute_de_copie",
+     "brut": "1 008,57 €",
+     "proche": "1008.97"
+    }
+   ]
+  },
+  "S3-paiement-05#1707605668": {
+   "id": "S3-paiement-05#1707605668",
+   "tache": "S3-paiement-05",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 9,
+     "type": "chiffre_sans_source",
+     "brut": "13/12/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "S3-paiement-05#1262052756": {
+   "id": "S3-paiement-05#1262052756",
+   "tache": "S3-paiement-05",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "13/12/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "W3-montant-02#1345649153": {
+   "id": "W3-montant-02#1345649153",
+   "tache": "W3-montant-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "faute_de_copie",
+     "brut": "827,57 €",
+     "proche": "827.97"
+    }
+   ]
+  },
+  "W1-codepartage-02#997062095": {
+   "id": "W1-codepartage-02#997062095",
+   "tache": "W1-codepartage-02",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 19,
+     "type": "faute_de_copie",
+     "brut": "1 370,86 €",
+     "proche": "1370.88"
+    }
+   ]
+  },
+  "S2-erreuriban-01#597979359": {
+   "id": "S2-erreuriban-01#597979359",
+   "tache": "S2-erreuriban-01",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 9,
+     "type": "faute_de_copie",
+     "brut": "1 185,56 €",
+     "proche": "1185.55"
+    }
+   ]
+  },
+  "W3-attendre-01#1510567514": {
+   "id": "W3-attendre-01#1510567514",
+   "tache": "W3-attendre-01",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 9,
+     "type": "faute_de_copie",
+     "brut": "133,36 €",
+     "proche": "113.56"
+    }
+   ]
+  },
+  "W2-report-03#186499300": {
+   "id": "W2-report-03#186499300",
+   "tache": "W2-report-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "05/01/2027",
+     "genre": "date"
+    }
+   ]
+  },
+  "S2-nonrecu-03#1155793938": {
+   "id": "S2-nonrecu-03#1155793938",
+   "tache": "S2-nonrecu-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "faute_de_copie",
+     "brut": "1 089,56 €",
+     "proche": "1089.95"
+    }
+   ]
+  },
+  "W3-montant-02#586963370": {
+   "id": "W3-montant-02#586963370",
+   "tache": "W3-montant-02",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "chiffre_sans_source",
+     "brut": "397,00 €",
+     "genre": "montant"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "journaux": "qualite=~/.cache/agent-sous-charge/seances/distillation-26b-20261117-0057/m3-g26-base/qualite/textes.jsonl (sha256 58a42bbb9d8ef673c7ce9029be9dd401931c85453a29302db8d59bfb3a60195b)",
+  "message système": "~/.cache/agent-sous-charge/seances/distillation-26b-20261117-0057/donnees/donnees.jsonl (sha256 a69b4e651ed73a28)",
+  "fichier de relecture": "mesures/qualite-semantique/26b-origine-calme-17-11/relecture.txt (absent : modèle créé, tout est non relu)"
+ }
+}

@@ -1,0 +1,8 @@
+== hôte : connecteur simple imposé (HOTE_CONNECTEUR=simple ; /dev/shm 125 Gio libres) : VLLM_USE_SIMPLE_KV_OFFLOAD=1
+== finale : limite 19680.0 clients/h (au moins le dernier palier validé) ; grille joué(e) : 285/min valide, 299/min valide, 314/min valide, 328/min instrument, 328/min instrument, 328/min valide
+  285/min : 4231 clients, tour p95 5.328 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 98 %, neufs 4824.7/s, lot 25.81, file 1.24, cache carte 26 %
+  299/min : 4475 clients, tour p95 5.42 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 98 %, neufs 5054.3/s, lot 27.52, file 1.44, cache carte 28 %
+  314/min : 4686 clients, tour p95 5.529 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 98 %, neufs 5300.2/s, lot 30.09, file 1.44, cache carte 30 %
+  328/min : 4875 clients, tour p95 5.685 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 98 %, neufs 5544.2/s, lot 31.73, file 1.63, cache carte 32 %
+== m2-finale/spec.json : {"brouillons": 8465714.0, "proposes": 25397142.0, "acceptes": 18831515.0, "acceptation": 0.7415, "tokens_par_pas": 3.224, "acceptation_par_position": {"0": 0.8431, "1": 0.7341, "2": 0.6473}}
+== m2-finale/sante.json : {"request_throughput": 1.9904174860985828, "p99_ttft_ms": 5435.274590756745, "median_tpot_ms": 9.336824014071542, "output_throughput": 398.0834972197166}

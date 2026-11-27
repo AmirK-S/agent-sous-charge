@@ -1,0 +1,52 @@
+{
+ "journal": "/workspace/seance/m1-base/enregistrement/journal.jsonl",
+ "conversations": 200,
+ "palier_zero": {
+  "tour_p95_s": 6.8,
+  "tours": 690,
+  "tenu": true,
+  "premier_token_p50_s": 0.351,
+  "appels_par_tour": {
+   "1": 289,
+   "2": 204,
+   "3": 43,
+   "4": 152,
+   "5": 1
+  }
+ },
+ "reussite": {
+  "total": "185/200",
+  "taux": 0.925,
+  "par_scenario": {
+   "S1": "29/33",
+   "S2": "33/33",
+   "S3": "30/34",
+   "W1": "34/34",
+   "W2": "31/33",
+   "W3": "28/33"
+  },
+  "plancher_70_tenu": true
+ },
+ "pannes": {
+  "finie": 197,
+  "raccroche": 1,
+  "instrument": 2
+ },
+ "graves": 2,
+ "robots_ia": {
+  "conversations": 199,
+  "cout_total_usd": 0.079908,
+  "cout_par_conversation_usd": 0.000402,
+  "fournisseurs_servis": [
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 6286.1,
+  "cache_moy": 6091.3,
+  "generes_moy": 51.4
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0003
+ }
+}

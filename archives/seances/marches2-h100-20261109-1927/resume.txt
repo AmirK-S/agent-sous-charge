@@ -1,0 +1,15 @@
+== hôte : /dev/shm 125 Gio libres < 420 Gio : VLLM_USE_SIMPLE_KV_OFFLOAD=1 (connecteur simple, mémoire épinglée hors de /dev/shm)
+== base : limite 5945.491 clients/h (linéaire) ; pas d'arrêt anticipé
+  86/min : 865 clients, tour p95 8.963 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 1925.9/s, lot 16.43, file 0.53, cache carte 28 %
+  96/min : 957 clients, tour p95 9.5 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2151.5/s, lot 20.0, file 0.6, cache carte 34 %
+  111/min : 1180 clients, tour p95 11.926 s, rejeté (tour_p95, premier_token_p99) ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2618.3/s, lot 27.16, file 4.31, cache carte 46 %
+== moteur video 0 : sautée (ÉCHEC : le service ne démarre pas (voir /workspace/seance/m2-moteur/service/vllm.log))
+== cache FP8 : limite None clients/h (en deçà du plus bas débit mesuré (7140.0)) ; arrêt anticipé après le palier à 119/min (dérive : tour p95 17.2 s puis 24.7 s sur les deux moitiés de la fenêtre) : paliers sautés 133, 154
+  119/min : 1177 clients, tour p95 22.789 s, rejeté (tour_p95, premier_token_p99, regime_stable) ; suivants servis au-delà du préfixe 100 %, cache touché 96 %, neufs 3306.8/s, lot 30.9, file 29.41, cache carte 28 %
+== MTP : limite None clients/h (en deçà du plus bas débit mesuré (12720.0)) ; arrêt anticipé après le palier à 212/min (tour p95 infini > 30 s) : paliers sautés 236, 274
+  212/min : 2134 clients, tour p95 inf s, rejeté (tour_p95, premier_token_p99, pannes) ; suivants servis au-delà du préfixe 100 %, cache touché 94 %, neufs 6659.0/s, lot 29.95, file 125.99, cache carte 34 %
+== capacite-robots.json : [{"fournisseur": "openai", "paliers": [[9.0, 259, 265, 1.997, 9.278], [18.0, 811, 820, 2.117, 8.656], [25.0, 756, 779, 2.041, 7.686]], "cout": 0.1541}, {"fournisseur": "openai,azure,amazon-bedrock", "paliers": [[9.0, 265, 265, 2.2, 8.499], [18.0, 820, 820, 2.055, 7.284], [25.0, 171, 171, 2.106, 11.968]], "cout": 0.1059}]
+== robots-choisis.json : {"86,96,111": "ia:openai,azure,amazon-bedrock", "83": "ia:openai,azure,amazon-bedrock", "119,133,154": "ia:openai,azure,amazon-bedrock", "212,236,274": "ia:openai,azure,amazon-bedrock"}
+== m1-base/sante.json : {"request_throughput": 1.9488431588311035, "p99_ttft_ms": 1572.6711129955986, "median_tpot_ms": 38.62353354275938, "output_throughput": 389.7686317662207}
+== m4-mtp/spec.json : {"brouillons": 320339.0, "proposes": 961017.0, "acceptes": 792335.0, "acceptation": 0.8245, "tokens_par_pas": 3.473, "acceptation_par_position": {"0": 0.0, "1": 0.0, "2": 0.0}}
+== m4-mtp/accord.json : {"appels": 400, "identiques": 0.665, "premier_desaccord_median": 10, "premier_desaccord_p10": 0, "tokens_avant_desaccord": 0.699}

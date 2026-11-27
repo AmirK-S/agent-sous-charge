@@ -1,0 +1,33 @@
+{
+ "conforme": false,
+ "controles": {
+  "une_seule_carte": true,
+  "h100_sxm": false,
+  "memoire_80go": false,
+  "puissance_700w": false,
+  "cuda_13": false,
+  "vcpu_16": false,
+  "ram_64go": false
+ },
+ "cartes": [
+  {
+   "name": "NVIDIA GeForce RTX 2060 SUPER",
+   "memory.total": "8192",
+   "power.limit": "135.00",
+   "enforced.power.limit": "135.00",
+   "power.max_limit": "184.00",
+   "driver_version": "615.71.09",
+   "pci.bus_id": "00000000:03:00.0",
+   "clocks.max.sm": "2160"
+  }
+ ],
+ "cuda": null,
+ "vcpu": 15.36,
+ "ram_gio": 21.2,
+ "sources": {
+  "vcpu": "quota cgroup v2 (cpu.max)",
+  "ram": "limite cgroup (memory.max)"
+ },
+ "loueur": "vast",
+ "machine": "59814926"
+}

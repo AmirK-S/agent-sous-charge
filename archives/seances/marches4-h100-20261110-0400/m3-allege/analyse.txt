@@ -1,0 +1,18 @@
+Palier 0 : 135.0 clients/min prévus (8088.0 /h mesurés dans la fenêtre), chauffe 258.2 s, 1348 clients dans la fenêtre
+  tour p95 11.943 s sur 4652 tours (raccrochés 0) : NON
+  premier token : 131 dépassements de 2 s sur 7325 appels, 53 tolérés (p99 observé 2.799 s) : NON
+  pannes 0 / 1348 ({'finie': 1348}) : oui
+  régime stable : oui tour_p95_s 10.773→10.871, attente 0.717→0.767, kv 0.47→0.482, age_attente_s 0.438→0.451
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0062 s (max 0.233) sur 9083 envois, CPU moyen 37.2 % : oui
+  Little : {'L_mesure': 328.71, 'lambda_W': 334.5, 'ecart': -0.017} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier REJETÉ
+Palier 1 : 150.0 clients/min prévus (9378.0 /h mesurés dans la fenêtre), chauffe 244.4 s, 1563 clients dans la fenêtre
+  tour p95 27.631 s sur 5113 tours (raccrochés 164) : NON
+  premier token : 7998 dépassements de 2 s sur 8001 appels, 59 tolérés (p99 observé 10.924 s) : NON
+  pannes 164 / 1563 ({'finie': 1399, 'raccroche': 164}) : NON
+  régime stable : NON tour_p95_s 23.512→28.395, attente 73.163→105.113, kv 0.964→0.963, age_attente_s 6.145→8.396
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0077 s (max 0.2286) sur 16685 envois, CPU moyen 42.7 % : oui
+  Little : {'L_mesure': 451.8, 'lambda_W': 463.57, 'ecart': -0.025} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier REJETÉ

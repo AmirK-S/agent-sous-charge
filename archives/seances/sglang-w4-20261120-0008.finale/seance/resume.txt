@@ -1,0 +1,18 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  sw-reference                   fp8     2   1   3       535  23.18            —  0.0546  non mesurée  [comparaison indécise]
+  sw-w4x2-mps                    w4a16   2   1   3         —      — au moins 535       —  non mesurée  [comparaison indécise]
+  sw-sg-fp8x1-sans-mtp           fp8     1   0   0         —      —            —       —  non mesurée  [comparaison indécise]
+  sw-sg-fp8x1-mtp                fp8     1   0   3         —      —            —       —  non mesurée  [comparaison indécise]
+  sw-sg-fp8x1-mtp-b              fp8     1   0   3         —      —            —       —  non mesurée  [comparaison indécise]
+  sw-w4x3-mps                    w4a16   3   1   3         —      —            —       —  non mesurée  [comparaison indécise]
+  sw-reference                   fp8     2   1   3         —      —            —       —  non mesurée  [comparaison indécise]
+  COMPARAISONS INDÉCISES : paires A/A ['sw-reference'] à 615/min : effet d'ordre suspect; paires A/A d'ouverture incomplètes après 2 tentatives (l'effet d'ordre n'est pas levé)
+  base confirmée : {'config': 'sw-reference', 'debit': 535, 'nature': 'référence initiale', 'identite': 'a5f46288f3224dbc', 'passages': ['sw-reference-10-535'], 'empreinte': 'd3d644180560'} ; meilleur provisoire : {'config': 'sw-reference', 'debit': 535, 'essai': 'sw-reference-10-535', 'grille': '001-atelier-sglang-w4.yaml', 'nature': 'provisoire'}
+  paires A/A ['sw-reference'] à 615/min : effet d'ordre absent (['egaux', 'inexploitable'])
+  paires A/A ['sw-reference'] à 615/min : effet d'ordre suspect (['second_pire', 'inexploitable'])
+  témoin ouverture sw-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 108.0085, 'tour_p95_s': 4.85, 'premier_token_p99_s': 0.518, 'identite': 'a5f46288f3224dbc', 'essai': 'sw-reference-01-535-temoin-ouverture'} ; ALERTE : premier_token_p99_s 0.44 → 0.518 (+17.7 %, seuil 5 %)
+  témoin cloture sw-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 105.2278, 'tour_p95_s': 4.736, 'premier_token_p99_s': 0.417, 'identite': 'e78ea5986ac6d81b', 'essai': 'sw-reference-11-535-temoin-cloture'} ; ALERTE : premier_token_p99_s 0.518 → 0.417 (-19.5 %, seuil 5 %); identité du service différente de l'ouverture
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : COMPARAISONS INDÉCISES (paires A/A ['sw-reference'] à 615/min : effet d'ordre suspect; paires A/A d'ouverture incomplètes après 2 tentatives) ; ×30 non atteint en exploratoire : le meilleur débit confirmé est sw-reference [a5f46288], 535/min (×23.18)
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

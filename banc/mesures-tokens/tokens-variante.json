@@ -1,0 +1,61 @@
+{
+ "quoi": "Tokens Gemma 4 31B des sorties d'outils de lecture, sur les solutions de référence (180 gabarits × 3 graines, 1 671 lectures), par variante de l'agent allégé (mcp_banque/banque/variante.py, alignée sur kernel-plan 2.11 (2)). Mesuré le 10/11/2026 avec tokenizer.json de Gemma 4 31B.",
+ "total": {
+  "reference": 338126,
+  "court": 182396,
+  "calcule": 360171,
+  "allege": 201645
+ },
+ "par_lecture_moyenne": {
+  "reference": 202,
+  "court": 109,
+  "calcule": 216,
+  "allege": 121
+ },
+ "moyenne_par_outil_reference": {
+  "verifier_identite": 10,
+  "consulter_client": 230,
+  "lister_operations": 704,
+  "lister_virements": 198,
+  "consulter_carte": 150,
+  "consulter_operation": 184,
+  "consulter_credit": 161
+ },
+ "rapport_a_la_reference": {
+  "consulter_carte": {
+   "court": 0.6,
+   "calcule": 1.36,
+   "allege": 0.93
+  },
+  "consulter_client": {
+   "court": 0.56,
+   "calcule": 1.06,
+   "allege": 0.62
+  },
+  "consulter_credit": {
+   "court": 0.64,
+   "calcule": 1.11,
+   "allege": 0.75
+  },
+  "consulter_operation": {
+   "court": 0.6,
+   "calcule": 1.33,
+   "allege": 0.83
+  },
+  "lister_operations": {
+   "court": 0.45,
+   "calcule": 1.0,
+   "allege": 0.45
+  },
+  "lister_virements": {
+   "court": 0.79,
+   "calcule": 1.06,
+   "allege": 0.84
+  },
+  "verifier_identite": {
+   "court": 1.0,
+   "calcule": 1.0,
+   "allege": 1.0
+  }
+ }
+}

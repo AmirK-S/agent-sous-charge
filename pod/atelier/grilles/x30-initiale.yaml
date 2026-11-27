@@ -1,0 +1,37 @@
+# La grille initiale de l'atelier ×30 (18/11/2026), écrite avant la séance. Jouée dans l'ordre par
+# pod/atelier/balayer.py ; chaque configuration cherche son plus haut débit tenu (montée × 1,15 depuis « depart », puis
+# bissection jusqu'à 3 %), en mode « moteur » (chauffe 60 s, fenêtre 150 s). « depart: base » (le défaut) : le premier
+# essai se joue au débit de la base du moment (le meilleur tenu) : un seul essai dit si la configuration l'égale.
+# L'ordre est celui de la valeur attendue de l'information : le budget peut arrêter la liste ; l'orchestrateur ajoute
+# des grilles en cours de séance (balayer.py ajouter).
+# Clés d'une configuration : charge/x30.py (CLES, DEFAUTS) ; les autres réglages sont ceux de la finale v9
+# (MNS 64, MBT 4096, rétention 32, stream-interval 4, hôte 400 Gio partagé, gabarit actuel).
+nom: x30-initiale
+mode: moteur
+depart: base
+configs:
+  # 1. le témoin : la finale v9 (au moins ×14,2 officiel : 328/min validés), deux instances FP8 sans MPS
+  - {NOM: t-fp8x2-mtp3, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, depart: 328}
+  # 2. MPS sur la même pile (le suspect numéro un : l'alternance des deux instances)
+  - {NOM: fp8x2-mps-mtp3, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3}
+  # 3. la cible de la règle ×30 : trois instances en 4 bits sous MPS
+  - {NOM: w4x3-mps-mtp3, N_INSTANCES: 3, MPS: 1, POIDS: w4a16, MTP_K: 3}
+  # 4. le 4 bits seul, à deux instances (sépare l'effet du 4 bits de celui de la troisième instance)
+  - {NOM: w4x2-mps-mtp3, N_INSTANCES: 2, MPS: 1, POIDS: w4a16, MTP_K: 3}
+  # 5. trois instances en 4 bits SANS MPS (le levier de la troisième instance sans MPS)
+  - {NOM: w4x3-mtp3, N_INSTANCES: 3, MPS: 0, POIDS: w4a16, MTP_K: 3}
+  # 6. MTP 4 sur les quatre piles (dans l'ordre : sans MPS d'abord, le levier qui ne dépend pas de MPS)
+  - {NOM: t-fp8x2-mtp4, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 4}
+  - {NOM: fp8x2-mps-mtp4, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 4}
+  - {NOM: w4x3-mps-mtp4, N_INSTANCES: 3, MPS: 1, POIDS: w4a16, MTP_K: 4}
+  - {NOM: w4x2-mps-mtp4, N_INSTANCES: 2, MPS: 1, POIDS: w4a16, MTP_K: 4}
+  # 7. les leviers sans MPS, sur le témoin (un seul changement chacun)
+  #    lots : 96 séquences et 8 192 tokens par pas (la file à 328/min était de 1,6 : plus de place pour plus de débit)
+  - {NOM: t-fp8x2-mns96-mbt8192, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, MNS: 96, MBT: 8192}
+  #    graphes CUDA au-delà de 512 tokens (vLLM 0.32 : min(MNS × 4 × 2, 512) par défaut ; les pas mêlés de préremplissage en sortaient)
+  - {NOM: t-fp8x2-graphes1024, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, GRAPHES_MAX: 1024}
+  #    deux frontaux d'API par instance (le premier token perd ≈ 0,45 s par tour hors de la file et du préremplissage)
+  - {NOM: t-fp8x2-api2, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, API_SERVEURS: 2}
+  #    l'ordonnancement asynchrone forcé (vLLM 0.32 l'allume déjà seul avec le MTP : vllm/config/vllm.py l. 1585-1644 ;
+  #    forcé, il échoue au lieu de s'éteindre en silence : la preuve qu'il est bien là)
+  - {NOM: t-fp8x2-async, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, ASYNC: oui}

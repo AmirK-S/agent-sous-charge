@@ -1,0 +1,22 @@
+== hôte : /dev/shm 125 Gio libres < 420 Gio : VLLM_USE_SIMPLE_KV_OFFLOAD=1 (connecteur simple, mémoire épinglée hors de /dev/shm)
+== base : limite None clients/h (au-delà du plus haut débit mesuré (6600.0)) ; pas d'arrêt anticipé
+  92/min : 916 clients, tour p95 9.198 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2067.5/s, lot 17.86, file 0.48, cache carte 31 %
+  100/min : 1008 clients, tour p95 9.62 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2236.8/s, lot 20.71, file 0.63, cache carte 36 %
+  110/min : 1098 clients, tour p95 7.143 s, rejeté () ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 1251.7/s, lot 8.12, file 0.18, cache carte 14 %
+== moteur video 0 : limite 6454.51 clients/h (linéaire) ; pas d'arrêt anticipé
+  95/min : 946 clients, tour p95 9.086 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2127.8/s, lot 18.5, file 0.48, cache carte 32 %
+  104/min : 1050 clients, tour p95 9.522 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2342.4/s, lot 21.66, file 0.53, cache carte 38 %
+  114/min : 1203 clients, tour p95 10.859 s, rejeté (tour_p95) ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2723.3/s, lot 29.43, file 0.95, cache carte 51 %
+== cache FP8 : limite 5615.46 clients/h (linéaire) ; pas d'arrêt anticipé
+  93/min : 926 clients, tour p95 9.931 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 96 %, neufs 2625.4/s, lot 20.13, file 0.38, cache carte 19 %
+  101/min : 1016 clients, tour p95 10.865 s, rejeté (tour_p95) ; suivants servis au-delà du préfixe 100 %, cache touché 96 %, neufs 2855.0/s, lot 24.08, file 0.49, cache carte 23 %
+  115/min : 1219 clients, tour p95 13.001 s, rejeté (tour_p95) ; suivants servis au-delà du préfixe 100 %, cache touché 96 %, neufs 3464.6/s, lot 37.34, file 0.78, cache carte 34 %
+== MTP : limite None clients/h (en deçà du plus bas débit mesuré (11100.0)) ; arrêt anticipé après le palier à 185/min (file d'attente 80.2 > lot 58.8 (moyennes sur la fenêtre)) : paliers sautés 200, 222
+  185/min : 1831 clients, tour p95 inf s, rejeté (tour_p95, premier_token_p99, pannes, carte_saine) ; suivants servis au-delà du préfixe 100 %, cache touché 94 %, neufs 6577.6/s, lot 58.77, file 80.31, cache carte 76 %
+== capacite-robots.json : [{"fournisseur": "openai", "paliers": [[9.0, 265, 265, 1.688, 6.872], [18.0, 820, 820, 1.918, 8.24], [25.0, 779, 779, 1.879, 13.077]], "cout": 0.1576}]
+== robots-choisis.json : {"92,100,110": "ia", "95,104,114": "ia", "93,101,115": "ia", "185,200,222": "ia"}
+== m1-base/sante.json : {"request_throughput": 1.9497857653961534, "p99_ttft_ms": 3699.9203817895677, "median_tpot_ms": 39.134177600440744, "output_throughput": 389.9571530792307}
+== m2-moteur/sante.json : {"request_throughput": 1.9495308483334173, "p99_ttft_ms": 3616.2889475794577, "median_tpot_ms": 38.96570335207834, "output_throughput": 389.90616966668347}
+== m3-fp8/accord-temoin.json : {"appels": 400, "identiques": 0.74, "premier_desaccord_median": 18, "premier_desaccord_p10": 3, "tokens_avant_desaccord": 0.8373}
+== m4-mtp/spec.json : {"brouillons": 364596.0, "proposes": 1093788.0, "acceptes": 888843.0, "acceptation": 0.8126, "tokens_par_pas": 3.438, "acceptation_par_position": {"0": 0.909, "1": 0.804, "2": 0.7249}}
+== m4-mtp/accord.json : {"appels": 400, "identiques": 0.6625, "premier_desaccord_median": 11, "premier_desaccord_p10": 0, "tokens_avant_desaccord": 0.723}

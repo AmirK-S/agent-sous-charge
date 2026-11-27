@@ -1,0 +1,11 @@
+{"fichiers": 10, "octets": 3719, "manquants": [], "differents": [], "identique": true, "duree_s": 3.4, "heure": "2026-11-16T22:30:22"}
+{"fichiers": 10, "octets": 3806, "manquants": [], "differents": [], "identique": true, "duree_s": 2.9, "heure": "2026-11-16T22:35:40"}
+{"fichiers": 10, "octets": 3806, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-16T22:40:59"}
+{"fichiers": 17, "octets": 38840, "manquants": [], "differents": [], "identique": true, "duree_s": 2.8, "heure": "2026-11-16T22:46:17"}
+{"fichiers": 26, "octets": 2184945, "manquants": [], "differents": ["m1-g31/qualite/journal.jsonl", "m1-g31/qualite/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 3.9, "heure": "2026-11-16T22:51:36"}
+{"fichiers": 31, "octets": 8399900, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 4.3, "heure": "2026-11-16T22:56:55"}
+{"fichiers": 33, "octets": 17509190, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.0, "heure": "2026-11-16T23:02:14"}
+{"fichiers": 34, "octets": 26793501, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 5.2, "heure": "2026-11-16T23:07:33"}
+{"fichiers": 34, "octets": 35942999, "manquants": [], "differents": ["m1-g31/donnees/journal.jsonl", "m1-g31/donnees/textes.jsonl", "m1-g31/service/service.log", "m1-g31/service/vllm.log"], "identique": false, "duree_s": 6.2, "heure": "2026-11-16T23:12:53"}
+{"fichiers": 45, "octets": 41315669, "manquants": [], "differents": [], "identique": true, "duree_s": 4.9, "heure": "2026-11-16T23:15:08"}
+{"fichiers": 45, "octets": 41315669, "manquants": [], "differents": [], "identique": true, "duree_s": 2.9, "heure": "2026-11-16T23:15:21"}

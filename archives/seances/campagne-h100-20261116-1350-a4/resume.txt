@@ -1,0 +1,16 @@
+== hôte : connecteur simple imposé (HOTE_CONNECTEUR=simple ; /dev/shm 125 Gio libres) : VLLM_USE_SIMPLE_KV_OFFLOAD=1
+== santé (référence) : 1.95 req/s, premier token p99 1476 ms
+== référence : limite 1384.565 clients/h (linéaire, depuis le plus haut palier validé, tour p95) ; grille joué(e) : 28/min rejete, 25/min rejete, 22/min valide
+  22/min : 330 clients, tour p95 9.241 s, validé ; suivants servis au-delà du préfixe 10 %, cache touché 78 %, neufs 3897.5/s, lot 4.89, file 0.01, cache carte 15 %
+  25/min : 383 clients, tour p95 11.357 s, rejeté (tour_p95, premier_token_p99) ; suivants servis au-delà du préfixe 4 %, cache touché 77 %, neufs 4551.2/s, lot 6.39, file 0.01, cache carte 19 %
+  28/min : 439 clients, tour p95 15.966 s, rejeté (tour_p95, premier_token_p99, pannes, regime_stable) ; suivants servis au-delà du préfixe 1 %, cache touché 76 %, neufs 5502.9/s, lot 9.2, file 0.29, cache carte 27 %
+== finale : limite 10774.508 clients/h (linéaire, depuis le plus haut palier validé, premier token p99), ×7.782 sur la référence ; grille joué(e) : 205/min rejete, 195/min rejete, 185/min rejete, 174/min valide
+  174/min : 2597 clients, tour p95 5.974 s, validé ; suivants servis au-delà du préfixe 91 %, cache touché 97 %, neufs 4864.0/s, lot 19.16, file 2.6, cache carte 35 %
+  185/min : 2782 clients, tour p95 9.569 s, rejeté (premier_token_p99, regime_stable) ; suivants servis au-delà du préfixe 85 %, cache touché 96 %, neufs 5893.4/s, lot 24.99, file 12.7, cache carte 49 %
+  195/min : 2945 clients, tour p95 inf s, rejeté (tour_p95, premier_token_p99, pannes, file_lot) ; suivants servis au-delà du préfixe 83 %, cache touché 96 %, neufs 5602.7/s, lot 26.78, file 114.45, cache carte 64 %
+  205/min : 3096 clients, tour p95 inf s, rejeté (tour_p95, premier_token_p99, pannes, file_lot) ; suivants servis au-delà du préfixe 83 %, cache touché 96 %, neufs 5539.0/s, lot 26.7, file 122.62, cache carte 65 %
+== capacite-robots.json : [{"fournisseur": "openai,azure,amazon-bedrock", "paliers": [[10.0, 285, 285, 1.69, 4.107], [20.0, 872, 872, 1.699, 4.521], [30.0, 1375, 1375, 1.666, 4.316]], "cout": 0.2154}]
+== m1-reference/sante.json : {"request_throughput": 1.9493125626952592, "p99_ttft_ms": 1475.6846457533595, "median_tpot_ms": 38.04080739696908, "output_throughput": 389.86251253905186}
+== m2-finale/spec.json : {"brouillons": 2448981.0, "proposes": 7346943.0, "acceptes": 5942974.0, "acceptation": 0.8089, "tokens_par_pas": 3.427, "acceptation_par_position": {"0": 0.9086, "1": 0.8005, "2": 0.7175}}
+== m2-finale/sante.json : {"request_throughput": 1.9760134555818845, "p99_ttft_ms": 10656.140245967548, "median_tpot_ms": 14.814484380092004, "output_throughput": 395.2026911163769}
+== calme (m1-reference) : réussite 332/360 {'S1': '58/60', 'S2': '56/60', 'S3': '56/60', 'W1': '57/60', 'W2': '52/60', 'W3': '53/60'} ; palier zéro tenu, tour p95 8.149 s

@@ -1,0 +1,24 @@
+{
+  "n_paires": 2,
+  "portee": "une machine, exploratoire ; aucune variance entre machines",
+  "mesures": {
+    "tour_p95_s": {
+      "inexploitable": true
+    },
+    "ttft_p99_s": {
+      "temoin_moyenne": 2.246,
+      "levier_moyenne": 7.37,
+      "differences": [
+        5.774,
+        4.474
+      ],
+      "difference_moyenne": 5.1240000000000006,
+      "ecart_type_difference": 0.9192388155425116,
+      "ic95_difference": [
+        -3.1350330783999976,
+        13.383033078399999
+      ]
+    }
+  },
+  "retenir": false
+}

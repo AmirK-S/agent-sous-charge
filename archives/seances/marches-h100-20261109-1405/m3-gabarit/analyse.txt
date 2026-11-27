@@ -1,0 +1,27 @@
+Palier 0 : 41.0 clients/min prévus (2430.0 /h mesurés dans la fenêtre), chauffe 326.3 s, 405 clients dans la fenêtre
+  tour p95 7.157 s sur 1425 tours (raccrochés 0) : oui
+  premier token : 0 dépassements de 2 s sur 2943 appels, 17 tolérés (p99 observé 0.732 s) : oui
+  pannes 0 / 405 ({'finie': 405}) : oui
+  régime stable : oui tour_p95_s 7.228→6.957, attente 0.0→0.0, kv 0.124→0.114, age_attente_s 0.185→0.162
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.002 s (max 0.1338) sur 3997 envois, CPU moyen 14.0 % : oui
+  Little : {'L_mesure': 96.5, 'lambda_W': 99.51, 'ecart': -0.03} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier VALIDÉ
+Palier 1 : 49.0 clients/min prévus (2940.0 /h mesurés dans la fenêtre), chauffe 240.2 s, 490 clients dans la fenêtre
+  tour p95 7.961 s sur 1723 tours (raccrochés 0) : oui
+  premier token : 0 dépassements de 2 s sur 3571 appels, 22 tolérés (p99 observé 0.912 s) : oui
+  pannes 0 / 490 ({'finie': 490}) : oui
+  régime stable : oui tour_p95_s 7.855→8.009, attente 0.0→0.0, kv 0.161→0.162, age_attente_s 0.237→0.25
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0021 s (max 0.2378) sur 4955 envois, CPU moyen 18.1 % : oui
+  Little : {'L_mesure': 121.85, 'lambda_W': 121.16, 'ecart': 0.006} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier VALIDÉ
+Palier 2 : 60.0 clients/min prévus (3558.0 /h mesurés dans la fenêtre), chauffe 240.2 s, 593 clients dans la fenêtre
+  tour p95 8.722 s sur 2082 tours (raccrochés 0) : oui
+  premier token : 0 dépassements de 2 s sur 4317 appels, 28 tolérés (p99 observé 0.921 s) : oui
+  pannes 0 / 593 ({'finie': 592, 'instrument': 1}) : oui
+  régime stable : oui tour_p95_s 8.236→8.82, attente 0.0→0.0, kv 0.2→0.211, age_attente_s 0.289→0.294
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0025 s (max 0.2186) sur 8401 envois, CPU moyen 20.7 % : oui
+  Little : {'L_mesure': 147.34, 'lambda_W': 147.04, 'ecart': 0.002} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier REJETÉ (instrument en panne : à rejouer)

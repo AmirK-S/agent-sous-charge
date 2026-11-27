@@ -1,0 +1,102 @@
+{
+ "etape": "rejeu",
+ "conversations": 2548,
+ "reussies": 2548,
+ "attendues": 2548,
+ "source_sha256": "6a0916064080f0e3a64318a23536da4bffb300c8f2197fe81966004c26d4a175",
+ "relus_sha256": "38af2a6d41d145d72f649cacd3a278dadf957e894c76135bb427be397d4d882d",
+ "outils_sha256": "4d178e451e7dcd7dad5c94b1b454d62f4548af98af119a811fe9a3a78e512640",
+ "constats": {
+  "client_appels_source": {
+   "vus": 10997,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "client_historique": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "client_rejoue": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "client_requetes": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "fichiers_stables": {
+   "vus": 1,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_contenus": {
+   "vus": 24591,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_etat_final": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_identifiants_uniques": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_jointure": {
+   "vus": 2549,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_longueurs": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_memes_appels": {
+   "vus": 16295,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_relu_parfait": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_reponses_enregistrees": {
+   "vus": 10997,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_reponses_identiques": {
+   "vus": 10997,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_resultats_associes": {
+   "vus": 40837,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_roles": {
+   "vus": 40886,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_source_parfaite": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  },
+  "rejeu_verdict_identique": {
+   "vus": 2548,
+   "ecarts": 0,
+   "exemples": []
+  }
+ },
+ "version": "v2"
+}

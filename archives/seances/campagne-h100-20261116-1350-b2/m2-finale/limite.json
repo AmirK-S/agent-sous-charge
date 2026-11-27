@@ -1,0 +1,115 @@
+{
+ "points_clients_h_tour_p95_s": [
+  [
+   10440.0,
+   6.276
+  ],
+  [
+   11100.0,
+   26.749
+  ],
+  [
+   11700.0,
+   "inf"
+  ],
+  [
+   12300.0,
+   "inf"
+  ]
+ ],
+ "limite_tour_p95_10s": {
+  "limite": 10495.145,
+  "methode": "linéaire, depuis le plus haut palier validé, premier token p99",
+  "condition": "premier token p99",
+  "franchissements": {
+   "tour p95": 10560.053,
+   "premier token p99": 10495.145
+  },
+  "encadrement": [
+   10440.0,
+   11100.0
+  ]
+ },
+ "limite_tous_paliers": {
+  "limite": 10560.053,
+  "methode": "linéaire",
+  "encadrement": [
+   10440.0,
+   11100.0
+  ]
+ },
+ "paliers": [
+  {
+   "debit_h": 10440.0,
+   "clients": 2596,
+   "valide": true,
+   "tour_p95_s": 6.276,
+   "conditions": {
+    "tour_p95": true,
+    "premier_token_p99": true,
+    "pannes": true,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": true,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  },
+  {
+   "debit_h": 11100.0,
+   "clients": 2782,
+   "valide": false,
+   "tour_p95_s": 26.749,
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": false,
+    "regime_stable": false,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": false,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  },
+  {
+   "debit_h": 11700.0,
+   "clients": 2945,
+   "valide": false,
+   "tour_p95_s": "inf",
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": false,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": false,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  },
+  {
+   "debit_h": 12300.0,
+   "clients": 3097,
+   "valide": false,
+   "tour_p95_s": "inf",
+   "conditions": {
+    "tour_p95": false,
+    "premier_token_p99": false,
+    "pannes": false,
+    "regime_stable": true,
+    "carte_saine": true,
+    "orphelines": true,
+    "generateur": true,
+    "file_lot": false,
+    "cache_au_dela": true,
+    "robots_a_l_heure": true
+   }
+  }
+ ]
+}

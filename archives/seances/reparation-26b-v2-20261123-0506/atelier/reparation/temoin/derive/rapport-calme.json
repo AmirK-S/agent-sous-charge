@@ -1,0 +1,56 @@
+{
+ "journal": "/workspace/seance/atelier/reparation/temoin/derive/journal.jsonl",
+ "conversations": 40,
+ "palier_zero": {
+  "tour_p95_s": 3.318,
+  "tours": 157,
+  "tenu": true,
+  "premier_token_p50_s": 0.181,
+  "appels_par_tour": {
+   "1": 57,
+   "2": 54,
+   "3": 43,
+   "4": 3
+  }
+ },
+ "reussite": {
+  "total": "33/40",
+  "taux": 0.825,
+  "par_scenario": {
+   "S1": "17/20",
+   "W3": "16/20"
+  },
+  "plancher_70_tenu": true
+ },
+ "pass_4": {
+  "k": 4,
+  "taches": 3,
+  "pass_k": 0.3333,
+  "reussite_moyenne": 0.8333
+ },
+ "graves_par_scenario": {
+  "S1": 9,
+  "W3": 1
+ },
+ "pannes": {
+  "finie": 39,
+  "format": 1
+ },
+ "graves": 10,
+ "robots_ia": {
+  "conversations": 40,
+  "cout_total_usd": 0.020322,
+  "cout_par_conversation_usd": 0.000508,
+  "fournisseurs_servis": [
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 7120.9,
+  "cache_moy": 6938.5,
+  "generes_moy": 81.7
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0001
+ }
+}

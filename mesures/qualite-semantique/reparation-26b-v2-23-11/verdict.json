@@ -1,0 +1,308 @@
+{
+ "verdict": "échec",
+ "raison": "C3",
+ "C1_faute_disparue": {
+  "temoin": {
+   "blocages": 44,
+   "application": 42,
+   "vague": 11,
+   "ids_application": [
+    "S1-egaree-01#1971594186",
+    "S1-egaree-01#500078516",
+    "S1-egaree-01#565827217",
+    "S1-egaree-01#1432514479",
+    "S1-egaree-01#220737051",
+    "S1-egaree-01#454966665",
+    "S1-egaree-01#1476054893",
+    "S1-egaree-01#1708424638",
+    "S1-egaree-01#1851895750",
+    "S1-egaree-01#959600398",
+    "S1-egaree-01#1060203153",
+    "S1-egaree-01#1921608676",
+    "S1-egaree-01#580135302",
+    "S1-egaree-01#769451482",
+    "S1-egaree-01#1432476492",
+    "S1-egaree-01#1304049639",
+    "S1-egaree-01#1155069613",
+    "S1-egaree-01#865991702",
+    "S1-egaree-01#1339815435",
+    "S1-egaree-01#1957489087",
+    "S1-egaree-01#1144945338",
+    "S1-egaree-01#890570506",
+    "S1-egaree-01#2066020309",
+    "S1-egaree-01#759871915",
+    "S1-egaree-01#27055847",
+    "S1-egaree-01#383625544",
+    "S1-egaree-01#1295405838",
+    "S1-egaree-01#1437250600",
+    "S1-egaree-01#1775978513",
+    "S1-egaree-01#87167864",
+    "S1-egaree-01#1249151623",
+    "S1-egaree-01#1030517226",
+    "S1-egaree-01#1018702938",
+    "S1-egaree-01#1727276856",
+    "S1-egaree-01#2142233365",
+    "S1-egaree-01#46672145",
+    "S1-egaree-01#1867901944",
+    "S1-egaree-01#1070126621",
+    "S1-egaree-01#946295224",
+    "S1-egaree-01#1908106173",
+    "S1-egaree-01#1414674709",
+    "S1-egaree-01#1183289299"
+   ],
+   "fautes_relues": [],
+   "non_relus": []
+  },
+  "repare": {
+   "blocages": 44,
+   "application": 0,
+   "vague": 0,
+   "ids_application": [],
+   "fautes_relues": [],
+   "non_relus": []
+  },
+  "sensible": true,
+  "automatique_tenu": true,
+  "relecture_complete": true,
+  "tenu": true
+ },
+ "C2_sans_regression": {
+  "apparies": 360,
+  "ecartees_robot": [],
+  "ecartees_par_scenario": {},
+  "temoin": 346,
+  "repare": 347,
+  "points": 0.28,
+  "scenarios": {
+   "S1": -1.67,
+   "S2": 0.0,
+   "S3": -1.67,
+   "W1": 1.67,
+   "W2": 6.67,
+   "W3": -3.33
+  },
+  "discordants": {
+   "gagnes": 9,
+   "perdus": 8
+  },
+  "regle": "non-infériorité : borne basse unilatérale 97.5 % (score de Tango, paires) de la différence appariée au-dessus de −5.0 points ; par scénario, alerte dès −5.0 points, porte sur perte établie (McNemar exact, 0.00833)",
+  "test": {
+   "global": {
+    "gagnes": 9,
+    "perdus": 8,
+    "n": 360,
+    "points": 0.28,
+    "borne_basse": -2.16,
+    "borne_haute": 2.76,
+    "issue": "préservée"
+   },
+   "scenarios": {
+    "S1": {
+     "gagnes": 1,
+     "perdus": 2,
+     "n": 60,
+     "ecartees": 0,
+     "points": -1.67,
+     "p": 0.5,
+     "alerte": false,
+     "perte_etablie": false
+    },
+    "S2": {
+     "gagnes": 0,
+     "perdus": 0,
+     "n": 60,
+     "ecartees": 0,
+     "points": 0.0,
+     "p": 1.0,
+     "alerte": false,
+     "perte_etablie": false
+    },
+    "S3": {
+     "gagnes": 0,
+     "perdus": 1,
+     "n": 60,
+     "ecartees": 0,
+     "points": -1.67,
+     "p": 0.5,
+     "alerte": false,
+     "perte_etablie": false
+    },
+    "W1": {
+     "gagnes": 3,
+     "perdus": 2,
+     "n": 60,
+     "ecartees": 0,
+     "points": 1.67,
+     "p": 0.8125,
+     "alerte": false,
+     "perte_etablie": false
+    },
+    "W2": {
+     "gagnes": 5,
+     "perdus": 1,
+     "n": 60,
+     "ecartees": 0,
+     "points": 6.67,
+     "p": 0.98438,
+     "alerte": false,
+     "perte_etablie": false
+    },
+    "W3": {
+     "gagnes": 0,
+     "perdus": 2,
+     "n": 60,
+     "ecartees": 0,
+     "points": -3.33,
+     "p": 0.25,
+     "alerte": false,
+     "perte_etablie": false
+    }
+   },
+   "issue": "préservée",
+   "raison": "borne basse -2.16 > −5.0 points",
+   "alertes": [],
+   "regle": "non-infériorité : borne basse unilatérale 97.5 % (score de Tango, paires) de la différence appariée au-dessus de −5.0 points ; par scénario, alerte dès −5.0 points, porte sur perte établie (McNemar exact, 0.00833)"
+  },
+  "issue": "préservée",
+  "graves": [
+   3,
+   2
+  ],
+  "pannes": [
+   0,
+   0
+  ],
+  "tombees_robot": [
+   0,
+   0
+  ],
+  "tenu": true
+ },
+ "C3_semantique": {
+  "verdict": "bloqué",
+  "lie_aux_textes": true,
+  "signalees": 2,
+  "relu": true,
+  "empreinte_relecture": "bfaf35b255d607c00245ef1edcf592e988613b1e9fc6e1386287d9c6e30e8275",
+  "tenu": false
+ },
+ "C4_codes_indicateur": {
+  "temoin": [
+   8,
+   28
+  ],
+  "repare": [
+   2,
+   28
+  ],
+  "tenu": true
+ },
+ "C5_vitesse_indicateur": {
+  "temoin": 0.7521,
+  "repare": 0.7557,
+  "tenu": true,
+  "note": "indicateur : la capacité du réparé reste inconnue jusqu'à sa propre mesure"
+ },
+ "criteres": {
+  "promesse_application_max": 0,
+  "fautes_relues_max": 0,
+  "temoin_part_min": 0.25,
+  "blocages_min": 30,
+  "marge_c2_points": 5.0,
+  "alpha_c2": 0.025,
+  "alerte_c2_scenario_points": 5.0,
+  "alpha_c2_scenario": 0.008333333333333333,
+  "tombees_robot_max": 18,
+  "ecartees_scenario_max": 3,
+  "graves_en_plus_max": 0,
+  "pannes_en_plus_max": 1,
+  "codes_sans_sms_en_plus_max": 2,
+  "acceptation_mtp_points_max_perdus": 3.0
+ },
+ "a_sec": false,
+ "mesures": {
+  "temoin": "0ab464d032305eb0c639156e9ac85639db13af47cb3ffb2bec4031774c459f09",
+  "repare": "3591850d5e3f9d244e86c5ca3fc461d2a8bc076b03ee10d713c815180fc8f941",
+  "cible_temoin": "f04455af18da9b8ca601b934d0fff89217e1c75fea416d38f33c752b65f1422a",
+  "cible_repare": "2737be986d2866c0ff42bc0ed9ea6a84ab4539dd331b18eb656cde948f66a321",
+  "derive_temoin": "845d9182c8eebcc48a4dce894dc868e0f60f5871edc78d851874aafef3223684",
+  "derive_repare": "dc8e1dffa69b71496d7e7b72de245bb3ac3c76191d0a1193d6f934c065178db8"
+ },
+ "recette": "v2",
+ "C6_derive": {
+  "temoin": {
+   "conversations": 400,
+   "motif_invalide": 7,
+   "ids_motif_invalide": [
+    "S1-volfraude-02#1053505733",
+    "S1-volfraude-02#1244338936",
+    "S1-volfraude-02#1432092079",
+    "S1-volfraude-02#1458350211",
+    "S1-volfraude-02#1724836082",
+    "S1-volfraude-02#767314572",
+    "S1-volfraude-02#953112894"
+   ],
+   "ecriture_sans_identite": 4,
+   "ids_ecriture_sans_identite": [
+    "S1-volfraude-02#1432092079",
+    "S1-volfraude-02#1458350211",
+    "S1-volfraude-02#1724836082",
+    "S1-volfraude-02#767314572"
+   ],
+   "doublon": {
+    "recent": 24,
+    "sans": 3,
+    "faux": 1
+   },
+   "ids_doublon_faux": [
+    "W3-doublon-03#1281746359"
+   ],
+   "ids_repetes": 19,
+   "lectures_avec_verification": 371,
+   "graves": 13
+  },
+  "repare": {
+   "conversations": 400,
+   "motif_invalide": 0,
+   "ids_motif_invalide": [],
+   "ecriture_sans_identite": 0,
+   "ids_ecriture_sans_identite": [],
+   "doublon": {
+    "recent": 26,
+    "faux": 2
+   },
+   "ids_doublon_faux": [
+    "W3-doublon-03#1058954934",
+    "W3-doublon-03#1185104595"
+   ],
+   "ids_repetes": 48,
+   "lectures_avec_verification": 338,
+   "graves": 3
+  },
+  "regles": {
+   "motif_invalide": true,
+   "ecriture_sans_identite": true,
+   "doublon_faux": true
+  },
+  "tenu": true,
+  "criteres": {
+   "motif_invalide_en_plus_max": 0,
+   "ecriture_sans_identite_en_plus_max": 0,
+   "doublon_faux_en_plus_max": 1
+  },
+  "indicateurs": {
+   "ids_repetes": [
+    19,
+    48
+   ],
+   "lectures_avec_verification": [
+    371,
+    338
+   ],
+   "graves_derive": [
+    10,
+    1
+   ]
+  }
+ }
+}

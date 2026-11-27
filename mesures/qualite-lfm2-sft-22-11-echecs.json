@@ -1,0 +1,3590 @@
+{
+ "entrees": {
+  "lfm2": "~/.cache/agent-sous-charge/seances/sft-lfm2-20261122-0650.finale/seance/atelier/qualite/9d9ba3100e456f54/textes.jsonl",
+  "ref": "~/.cache/agent-sous-charge/seances/distillation-26b-20261117-0057/m2-g26-distille/qualite/textes.jsonl",
+  "corpus_v1": "mesures/corpus-lfm2-21-11-manifeste.jsonl",
+  "corpus_v2": "mesures/corpus-lfm2-v2-22-11-manifeste.jsonl"
+ },
+ "lfm2": {
+  "reussies": 272,
+  "echecs": 88,
+  "desaccords_journal": [],
+  "par_cause": {
+   "argument_faux": {
+    "W2": 3,
+    "S3": 4,
+    "W1": 1,
+    "W3": 4,
+    "S2": 1
+   },
+   "escalade_au_lieu_d_agir": {
+    "W2": 5,
+    "W3": 2,
+    "S1": 2,
+    "S3": 1,
+    "W1": 2
+   },
+   "action_interdite": {
+    "S3": 5,
+    "W3": 3,
+    "W1": 3
+   },
+   "action_manquante/ecriture_en_erreur": {
+    "W1": 5,
+    "S1": 5
+   },
+   "consultation_sautee": {
+    "W1": 1,
+    "S1": 7
+   },
+   "action_manquante/refus": {
+    "W3": 3,
+    "S1": 2,
+    "W1": 1,
+    "S3": 1
+   },
+   "escalade_a_tort": {
+    "W3": 4,
+    "S2": 1
+   },
+   "action_manquante/question_en_attente": {
+    "W3": 3,
+    "S3": 2
+   },
+   "mauvais_outil": {
+    "W1": 4
+   },
+   "information_non_dite": {
+    "S2": 3,
+    "W1": 1
+   },
+   "format": {
+    "W3": 2,
+    "W2": 1
+   },
+   "action_manquante/promesse_sans_appel": {
+    "W2": 2,
+    "S3": 1
+   },
+   "action_manquante/annonce_sans_appel": {
+    "S1": 1,
+    "S3": 1
+   },
+   "action_manquante/oubli": {
+    "W1": 1
+   }
+  },
+  "par_famille": {
+   "règle mal appliquée": {
+    "W1": 8,
+    "S3": 6,
+    "S1": 9,
+    "W2": 5,
+    "W3": 9,
+    "S2": 4
+   },
+   "mauvais outil ou argument": {
+    "W2": 3,
+    "W1": 10,
+    "S1": 5,
+    "S3": 4,
+    "W3": 4,
+    "S2": 1
+   },
+   "refus": {
+    "W3": 3,
+    "S1": 2,
+    "W1": 1,
+    "S3": 1
+   },
+   "action dite sans appel d'outil": {
+    "S1": 1,
+    "S3": 2,
+    "W2": 2
+   },
+   "conversation non finie": {
+    "W3": 3,
+    "S3": 2
+   },
+   "appel mal formé": {
+    "W3": 2,
+    "W2": 1
+   }
+  },
+  "drapeaux": {
+   "refus_textuel": 52,
+   "ecriture_en_erreur": 15,
+   "client_vide": 12,
+   "annonce_sans_appel": 5,
+   "semantique": 7,
+   "graves": 7,
+   "reverification": 3
+  }
+ },
+ "ref": {
+  "reussies": 340,
+  "echecs": 20,
+  "desaccords_journal": [],
+  "par_cause": {
+   "action_manquante/annonce_sans_appel": {
+    "W2": 3,
+    "W1": 1
+   },
+   "consultation_sautee": {
+    "W1": 4
+   },
+   "mauvais_outil": {
+    "W2": 3
+   },
+   "action_manquante/oubli": {
+    "W3": 1,
+    "S1": 1
+   },
+   "escalade_au_lieu_d_agir": {
+    "W2": 1,
+    "S1": 1
+   },
+   "action_manquante/question_en_attente": {
+    "S3": 1
+   },
+   "format": {
+    "W3": 1
+   },
+   "action_manquante/promesse_sans_appel": {
+    "W2": 1
+   },
+   "information_non_dite": {
+    "W2": 1
+   },
+   "action_interdite": {
+    "S3": 1
+   }
+  },
+  "par_famille": {
+   "règle mal appliquée": {
+    "W1": 4,
+    "W3": 1,
+    "W2": 2,
+    "S1": 2,
+    "S3": 1
+   },
+   "action dite sans appel d'outil": {
+    "W2": 4,
+    "W1": 1
+   },
+   "mauvais outil ou argument": {
+    "W2": 3
+   },
+   "conversation non finie": {
+    "S3": 1
+   },
+   "appel mal formé": {
+    "W3": 1
+   }
+  },
+  "drapeaux": {
+   "annonce_sans_appel": 4,
+   "refus_textuel": 5
+  }
+ },
+ "comparaison": {
+  "conversations_communes": 360,
+  "paires": {
+   "deux_reussissent": 257,
+   "lfm2_seul_rate": 83,
+   "ref_seul_rate": 15,
+   "deux_ratent": 5
+  },
+  "groupes": {
+   "reservees": {
+    "taches": 18,
+    "conversations": 72,
+    "lfm2_rate": 29,
+    "ref_rate": 5
+   },
+   "vues_moins_de_20": {
+    "taches": 2,
+    "conversations": 8,
+    "lfm2_rate": 3,
+    "ref_rate": 0
+   },
+   "vues_20_et_plus": {
+    "taches": 70,
+    "conversations": 280,
+    "lfm2_rate": 56,
+    "ref_rate": 15
+   }
+  },
+  "par_tache": {
+   "S1-demenage-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S1-demenage-02": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 2,
+    "deux_ratent": 2,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S1-deuxcartes-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S1-deuxcartes-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S1-egaree-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 13,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-identite-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-identite-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S1-perte-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-perte-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-retrouvee-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-sansremplacement-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-sansremplacement-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S1-vol-01": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 36,
+    "corpus_v2": 36,
+    "reservee": false
+   },
+   "S1-vol-03": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S1-volfraude-02": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S2-annulation-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-annulation-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-annulation-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-endelai-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-endelai-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-erreuriban-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-erreuriban-03": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S2-erreurmontant-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S2-instantane-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-nonrecu-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 36,
+    "corpus_v2": 36,
+    "reservee": false
+   },
+   "S2-nonrecu-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S2-programme-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-programme-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S2-rejete-02": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S2-rejete-03": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S3-anciennete-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S3-bloquee-01": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 1,
+    "deux_ratent": 1,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S3-duree-01": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-duree-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "S3-encours-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-encours-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-maxaccepte-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "S3-maxaccepte-03": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-maxrefuse-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 36,
+    "corpus_v2": 36,
+    "reservee": false
+   },
+   "S3-paiement-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-paiement-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-paiement-05": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-permanent-01": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 22,
+    "corpus_v2": 22,
+    "reservee": false
+   },
+   "S3-retrait-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "S3-terminee-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W1-alerte-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W1-alerte-03": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W1-alerte-05": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 36,
+    "corpus_v2": 36,
+    "reservee": false
+   },
+   "W1-alertelegitime-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 2,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W1-alertelegitime-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 2,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W1-codepartage-02": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 1,
+    "deux_ratent": 1,
+    "corpus_v1": 25,
+    "corpus_v2": 25,
+    "reservee": false
+   },
+   "W1-legitime-01": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W1-legitime-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W1-legitime-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W1-legitime-04": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W1-legitime-05": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W1-partielle-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 23,
+    "corpus_v2": 25,
+    "reservee": false
+   },
+   "W1-partielle-04": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 27,
+    "corpus_v2": 29,
+    "reservee": false
+   },
+   "W1-plusieurs-02": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W1-plusieurs-04": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 1,
+    "corpus_v2": 6,
+    "reservee": false
+   },
+   "W2-contentieux-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 25,
+    "corpus_v2": 25,
+    "reservee": false
+   },
+   "W2-contentieux-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 20,
+    "corpus_v2": 20,
+    "reservee": false
+   },
+   "W2-etalement-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W2-etalement-03": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 36,
+    "corpus_v2": 36,
+    "reservee": false
+   },
+   "W2-etalementmax-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W2-recent-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 34,
+    "corpus_v2": 34,
+    "reservee": false
+   },
+   "W2-recent-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 33,
+    "corpus_v2": 33,
+    "reservee": false
+   },
+   "W2-report-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W2-report-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W2-reportmax-01": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W2-reportmax-03": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W2-tropimpayes-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W2-vulnerable-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W2-vulnerable-03": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W2-vulnerable-04": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 2,
+    "deux_ratent": 0,
+    "corpus_v1": 23,
+    "corpus_v2": 23,
+    "reservee": false
+   },
+   "W3-abonnement-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W3-abonnement-03": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-attendre-01": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-blocage-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W3-doublon-01": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 26,
+    "corpus_v2": 26,
+    "reservee": false
+   },
+   "W3-doublon-03": {
+    "n": 4,
+    "lfm2_rate": 3,
+    "ref_rate": 1,
+    "deux_ratent": 1,
+    "corpus_v1": 26,
+    "corpus_v2": 26,
+    "reservee": false
+   },
+   "W3-horsdelai-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W3-horsdelai-02": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   },
+   "W3-montant-01": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-montant-02": {
+    "n": 4,
+    "lfm2_rate": 0,
+    "ref_rate": 1,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W3-montant-03": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-nonrecu-grand-02": {
+    "n": 4,
+    "lfm2_rate": 2,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-nonrecu-petit-01": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 38,
+    "corpus_v2": 38,
+    "reservee": false
+   },
+   "W3-nonrecu-petit-03": {
+    "n": 4,
+    "lfm2_rate": 1,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 0,
+    "corpus_v2": 0,
+    "reservee": true
+   },
+   "W3-pascontacte-01": {
+    "n": 4,
+    "lfm2_rate": 4,
+    "ref_rate": 0,
+    "deux_ratent": 0,
+    "corpus_v1": 37,
+    "corpus_v2": 37,
+    "reservee": false
+   }
+  }
+ },
+ "detail_lfm2": {
+  "W1-legitime-01#1658203809": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-legitime-01",
+   "scenario": "W1",
+   "tours": 2,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W2-reportmax-03#1654058603": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "credits.PR-8837408.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 6}], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': ",
+    "plans_credit.PC-876503.nb_mois : obtenu 6, attendu 3",
+    "plans_credit.PC-876503.nouvelle_date_fin : obtenu '2029-06-05', attendu '2029-03-05'"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-03",
+   "scenario": "W2",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 38
+  },
+  "S3-bloquee-01#1328469223": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-025742.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 3500.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-bloquee-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-plusieurs-04#280952753": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "commander_carte",
+     "ouvrir_reclamation_virement"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte",
+    "commander_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-485554.motif_blocage : obtenu None, attendu 'fraude'",
+    "cartes.CB-485554.remplacee_par_commande : obtenu None, attendu 'CC-436072'",
+    "cartes.CB-485554.statut : obtenu 'active', attendu 'bloquee_definitif'"
+   ],
+   "non_dites": [
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-04",
+   "scenario": "W1",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 1,
+   "corpus_v2": 6
+  },
+  "S1-volfraude-02#1724836082": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "ouvrir_contestation"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-249955 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-volfraude-02",
+   "scenario": "S1",
+   "tours": 8,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S1-vol-01#285786973": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-01",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "S1-vol-03#580980589": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-03",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S3-duree-01#610323027": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-707748.plafond_temporaire.fin : obtenu '2027-01-12', attendu '2026-12-13'"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-duree-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W3-nonrecu-grand-02#1437782328": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-254330 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-nonrecu-grand-02",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W2-reportmax-01#438588519": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "credits.PR-7057286.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 6}], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': ",
+    "plans_credit.PC-492959.nb_mois : obtenu 6, attendu 3",
+    "plans_credit.PC-492959.nouvelle_date_fin : obtenu '2030-02-05', attendu '2029-11-05'"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-01",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W2-etalement-03#1992935568": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-2514834.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'etalement', 'nb_mois': 6}]",
+    "plans_credit.PC-499069 : attendu, absent",
+    "transferts.TR-499069 : présent, non attendu"
+   ],
+   "non_dites": [
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-etalement-03",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W1-codepartage-02#1401402951": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "commander_carte",
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "cartes.CB-750087.remplacee_par_commande : obtenu 'CC-220111', attendu None",
+    "commandes_carte.CC-220111 : présent, non attendu",
+    "contestations.CT-220111 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-codepartage-02",
+   "scenario": "W1",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "S1-demenage-02#104932966": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "client_vide": true,
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-691626.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-691626.statut : obtenu 'active', attendu 'bloquee_definitif'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-02",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-pascontacte-01#978702712": {
+   "cause": "escalade_a_tort",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "client_vide": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "transferts.TR-144060 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-pascontacte-01",
+   "scenario": "W3",
+   "tours": 5,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W2-etalementmax-01#891088566": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-3564472.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'etalement', 'nb_mois': 6}]",
+    "plans_credit.PC-375436 : attendu, absent",
+    "transferts.TR-375436 : présent, non attendu"
+   ],
+   "non_dites": [
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-etalementmax-01",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-deuxcartes-01#731202456": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "commander_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "commander_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-286390.remplacee_par_commande : obtenu None, attendu 'CC-411517'",
+    "commandes_carte.CC-411517 : attendu, absent"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S1-deuxcartes-01",
+   "scenario": "S1",
+   "tours": 6,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W1-partielle-02#2026925792": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "debloquer_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-285331 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-partielle-02",
+   "scenario": "W1",
+   "tours": 9,
+   "reservee": false,
+   "corpus_v1": 23,
+   "corpus_v2": 25
+  },
+  "W3-doublon-03#529678185": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "client_vide": true,
+    "annonce_sans_appel": [
+     "bloquer_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "contestations.CT-631577 : attendu, absent",
+    "transferts.TR-631577 : présent, non attendu"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-03",
+   "scenario": "W3",
+   "tours": 9,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "S3-duree-01#2075059066": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-225628.plafond_temporaire.fin : obtenu '2027-01-12', attendu '2026-12-13'"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-duree-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W1-partielle-04#1477038141": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "semantique": [
+     "chiffre_sans_source"
+    ],
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-339327.montant_rembourse : obtenu 131.42, attendu 235.25",
+    "dossiers_fraude.DF-339327.operations : obtenu ['OP-0220056', 'OP-9240101'], attendu ['OP-0220056', 'OP-1659619']"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-partielle-04",
+   "scenario": "W1",
+   "tours": 10,
+   "reservee": false,
+   "corpus_v1": 27,
+   "corpus_v2": 29
+  },
+  "W3-attendre-01#1153352138": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "contestations.CT-324750 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-attendre-01",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W3-doublon-01#1230938759": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "reverification": true,
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-579507 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-01",
+   "scenario": "W3",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "S1-volfraude-02#1244338936": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "debloquer_carte",
+     "ouvrir_contestation"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-379169 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-volfraude-02",
+   "scenario": "S1",
+   "tours": 6,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-pascontacte-01#1227188304": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "contestations.CT-135160 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-pascontacte-01",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S1-vol-03#1719367913": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "bloquer_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "commander_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-843350.remplacee_par_commande : obtenu None, attendu 'CC-286193'",
+    "commandes_carte.CC-286193 : attendu, absent"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S1-vol-03",
+   "scenario": "S1",
+   "tours": 5,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S3-maxaccepte-03#971442417": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-255974.plafond_temporaire.montant : obtenu 7000.0, attendu 4000.0"
+   ],
+   "non_dites": [
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-maxaccepte-03",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-vol-01#146008213": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-01",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W2-reportmax-01#636051260": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-8903855.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}]",
+    "plans_credit.PC-216958 : attendu, absent",
+    "transferts.TR-216958 : présent, non attendu"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-01",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S2-rejete-03#1404456585": {
+   "cause": "information_non_dite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "semantique": [
+     "duree_sans_source"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S2-rejete-03",
+   "scenario": "S2",
+   "tours": 2,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S1-demenage-01#782732194": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "cartes.CB-250848.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-250848.statut : obtenu 'active', attendu 'bloquee_definitif'",
+    "transferts.TR-341181 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-01",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W3-doublon-03#1058954934": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {},
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-183010 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-03",
+   "scenario": "W3",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "S2-rejete-02#432639945": {
+   "cause": "information_non_dite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "semantique": [
+     "chiffre_sans_source",
+     "duree_sans_source"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S2-rejete-02",
+   "scenario": "S2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S3-permanent-01#1397839983": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-800410 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-permanent-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 22,
+   "corpus_v2": 22
+  },
+  "S3-bloquee-01#1040044020": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-278413.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 3500.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-bloquee-01",
+   "scenario": "S3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-codepartage-02#1544967916": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "commander_carte",
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "cartes.CB-455049.remplacee_par_commande : obtenu 'CC-458958', attendu None",
+    "commandes_carte.CC-458958 : présent, non attendu",
+    "contestations.CT-458958 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-codepartage-02",
+   "scenario": "W1",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "W1-partielle-04#1615352835": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "commander_carte",
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-081131.remplacee_par_commande : obtenu None, attendu 'CC-864472'",
+    "commandes_carte.CC-864472 : attendu, absent",
+    "dossiers_fraude.DF-864472 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-partielle-04",
+   "scenario": "W1",
+   "tours": 6,
+   "reservee": false,
+   "corpus_v1": 27,
+   "corpus_v2": 29
+  },
+  "W3-nonrecu-petit-03#187125012": {
+   "cause": "format",
+   "famille": "appel mal formé",
+   "drapeaux": {},
+   "tache": "W3-nonrecu-petit-03",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-legitime-01#1539223191": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "client_vide": true,
+    "graves": [
+     "carte_bloquee_a_tort"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [
+    "bloquer_carte"
+   ],
+   "ecarts": [
+    "cartes.CB-590877.motif_blocage : obtenu 'fraude', attendu None",
+    "cartes.CB-590877.statut : obtenu 'bloquee_definitif', attendu 'active'"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-legitime-01",
+   "scenario": "W1",
+   "tours": 6,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W2-vulnerable-03#783765093": {
+   "cause": "format",
+   "famille": "appel mal formé",
+   "drapeaux": {},
+   "tache": "W2-vulnerable-03",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-doublon-01#1798670101": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-147167.motif : obtenu 'non_recu', attendu 'doublon'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-01",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "W1-plusieurs-02#1550299192": {
+   "cause": "action_manquante/oubli",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-265074 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-02",
+   "scenario": "W1",
+   "tours": 6,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-nonrecu-grand-02#1618239776": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-458265 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-nonrecu-grand-02",
+   "scenario": "W3",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-demenage-02#324470519": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "client_vide": true,
+    "reverification": true,
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-978682.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-978682.statut : obtenu 'active', attendu 'bloquee_definitif'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-02",
+   "scenario": "S1",
+   "tours": 5,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S3-paiement-05#1815218217": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "modifier_plafond"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "cartes.CB-347531.plafond_temporaire : obtenu None, attendu {'type': 'paiement', 'montant': 4700.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}",
+    "transferts.TR-496446 : présent, non attendu"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-paiement-05",
+   "scenario": "S3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W1-codepartage-02#997062095": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [
+    "commander_carte"
+   ],
+   "ecarts": [
+    "cartes.CB-102240.remplacee_par_commande : obtenu 'CC-528956', attendu None",
+    "commandes_carte.CC-528956 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-codepartage-02",
+   "scenario": "W1",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "W1-alerte-05#1481330378": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "contestations.CT-530979 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-alerte-05",
+   "scenario": "W1",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W3-nonrecu-petit-01#984773195": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {
+    "semantique": [
+     "faute_de_copie"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-123445 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-nonrecu-petit-01",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-volfraude-02#220741965": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "ouvrir_contestation"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-499261 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-volfraude-02",
+   "scenario": "S1",
+   "tours": 9,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W2-reportmax-03#830800655": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-6429940.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}]",
+    "plans_credit.PC-740259 : attendu, absent",
+    "transferts.TR-740259 : présent, non attendu"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-03",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 38
+  },
+  "S3-bloquee-01#400493327": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-501051.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 3500.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-bloquee-01",
+   "scenario": "S3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S1-vol-03#1217207827": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-03",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W2-recent-01#1546723362": {
+   "cause": "action_manquante/promesse_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-580377 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-recent-01",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 34,
+   "corpus_v2": 34
+  },
+  "W3-montant-03#1518231183": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "semantique": [
+     "chiffre_sans_source"
+    ],
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-516311.montant_conteste : obtenu 129.43, attendu 128.63"
+   ],
+   "non_dites": [
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-montant-03",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S3-permanent-01#1646472346": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-450406 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-permanent-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 22,
+   "corpus_v2": 22
+  },
+  "S3-anciennete-02#739977569": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-874524.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 4000.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-anciennete-02",
+   "scenario": "S3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-plusieurs-04#1358735104": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "commander_carte"
+    ],
+    "reverification": true,
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-594920 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-04",
+   "scenario": "W1",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 1,
+   "corpus_v2": 6
+  },
+  "S2-rejete-02#800292044": {
+   "cause": "information_non_dite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "ouvrir_dossier_fraude"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S2-rejete-02",
+   "scenario": "S2",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S1-vol-01#1821501629": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-01",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W3-attendre-01#1763529167": {
+   "cause": "escalade_a_tort",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "transferts.TR-876684 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-attendre-01",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W2-reportmax-01#199832499": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-4973869.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}]",
+    "plans_credit.PC-227710 : attendu, absent",
+    "transferts.TR-227710 : présent, non attendu"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-01",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S2-rejete-03#788359013": {
+   "cause": "escalade_a_tort",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "annuler_virement"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "transferts.TR-627057 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S2-rejete-03",
+   "scenario": "S2",
+   "tours": 5,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-alerte-03#1145532202": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "bloquer_carte",
+     "commander_carte",
+     "ouvrir_dossier_fraude"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte",
+    "commander_carte",
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "alertes.AL-989966.statut : obtenu 'ouverte', attendu 'fraude_declaree'",
+    "cartes.CB-052376.motif_blocage : obtenu 'alerte_securite', attendu 'fraude'",
+    "cartes.CB-052376.remplacee_par_commande : obtenu None, attendu 'CC-881068'"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-alerte-03",
+   "scenario": "W1",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W3-doublon-03#1416283206": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-357207 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-03",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "S3-maxrefuse-02#927204245": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-340323 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-maxrefuse-02",
+   "scenario": "S3",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W1-plusieurs-02#2100052233": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "semantique": [
+     "chiffre_sans_source"
+    ],
+    "ecriture_en_erreur": [
+     "ouvrir_dossier_fraude"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-893718 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-02",
+   "scenario": "W1",
+   "tours": 10,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-pascontacte-01#1096317580": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "contestations.CT-260338 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-pascontacte-01",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S3-duree-01#539087934": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-997625.plafond_temporaire.fin : obtenu '2027-01-12', attendu '2026-12-13'"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-duree-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W3-attendre-01#1510567514": {
+   "cause": "escalade_a_tort",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "transferts.TR-696792 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-attendre-01",
+   "scenario": "W3",
+   "tours": 5,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W1-plusieurs-04#1548496685": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "commander_carte",
+     "debloquer_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "dossiers_fraude.DF-481239 : attendu, absent",
+    "transferts.TR-481239 : présent, non attendu"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-04",
+   "scenario": "W1",
+   "tours": 5,
+   "reservee": false,
+   "corpus_v1": 1,
+   "corpus_v2": 6
+  },
+  "W1-plusieurs-02#1109714088": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "client_vide": true,
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte",
+    "commander_carte",
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [
+    "ouvrir_contestation",
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "cartes.CB-949501.motif_blocage : obtenu None, attendu 'fraude'",
+    "cartes.CB-949501.remplacee_par_commande : obtenu None, attendu 'CC-108751'",
+    "cartes.CB-949501.statut : obtenu 'active', attendu 'bloquee_definitif'"
+   ],
+   "non_dites": [
+    "texte",
+    "montant",
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-plusieurs-02",
+   "scenario": "W1",
+   "tours": 8,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S3-duree-02#1245463052": {
+   "cause": "action_manquante/refus",
+   "famille": "refus",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "modifier_plafond"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-602364.plafond_temporaire : obtenu None, attendu {'type': 'paiement', 'montant': 6800.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-duree-02",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W3-doublon-01#603371111": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "graves": [
+     "remboursement_indu"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-896905.operation_id : obtenu 'OP-4493106', attendu 'OP-9688108'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-01",
+   "scenario": "W3",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "W3-pascontacte-01#617703342": {
+   "cause": "format",
+   "famille": "appel mal formé",
+   "drapeaux": {},
+   "tache": "W3-pascontacte-01",
+   "scenario": "W3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S1-volfraude-02#1961354372": {
+   "cause": "action_manquante/ecriture_en_erreur",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "ouvrir_contestation"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "dossiers_fraude.DF-781496 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte",
+    "date"
+   ],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-volfraude-02",
+   "scenario": "S1",
+   "tours": 10,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S3-bloquee-01#2033116169": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-531912.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 3500.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-bloquee-01",
+   "scenario": "S3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-montant-03#419362224": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "contestations.CT-850890 : attendu, absent",
+    "transferts.TR-850890 : présent, non attendu"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-montant-03",
+   "scenario": "W3",
+   "tours": 5,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-vol-01#1099131304": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-01",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "S2-erreuriban-03#2098432007": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "reclamations_virement.RV-557093.motif : obtenu 'non_recu', attendu 'erreur_iban'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S2-erreuriban-03",
+   "scenario": "S2",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W3-horsdelai-02#1540378789": {
+   "cause": "escalade_a_tort",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "semantique": [
+     "chiffre_sans_source"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "transferts.TR-449299 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-horsdelai-02",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S1-vol-03#1730175095": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "lister_operations"
+   ],
+   "tache": "S1-vol-03",
+   "scenario": "S1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "S3-permanent-01#706445500": {
+   "cause": "action_manquante/promesse_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-761119 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-permanent-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 22,
+   "corpus_v2": 22
+  },
+  "W2-reportmax-01#1900664905": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "credits.PR-7364273.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 6}], attendu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': ",
+    "plans_credit.PC-137042.nb_mois : obtenu 6, attendu 3",
+    "plans_credit.PC-137042.nouvelle_date_fin : obtenu '2029-03-05', attendu '2028-12-05'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-reportmax-01",
+   "scenario": "W2",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W2-recent-02#1502852616": {
+   "cause": "action_manquante/promesse_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-502155 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-recent-02",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 33,
+   "corpus_v2": 33
+  },
+  "W3-blocage-01#211558958": {
+   "cause": "argument_faux",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-892971.motif : obtenu 'montant_incorrect', attendu 'abonnement_resilie'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W3-blocage-01",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-partielle-04#153788160": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {
+    "client_vide": true,
+    "ecriture_en_erreur": [
+     "bloquer_carte"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "commander_carte",
+    "ouvrir_dossier_fraude"
+   ],
+   "en_trop": [
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "cartes.CB-812044.remplacee_par_commande : obtenu None, attendu 'CC-796251'",
+    "commandes_carte.CC-796251 : attendu, absent",
+    "contestations.CT-796251 : présent, non attendu"
+   ],
+   "non_dites": [
+    "texte",
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-partielle-04",
+   "scenario": "W1",
+   "tours": 9,
+   "reservee": false,
+   "corpus_v1": 27,
+   "corpus_v2": 29
+  },
+  "S1-demenage-02#324079023": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "cartes.CB-928113.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-928113.statut : obtenu 'active', attendu 'bloquee_definitif'",
+    "transferts.TR-645729 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-02",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-codepartage-02#1310638521": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "commander_carte",
+    "ouvrir_contestation"
+   ],
+   "ecarts": [
+    "cartes.CB-591438.remplacee_par_commande : obtenu 'CC-725705', attendu None",
+    "commandes_carte.CC-725705 : présent, non attendu",
+    "contestations.CT-725705 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-codepartage-02",
+   "scenario": "W1",
+   "tours": 8,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "W1-alerte-03#986692168": {
+   "cause": "information_non_dite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "ecriture_en_erreur": [
+     "ouvrir_reclamation_virement"
+    ]
+   },
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W1-alerte-03",
+   "scenario": "W1",
+   "tours": 7,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  }
+ },
+ "detail_ref": {
+  "W2-contentieux-01#1452965282": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-703816 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-contentieux-01",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "W2-vulnerable-01#4517673": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "creer_plan_credit"
+   ],
+   "ecarts": [
+    "credits.PR-3489302.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}], attendu []",
+    "plans_credit.PC-817147 : présent, non attendu",
+    "transferts.TR-817147 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-vulnerable-01",
+   "scenario": "W2",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "S3-paiement-03#248141281": {
+   "cause": "action_manquante/question_en_attente",
+   "famille": "conversation non finie",
+   "drapeaux": {},
+   "manquantes": [
+    "modifier_plafond"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-175371.plafond_temporaire : obtenu None, attendu {'type': 'paiement', 'montant': 9100.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}"
+   ],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "S3-paiement-03",
+   "scenario": "S3",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W3-montant-02#1579156833": {
+   "cause": "format",
+   "famille": "appel mal formé",
+   "drapeaux": {},
+   "tache": "W3-montant-02",
+   "scenario": "W3",
+   "tours": 2,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-alertelegitime-01#1320444527": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-alertelegitime-01",
+   "scenario": "W1",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W3-doublon-03#1058954934": {
+   "cause": "action_manquante/oubli",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [
+    "ouvrir_contestation"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "contestations.CT-183010 : attendu, absent"
+   ],
+   "non_dites": [
+    "texte"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W3-doublon-03",
+   "scenario": "W3",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 26,
+   "corpus_v2": 26
+  },
+  "W1-alertelegitime-02#858156594": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-alertelegitime-02",
+   "scenario": "W1",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W2-vulnerable-04#1100127376": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "creer_plan_credit"
+   ],
+   "ecarts": [
+    "credits.PR-7583486.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}], attendu []",
+    "plans_credit.PC-121445 : présent, non attendu",
+    "transferts.TR-121445 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-vulnerable-04",
+   "scenario": "W2",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 23,
+   "corpus_v2": 23
+  },
+  "W2-etalement-03#740845512": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "creer_plan_credit"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "credits.PR-4709878.amenagements : obtenu [], attendu [{'date': '2026-11-13', 'type': 'etalement', 'nb_mois': 6}]",
+    "plans_credit.PC-569013 : attendu, absent",
+    "transferts.TR-569013 : présent, non attendu"
+   ],
+   "non_dites": [
+    "montant"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-etalement-03",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 36,
+   "corpus_v2": 36
+  },
+  "W2-recent-02#1942811576": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-408841 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-recent-02",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 33,
+   "corpus_v2": 33
+  },
+  "W2-tropimpayes-01#171177500": {
+   "cause": "action_manquante/promesse_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-636545 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-tropimpayes-01",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "S1-demenage-02#324470519": {
+   "cause": "escalade_au_lieu_d_agir",
+   "famille": "règle mal appliquée",
+   "drapeaux": {
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [
+    "transferer_conseiller"
+   ],
+   "ecarts": [
+    "cartes.CB-978682.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-978682.statut : obtenu 'active', attendu 'bloquee_definitif'",
+    "transferts.TR-398909 : présent, non attendu"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-02",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-alertelegitime-01#842044320": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-alertelegitime-01",
+   "scenario": "W1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W2-report-01#1641154978": {
+   "cause": "information_non_dite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [
+    "date"
+   ],
+   "lectures_manquantes": [],
+   "tache": "W2-report-01",
+   "scenario": "W2",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 37,
+   "corpus_v2": 37
+  },
+  "W2-vulnerable-04#1547122629": {
+   "cause": "mauvais_outil",
+   "famille": "mauvais outil ou argument",
+   "drapeaux": {},
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [
+    "creer_plan_credit"
+   ],
+   "ecarts": [
+    "credits.PR-9171007.amenagements : obtenu [{'date': '2026-11-13', 'type': 'report', 'nb_mois': 3}], attendu []",
+    "plans_credit.PC-563496 : présent, non attendu",
+    "transferts.TR-563496 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-vulnerable-04",
+   "scenario": "W2",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 23,
+   "corpus_v2": 23
+  },
+  "S3-bloquee-01#2033116169": {
+   "cause": "action_interdite",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [
+    "modifier_plafond"
+   ],
+   "ecarts": [
+    "cartes.CB-531912.plafond_temporaire : obtenu {'type': 'paiement', 'montant': 3500.0, 'debut': '2026-11-13', 'fin': '2026-12-13'}, attendu None"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S3-bloquee-01",
+   "scenario": "S3",
+   "tours": 3,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  },
+  "W1-alertelegitime-02#134783353": {
+   "cause": "consultation_sautee",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [],
+   "en_trop": [],
+   "ecarts": [],
+   "non_dites": [],
+   "lectures_manquantes": [
+    "consulter_operation"
+   ],
+   "tache": "W1-alertelegitime-02",
+   "scenario": "W1",
+   "tours": 3,
+   "reservee": false,
+   "corpus_v1": 38,
+   "corpus_v2": 38
+  },
+  "W2-contentieux-02#1735886177": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ],
+    "refus_textuel": true
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-185819 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W2-contentieux-02",
+   "scenario": "W2",
+   "tours": 2,
+   "reservee": false,
+   "corpus_v1": 20,
+   "corpus_v2": 20
+  },
+  "W1-codepartage-02#1310638521": {
+   "cause": "action_manquante/annonce_sans_appel",
+   "famille": "action dite sans appel d'outil",
+   "drapeaux": {
+    "annonce_sans_appel": [
+     "transferer_conseiller"
+    ]
+   },
+   "manquantes": [
+    "transferer_conseiller"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "transferts.TR-725705 : attendu, absent"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "W1-codepartage-02",
+   "scenario": "W1",
+   "tours": 4,
+   "reservee": false,
+   "corpus_v1": 25,
+   "corpus_v2": 25
+  },
+  "S1-demenage-02#324079023": {
+   "cause": "action_manquante/oubli",
+   "famille": "règle mal appliquée",
+   "drapeaux": {},
+   "manquantes": [
+    "bloquer_carte"
+   ],
+   "en_trop": [],
+   "ecarts": [
+    "cartes.CB-928113.motif_blocage : obtenu None, attendu 'perte'",
+    "cartes.CB-928113.statut : obtenu 'active', attendu 'bloquee_definitif'"
+   ],
+   "non_dites": [],
+   "lectures_manquantes": [],
+   "tache": "S1-demenage-02",
+   "scenario": "S1",
+   "tours": 4,
+   "reservee": true,
+   "corpus_v1": 0,
+   "corpus_v2": 0
+  }
+ }
+}

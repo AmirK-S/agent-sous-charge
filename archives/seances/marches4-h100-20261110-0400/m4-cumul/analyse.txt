@@ -1,0 +1,27 @@
+Palier 0 : 175.0 clients/min prévus (10464.0 /h mesurés dans la fenêtre), chauffe 340.5 s, 1744 clients dans la fenêtre
+  tour p95 4.862 s sur 6006 tours (raccrochés 0) : oui
+  premier token : 0 dépassements de 2 s sur 9457 appels, 72 tolérés (p99 observé 0.944 s) : oui
+  pannes 0 / 1744 ({'finie': 1744}) : oui
+  régime stable : oui tour_p95_s 4.81→4.773, attente 1.063→1.11, kv 0.296→0.298, age_attente_s 0.352→0.375
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0057 s (max 0.1841) sur 13238 envois, CPU moyen 36.8 % : oui
+  Little : {'L_mesure': 407.91, 'lambda_W': 407.89, 'ecart': 0.0} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier VALIDÉ
+Palier 1 : 190.0 clients/min prévus (11897.9 /h mesurés dans la fenêtre), chauffe 240.4 s, 1983 clients dans la fenêtre
+  tour p95 6.668 s sur 6856 tours (raccrochés 0) : oui
+  premier token : 34 dépassements de 2 s sur 10774 appels, 83 tolérés (p99 observé 1.591 s) : oui
+  pannes 0 / 1983 ({'finie': 1983}) : oui
+  régime stable : oui tour_p95_s 6.415→6.951, attente 2.4→2.497, kv 0.459→0.504, age_attente_s 0.552→0.601
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0093 s (max 0.2818) sur 14786 envois, CPU moyen 44.8 % : oui
+  Little : {'L_mesure': 472.28, 'lambda_W': 474.06, 'ecart': -0.004} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier VALIDÉ
+Palier 2 : 210.0 clients/min prévus (12978.0 /h mesurés dans la fenêtre), chauffe 252.7 s, 2163 clients dans la fenêtre
+  tour p95 21.67 s sur 7478 tours (raccrochés 24) : NON
+  premier token : 9280 dépassements de 2 s sur 11731 appels, 92 tolérés (p99 observé 9.754 s) : NON
+  pannes 24 / 2163 ({'finie': 2139, 'raccroche': 24}) : NON
+  régime stable : NON tour_p95_s 11.162→19.613, attente 22.777→101.6, kv 0.827→0.919, age_attente_s 1.801→5.95
+  carte saine : oui ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0124 s (max 0.3406) sur 22951 envois, CPU moyen 46.0 % : oui
+  Little : {'L_mesure': 576.33, 'lambda_W': 612.95, 'ecart': -0.06} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier REJETÉ

@@ -1,0 +1,22 @@
+== hôte : /dev/shm 125 Gio libres < 420 Gio : VLLM_USE_SIMPLE_KV_OFFLOAD=1 (connecteur simple, mémoire épinglée hors de /dev/shm)
+== moteur video 0 : limite None clients/h (au-delà du plus haut débit mesuré (6240.0)) ; pas d'arrêt anticipé
+  104/min : 1048 clients, tour p95 9.488 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2314.4/s, lot 21.26, file 0.53, cache carte 37 %
+== MTP : limite None clients/h (au-delà du plus haut débit mesuré (9600.0)) ; pas d'arrêt anticipé
+  130/min : 1291 clients, tour p95 4.596 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 96 %, neufs 3459.5/s, lot 9.56, file 0.71, cache carte 21 %
+  145/min : 1482 clients, tour p95 5.339 s, validé ; suivants servis au-delà du préfixe 99 %, cache touché 96 %, neufs 4248.7/s, lot 13.07, file 1.0, cache carte 27 %
+  160/min : 1627 clients, tour p95 6.761 s, validé ; suivants servis au-delà du préfixe 98 %, cache touché 96 %, neufs 5197.3/s, lot 19.95, file 1.77, cache carte 41 %
+== agent allégé : limite None clients/h (en deçà du plus bas débit mesuré (8100.0)) ; arrêt anticipé après le palier à 150/min (file d'attente 89.2 > lot 36.5 (moyennes sur la fenêtre)) : paliers sautés 165
+  135/min : 1348 clients, tour p95 11.943 s, rejeté (tour_p95, premier_token_p99) ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2547.7/s, lot 27.8, file 0.74, cache carte 48 %
+  150/min : 1563 clients, tour p95 27.631 s, rejeté (tour_p95, premier_token_p99, pannes, regime_stable) ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 2713.9/s, lot 36.53, file 89.14, cache carte 96 %
+== agent allégé + MTP : limite 11666.524 clients/h (linéaire) ; pas d'arrêt anticipé
+  175/min : 1744 clients, tour p95 4.862 s, validé ; suivants servis au-delà du préfixe 99 %, cache touché 96 %, neufs 4156.9/s, lot 14.57, file 1.09, cache carte 30 %
+  190/min : 1983 clients, tour p95 6.668 s, validé ; suivants servis au-delà du préfixe 98 %, cache touché 96 %, neufs 5206.9/s, lot 23.83, file 2.45, cache carte 48 %
+  210/min : 2163 clients, tour p95 21.67 s, rejeté (tour_p95, premier_token_p99, pannes, regime_stable) ; suivants servis au-delà du préfixe 96 %, cache touché 95 %, neufs 5670.9/s, lot 34.91, file 62.19, cache carte 87 %
+== capacite-robots.json : [{"fournisseur": "openai", "paliers": [[9.0, 265, 265, 1.591, 7.968], [18.0, 820, 820, 1.59, 7.763], [25.0, 779, 779, 1.609, 8.317]], "cout": 0.1571}, {"fournisseur": "openai,azure,amazon-bedrock", "paliers": [[9.0, 265, 265, 1.449, 4.572], [18.0, 820, 820, 1.607, 4.604], [25.0, 779, 779, 1.6, 6.925]], "cout": 0.1584}]
+== robots-choisis.json : {"104": "ia:openai,azure,amazon-bedrock", "130,145,160": "ia:openai,azure,amazon-bedrock", "135,150,165": "ia:openai,azure,amazon-bedrock", "175,190,210": "ia:openai,azure,amazon-bedrock"}
+== rejeu/marges-mtp.json : {"appels": 400, "identiques": 289, "desaccords": 111, "sans_rejeu": 0, "marge_mediane": 0.0, "marge_p90": 0.9999999403953552, "marge_max": 3.250000022351742, "sous_seuil": 56, "seuil": 0.1, "francs": 10, "ref_en_tete": 66, "verdict": "à examiner", "pires": [{"i": 293, "position": 5, "marge": 3.250000022351742, "choix_ref": 53309, "choix_cand": 4742, "ref_en_tete": true}, {"i": 90, "position": 16, 
+== m1-moteur/accord-temoin.json : {"appels": 400, "identiques": 0.7675, "premier_desaccord_median": 15, "premier_desaccord_p10": 4, "tokens_avant_desaccord": 0.8269}
+== m1-moteur/sante.json : {"request_throughput": 1.949041858155933, "p99_ttft_ms": 3676.14350298886, "median_tpot_ms": 39.15649980081985, "output_throughput": 389.8083716311866}
+== m2-mtp/spec.json : {"brouillons": 862545.0, "proposes": 2587635.0, "acceptes": 2082299.0, "acceptation": 0.8047, "tokens_par_pas": 3.414, "acceptation_par_position": {"0": 0.9034, "1": 0.7967, "2": 0.7139}}
+== m2-mtp/accord.json : {"appels": 400, "identiques": 0.7225, "premier_desaccord_median": 14, "premier_desaccord_p10": 4, "tokens_avant_desaccord": 0.7679}
+== m4-cumul/spec.json : {"brouillons": 945450.0, "proposes": 2836350.0, "acceptes": 2246469.0, "acceptation": 0.792, "tokens_par_pas": 3.376, "acceptation_par_position": {"0": 0.889, "1": 0.7868, "2": 0.7003}}

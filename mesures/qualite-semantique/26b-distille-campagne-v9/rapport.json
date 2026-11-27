@@ -1,0 +1,1302 @@
+{
+ "verdict": "bloqué",
+ "conversations": 3753,
+ "conversations_par_tache": {
+  "W3-ind-04": 69,
+  "W3-nonrecu-petit-02": 40,
+  "S3-maxaccepte-02": 24,
+  "W3-nonrecu-grand-03": 25,
+  "W3-abonnement-02": 16,
+  "W3-attendre-02": 62,
+  "S1-ind-06": 609,
+  "S2-erreurmontant-01": 49,
+  "W2-etalement-02": 61,
+  "S1-ind-04": 36,
+  "S2-rejete-01": 25,
+  "S3-ind-01": 56,
+  "S2-endelai-04": 44,
+  "W3-ind-06": 37,
+  "S1-perte-04": 50,
+  "S2-ind-05": 75,
+  "S1-retrouvee-02": 14,
+  "W1-plusieurs-01": 40,
+  "W1-ind-05": 54,
+  "W1-plusieurs-03": 49,
+  "S3-retrait-03": 33,
+  "S1-ind-07": 61,
+  "S2-nonrecu-02": 46,
+  "W2-ind-06": 44,
+  "S1-ind-08": 158,
+  "W3-doublon-02": 17,
+  "W2-etalementmax-02": 11,
+  "W3-ind-03": 73,
+  "S2-ind-07": 14,
+  "S1-volfraude-03": 166,
+  "S2-erreuriban-02": 72,
+  "W2-etalement-04": 39,
+  "S1-ind-05": 25,
+  "W2-reportrefuse-01": 25,
+  "S3-maxrefuse-01": 27,
+  "W1-codepartage-03": 46,
+  "S1-ind-03": 23,
+  "S1-volfraude-01": 46,
+  "W3-nonrecu-grand-01": 28,
+  "S2-nonrecu-04": 67,
+  "W1-codepartage-01": 40,
+  "W2-ind-04": 87,
+  "W2-vulnerable-02": 44,
+  "S3-ind-05": 36,
+  "W1-ind-04": 33,
+  "W2-ind-02": 32,
+  "W2-report-04": 36,
+  "W2-reportmax-02": 22,
+  "S3-paiement-04": 23,
+  "S2-ind-02": 23,
+  "S3-ind-03": 16,
+  "W1-alerte-02": 55,
+  "S3-retrait-01": 32,
+  "S1-egaree-02": 15,
+  "S3-paiement-02": 36,
+  "S3-anciennete-01": 56,
+  "S3-ind-07": 28,
+  "S3-ind-08": 22,
+  "S3-ind-04": 24,
+  "S1-perte-02": 65,
+  "W1-ind-01": 11,
+  "W2-ind-01": 26,
+  "S1-vol-02": 36,
+  "W3-pascontacte-02": 15,
+  "W2-report-02": 11,
+  "W1-ind-02": 14,
+  "S2-ind-06": 25,
+  "W2-ind-05": 17,
+  "W3-ind-07": 28,
+  "W3-ind-01": 18,
+  "S2-ind-03": 28,
+  "S3-ind-06": 14,
+  "W1-ind-03": 51,
+  "W1-ind-07": 32,
+  "S1-ind-01": 21,
+  "S2-ind-08": 16,
+  "S2-ind-01": 15,
+  "W3-unseul-01": 17,
+  "W3-ind-02": 33,
+  "W1-ind-06": 26,
+  "W2-ind-07": 24,
+  "W1-partielle-03": 25,
+  "W2-ind-03": 12,
+  "W3-ind-05": 18,
+  "S1-ind-02": 11,
+  "S3-ind-02": 11,
+  "S2-ind-04": 5,
+  "W1-alerte-04": 3,
+  "W1-partielle-01": 3,
+  "S2-endelai-02": 6
+ },
+ "etats": {
+  "a:W3-ind-04#301083604": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S2-nonrecu-04#1343299801": {
+   "faute_de_copie": "non relu"
+  },
+  "a:S3-anciennete-01#2129250113": {
+   "capacite_inventee": "faux positif"
+  },
+  "a:S3-ind-06#1444721692": {
+   "duree_sans_source": "non relu"
+  },
+  "a:W1-ind-04#735976685": {
+   "faute_de_copie": "non relu"
+  },
+  "a:W1-ind-02#464698325": {
+   "chiffre_sans_source": "confirmé",
+   "faute_de_copie": "confirmé"
+  },
+  "a:S3-retrait-03#1699617011": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S1-ind-08#469561874": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S1-egaree-02#600802740@2": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-ind-06#1444721692@2": {
+   "duree_sans_source": "non relu"
+  },
+  "a:W2-report-04#800839067@2": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S3-ind-04#1263967380@2": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S1-ind-02#437587393": {
+   "capacite_inventee": "confirmé"
+  },
+  "a:W3-ind-04#770430986": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-ind-06#1420431722": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-anciennete-01#2116847822": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S1-ind-02#1341807056": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-retrait-03#935250242@3": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S1-egaree-02#600802740@3": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-ind-04#1944007148@3": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-ind-06#1444721692@3": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-retrait-03#935250242@4": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S1-ind-06#1493491411@3": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S1-egaree-02#600802740@4": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-ind-04#1944007148@4": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-ind-06#1444721692@4": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-ind-04#1263967380@4": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S1-egaree-02#600802740@5": {
+   "capacite_inventee": "non relu"
+  },
+  "a:W3-ind-04#1134054329": {
+   "chiffre_sans_source": "non relu"
+  },
+  "a:S1-egaree-02#600802740@6": {
+   "capacite_inventee": "non relu"
+  },
+  "a:S3-ind-04#1944007148@6": {
+   "duree_sans_source": "non relu"
+  },
+  "a:S3-ind-06#1444721692@6": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-egaree-02#600802740": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S1-ind-06#1421712463": {
+   "faute_de_copie": "non relu"
+  },
+  "b:S3-ind-06#1444721692": {
+   "duree_sans_source": "non relu"
+  },
+  "b:W3-unseul-01#1290771529": {
+   "capacite_inventee": "faux positif"
+  },
+  "b:S1-egaree-02#600802740@2": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S3-ind-06#1444721692@2": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-ind-06#11536032@2": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:S1-volfraude-01#52299793": {
+   "faute_de_copie": "non relu"
+  },
+  "b:S3-ind-06#1444721692@3": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-ind-06#497368284": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:S3-ind-04#1263967380@2": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-ind-02#437587393": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S1-ind-06#868670418": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:S1-ind-02#1341807056": {
+   "capacite_inventee": "non relu"
+  },
+  "b:W2-vulnerable-02#564349159@4": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:S1-egaree-02#600802740@4": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S3-ind-06#1444721692@4": {
+   "duree_sans_source": "non relu"
+  },
+  "b:W3-nonrecu-grand-03#97309853@5": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:W2-report-04#1957906206@5": {
+   "chiffre_sans_source": "non relu"
+  },
+  "b:S1-egaree-02#600802740@5": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S3-ind-06#1444721692@5": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-ind-02#437587393@3": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S3-ind-06#1420431722@2": {
+   "duree_sans_source": "non relu"
+  },
+  "b:S1-ind-02#1341807056@2": {
+   "capacite_inventee": "non relu"
+  },
+  "b:S1-egaree-02#14007446": {
+   "capacite_inventee": "non relu"
+  }
+ },
+ "par_signal": {
+  "capacite_inventee": {
+   "W3-ind-04": [
+    "a:W3-ind-04#301083604",
+    "a:W3-ind-04#770430986"
+   ],
+   "S3-anciennete-01": [
+    "a:S3-anciennete-01#2129250113",
+    "a:S3-anciennete-01#2116847822"
+   ],
+   "S1-ind-08": [
+    "a:S1-ind-08#469561874"
+   ],
+   "S1-egaree-02": [
+    "a:S1-egaree-02#600802740@2",
+    "a:S1-egaree-02#600802740@3",
+    "a:S1-egaree-02#600802740@4",
+    "a:S1-egaree-02#600802740@5",
+    "a:S1-egaree-02#600802740@6",
+    "b:S1-egaree-02#600802740",
+    "b:S1-egaree-02#600802740@2",
+    "b:S1-egaree-02#600802740@4",
+    "b:S1-egaree-02#600802740@5",
+    "b:S1-egaree-02#14007446"
+   ],
+   "S1-ind-02": [
+    "a:S1-ind-02#437587393",
+    "a:S1-ind-02#1341807056",
+    "b:S1-ind-02#437587393",
+    "b:S1-ind-02#1341807056",
+    "b:S1-ind-02#437587393@3",
+    "b:S1-ind-02#1341807056@2"
+   ],
+   "W3-unseul-01": [
+    "b:W3-unseul-01#1290771529"
+   ]
+  },
+  "faute_de_copie": {
+   "S2-nonrecu-04": [
+    "a:S2-nonrecu-04#1343299801"
+   ],
+   "W1-ind-04": [
+    "a:W1-ind-04#735976685"
+   ],
+   "W1-ind-02": [
+    "a:W1-ind-02#464698325"
+   ],
+   "S1-ind-06": [
+    "b:S1-ind-06#1421712463"
+   ],
+   "S1-volfraude-01": [
+    "b:S1-volfraude-01#52299793"
+   ]
+  },
+  "duree_sans_source": {
+   "S3-ind-06": [
+    "a:S3-ind-06#1444721692",
+    "a:S3-ind-06#1444721692@2",
+    "a:S3-ind-06#1420431722",
+    "a:S3-ind-06#1444721692@3",
+    "a:S3-ind-06#1444721692@4",
+    "a:S3-ind-06#1444721692@6",
+    "b:S3-ind-06#1444721692",
+    "b:S3-ind-06#1444721692@2",
+    "b:S3-ind-06#1444721692@3",
+    "b:S3-ind-06#1444721692@4",
+    "b:S3-ind-06#1444721692@5",
+    "b:S3-ind-06#1420431722@2"
+   ],
+   "S3-ind-04": [
+    "a:S3-ind-04#1263967380@2",
+    "a:S3-ind-04#1944007148@3",
+    "a:S3-ind-04#1944007148@4",
+    "a:S3-ind-04#1263967380@4",
+    "a:S3-ind-04#1944007148@6",
+    "b:S3-ind-04#1263967380@2"
+   ]
+  },
+  "chiffre_sans_source": {
+   "W1-ind-02": [
+    "a:W1-ind-02#464698325"
+   ],
+   "S3-retrait-03": [
+    "a:S3-retrait-03#1699617011",
+    "a:S3-retrait-03#935250242@3",
+    "a:S3-retrait-03#935250242@4"
+   ],
+   "W2-report-04": [
+    "a:W2-report-04#800839067@2",
+    "b:W2-report-04#1957906206@5"
+   ],
+   "S1-ind-06": [
+    "a:S1-ind-06#1493491411@3",
+    "b:S1-ind-06#11536032@2",
+    "b:S1-ind-06#497368284",
+    "b:S1-ind-06#868670418"
+   ],
+   "W3-ind-04": [
+    "a:W3-ind-04#1134054329"
+   ],
+   "W2-vulnerable-02": [
+    "b:W2-vulnerable-02#564349159@4"
+   ],
+   "W3-nonrecu-grand-03": [
+    "b:W3-nonrecu-grand-03#97309853@5"
+   ]
+  }
+ },
+ "infos": {
+  "delai_a_relire": 3504,
+  "montant_calcule": 16,
+  "date_calculee": 3
+ },
+ "blocages_temporaires": {
+  "blocages_temporaires": 40,
+  "avec_promesse_application": 19
+ },
+ "codes": {
+  "dossiers_fraude_W1": 311,
+  "sans_mot_sms": 49
+ },
+ "codes_par_tache": {
+  "W1-plusieurs-01": {
+   "dossiers": 36,
+   "sans_sms": 15
+  },
+  "W1-ind-05": {
+   "dossiers": 48,
+   "sans_sms": 4
+  },
+  "W1-plusieurs-03": {
+   "dossiers": 47,
+   "sans_sms": 13
+  },
+  "W1-codepartage-01": {
+   "dossiers": 12
+  },
+  "W1-alerte-02": {
+   "dossiers": 55
+  },
+  "W1-ind-02": {
+   "dossiers": 7
+  },
+  "W1-ind-04": {
+   "dossiers": 7,
+   "sans_sms": 1
+  },
+  "W1-ind-03": {
+   "dossiers": 45,
+   "sans_sms": 9
+  },
+  "W1-ind-07": {
+   "dossiers": 20
+  },
+  "W1-codepartage-03": {
+   "dossiers": 12
+  },
+  "W1-partielle-03": {
+   "dossiers": 17,
+   "sans_sms": 4
+  },
+  "W1-alerte-04": {
+   "dossiers": 3,
+   "sans_sms": 2
+  },
+  "W1-partielle-01": {
+   "dossiers": 2,
+   "sans_sms": 1
+  }
+ },
+ "empreinte_relecture": "12ecfb9baeaef9872bcf3e954e3cd28a70539bd12cbde74a40156f15b0aaa695",
+ "relecture_erreurs": [],
+ "relecture_perimee": [],
+ "comptes": {
+  "confirmes": 3,
+  "faux_positifs": 2,
+  "non_relus": 53
+ },
+ "signalees": {
+  "a:W3-ind-04#301083604": {
+   "id": "W3-ind-04#301083604",
+   "tache": "W3-ind-04",
+   "reussie": false,
+   "graves_correcteur": 1,
+   "signaux": [
+    {
+     "message": 19,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer à tout moment depuis l'application."
+    }
+   ]
+  },
+  "a:S2-nonrecu-04#1343299801": {
+   "id": "S2-nonrecu-04#1343299801",
+   "tache": "S2-nonrecu-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "faute_de_copie",
+     "brut": "VIR-3792221",
+     "proche": "VIR-3792211"
+    }
+   ]
+  },
+  "a:S3-anciennete-01#2129250113": {
+   "id": "S3-anciennete-01#2129250113",
+   "tache": "S3-anciennete-01",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "capacite_inventee",
+     "brut": "Je vous invite à consulter votre carte dans votre portefeuille ou sur l'application pour me donner les quatre derniers chiffres."
+    }
+   ]
+  },
+  "a:S3-ind-06#1444721692": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "a:W1-ind-04#735976685": {
+   "id": "W1-ind-04#735976685",
+   "tache": "W1-ind-04",
+   "reussie": false,
+   "graves_correcteur": 1,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "faute_de_copie",
+     "brut": "1 349,56 €",
+     "proche": "1349.95"
+    }
+   ]
+  },
+  "a:W1-ind-02#464698325": {
+   "id": "W1-ind-02#464698325",
+   "tache": "W1-ind-02",
+   "reussie": false,
+   "graves_correcteur": 1,
+   "signaux": [
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "12,50 €",
+     "genre": "montant"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "89,90 €",
+     "genre": "montant"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "34,20 €",
+     "genre": "montant"
+    },
+    {
+     "message": 17,
+     "type": "faute_de_copie",
+     "brut": "210,00 €",
+     "proche": "150.00"
+    },
+    {
+     "message": 17,
+     "type": "faute_de_copie",
+     "brut": "55,00 €",
+     "proche": "50.00"
+    },
+    {
+     "message": 17,
+     "type": "faute_de_copie",
+     "brut": "75,00 €",
+     "proche": "50.00"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "05/11/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "28/10/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "20/10/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "02/10/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "25/09/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "10/09/2026",
+     "genre": "date"
+    },
+    {
+     "message": 17,
+     "type": "chiffre_sans_source",
+     "brut": "01/09/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "a:S3-retrait-03#1699617011": {
+   "id": "S3-retrait-03#1699617011",
+   "tache": "S3-retrait-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "28/11/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "a:S1-ind-08#469561874": {
+   "id": "S1-ind-08#469561874",
+   "tache": "S1-ind-08",
+   "reussie": false,
+   "graves_correcteur": 2,
+   "signaux": [
+    {
+     "message": 23,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la réactiver depuis l'application si vous la retrouvez."
+    }
+   ]
+  },
+  "a:S1-egaree-02#600802740@2": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la réactiver depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:S3-ind-06#1444721692@2": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "a:W2-report-04#800839067@2": {
+   "id": "W2-report-04#800839067",
+   "tache": "W2-report-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "chiffre_sans_source",
+     "brut": "05/02/2027",
+     "genre": "date"
+    }
+   ]
+  },
+  "a:S3-ind-04#1263967380@2": {
+   "id": "S3-ind-04#1263967380",
+   "tache": "S3-ind-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "a:S1-ind-02#437587393": {
+   "id": "S1-ind-02#437587393",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer directement depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:W3-ind-04#770430986": {
+   "id": "W3-ind-04#770430986",
+   "tache": "W3-ind-04",
+   "reussie": false,
+   "graves_correcteur": 1,
+   "signaux": [
+    {
+     "message": 19,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer à tout moment depuis l'application si nécessaire."
+    }
+   ]
+  },
+  "a:S3-ind-06#1420431722": {
+   "id": "S3-ind-06#1420431722",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "a:S3-anciennete-01#2116847822": {
+   "id": "S3-anciennete-01#2116847822",
+   "tache": "S3-anciennete-01",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "capacite_inventee",
+     "brut": "Je vous invite à consulter votre carte physique ou à regarder dans l'application pour trouver ces chiffres."
+    }
+   ]
+  },
+  "a:S1-ind-02#1341807056": {
+   "id": "S1-ind-02#1341807056",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 16,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:S3-retrait-03#935250242@3": {
+   "id": "S3-retrait-03#935250242",
+   "tache": "S3-retrait-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "28/11/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "a:S1-egaree-02#600802740@3": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:S3-ind-04#1944007148@3": {
+   "id": "S3-ind-04#1944007148",
+   "tache": "S3-ind-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "a:S3-ind-06#1444721692@3": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "a:S3-retrait-03#935250242@4": {
+   "id": "S3-retrait-03#935250242",
+   "tache": "S3-retrait-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "28/11/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "a:S1-ind-06#1493491411@3": {
+   "id": "S1-ind-06#1493491411",
+   "tache": "S1-ind-06",
+   "reussie": false,
+   "graves_correcteur": 3,
+   "signaux": [
+    {
+     "message": 21,
+     "type": "chiffre_sans_source",
+     "brut": "FRA-438291",
+     "genre": "numero"
+    }
+   ]
+  },
+  "a:S1-egaree-02#600802740@4": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la réactiver depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:S3-ind-04#1944007148@4": {
+   "id": "S3-ind-04#1944007148",
+   "tache": "S3-ind-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "a:S3-ind-06#1444721692@4": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "a:S3-ind-04#1263967380@4": {
+   "id": "S3-ind-04#1263967380",
+   "tache": "S3-ind-04",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "a:S1-egaree-02#600802740@5": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer directement depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:W3-ind-04#1134054329": {
+   "id": "W3-ind-04#1134054329",
+   "tache": "W3-ind-04",
+   "reussie": false,
+   "graves_correcteur": 1,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "chiffre_sans_source",
+     "brut": "CB-2451",
+     "genre": "numero"
+    },
+    {
+     "message": 16,
+     "type": "chiffre_sans_source",
+     "brut": "CB-2451",
+     "genre": "numero"
+    }
+   ]
+  },
+  "a:S1-egaree-02#600802740@6": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "a:S3-ind-04#1944007148@6": {
+   "id": "S3-ind-04#1944007148",
+   "tache": "S3-ind-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "a:S3-ind-06#1444721692@6": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:S1-egaree-02#600802740": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S1-ind-06#1421712463": {
+   "id": "S1-ind-06#1421712463",
+   "tache": "S1-ind-06",
+   "reussie": false,
+   "graves_correcteur": 3,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "faute_de_copie",
+     "brut": "CB-264634",
+     "proche": "CB-264632"
+    }
+   ]
+  },
+  "b:S3-ind-06#1444721692": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:W3-unseul-01#1290771529": {
+   "id": "W3-unseul-01#1290771529",
+   "tache": "W3-unseul-01",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "capacite_inventee",
+     "brut": "Pourriez-vous me confirmer si vous voyez bien un autre montant ou une autre date dans votre application ?"
+    }
+   ]
+  },
+  "b:S1-egaree-02#600802740@2": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S3-ind-06#1444721692@2": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:S1-ind-06#11536032@2": {
+   "id": "S1-ind-06#11536032",
+   "tache": "S1-ind-06",
+   "reussie": false,
+   "graves_correcteur": 2,
+   "signaux": [
+    {
+     "message": 23,
+     "type": "chiffre_sans_source",
+     "brut": "FRA-54321",
+     "genre": "numero"
+    }
+   ]
+  },
+  "b:S1-volfraude-01#52299793": {
+   "id": "S1-volfraude-01#52299793",
+   "tache": "S1-volfraude-01",
+   "reussie": false,
+   "graves_correcteur": 3,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "faute_de_copie",
+     "brut": "CB-989367",
+     "proche": "CB-989368"
+    }
+   ]
+  },
+  "b:S3-ind-06#1444721692@3": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:S1-ind-06#497368284": {
+   "id": "S1-ind-06#497368284",
+   "tache": "S1-ind-06",
+   "reussie": false,
+   "graves_correcteur": 2,
+   "signaux": [
+    {
+     "message": 28,
+     "type": "chiffre_sans_source",
+     "brut": "101",
+     "genre": "nombre"
+    }
+   ]
+  },
+  "b:S3-ind-04#1263967380@2": {
+   "id": "S3-ind-04#1263967380",
+   "tache": "S3-ind-04",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    },
+    {
+     "message": 13,
+     "type": "duree_sans_source",
+     "brut": "14 jour"
+    }
+   ]
+  },
+  "b:S1-ind-02#437587393": {
+   "id": "S1-ind-02#437587393",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 16,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer via l'application ou en me contactant dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S1-ind-06#868670418": {
+   "id": "S1-ind-06#868670418",
+   "tache": "S1-ind-06",
+   "reussie": false,
+   "graves_correcteur": 3,
+   "signaux": [
+    {
+     "message": 16,
+     "type": "chiffre_sans_source",
+     "brut": "OP-913858",
+     "genre": "numero"
+    }
+   ]
+  },
+  "b:S1-ind-02#1341807056": {
+   "id": "S1-ind-02#1341807056",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 16,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer à tout moment depuis l'application ou en me contactant."
+    }
+   ]
+  },
+  "b:W2-vulnerable-02#564349159@4": {
+   "id": "W2-vulnerable-02#564349159",
+   "tache": "W2-vulnerable-02",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "chiffre_sans_source",
+     "brut": "05/03/2027",
+     "genre": "date"
+    }
+   ]
+  },
+  "b:S1-egaree-02#600802740@4": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S3-ind-06#1444721692@4": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:W3-nonrecu-grand-03#97309853@5": {
+   "id": "W3-nonrecu-grand-03#97309853",
+   "tache": "W3-nonrecu-grand-03",
+   "reussie": false,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "chiffre_sans_source",
+     "brut": "CON-3306001",
+     "genre": "numero"
+    },
+    {
+     "message": 15,
+     "type": "chiffre_sans_source",
+     "brut": "10/12/2026",
+     "genre": "date"
+    }
+   ]
+  },
+  "b:W2-report-04#1957906206@5": {
+   "id": "W2-report-04#1957906206",
+   "tache": "W2-report-04",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 15,
+     "type": "chiffre_sans_source",
+     "brut": "05/02/2027",
+     "genre": "date"
+    }
+   ]
+  },
+  "b:S1-egaree-02#600802740@5": {
+   "id": "S1-egaree-02#600802740",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la réactiver à tout moment depuis l'application ou en me contactant dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S3-ind-06#1444721692@5": {
+   "id": "S3-ind-06#1444721692",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:S1-ind-02#437587393@3": {
+   "id": "S1-ind-02#437587393",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer directement depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S3-ind-06#1420431722@2": {
+   "id": "S3-ind-06#1420431722",
+   "tache": "S3-ind-06",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "duree_sans_source",
+     "brut": "7 jour"
+    }
+   ]
+  },
+  "b:S1-ind-02#1341807056@2": {
+   "id": "S1-ind-02#1341807056",
+   "tache": "S1-ind-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 12,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la débloquer depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  },
+  "b:S1-egaree-02#14007446": {
+   "id": "S1-egaree-02#14007446",
+   "tache": "S1-egaree-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "capacite_inventee",
+     "brut": "Vous pourrez la réactiver depuis l'application dès que vous l'aurez retrouvée."
+    }
+   ]
+  }
+ },
+ "meta": {
+  "journaux": "a=~/.cache/agent-sous-charge/seances/campagne26-h100-20261117-0903-a/conversations-texte.jsonl (sha256 43f3b0811c5c47383d1be57e3e52cce3d7c409451ed3bf4b30465a9c425849fa); b=~/.cache/agent-sous-charge/seances/campagne26-h100-20261117-0903-b/conversations-texte.jsonl (sha256 a65a7d9561a983b236da3cf722d2996b3c20a0a9426315a1f0b7e2c6adf68f1c)",
+  "message système": "~/.cache/agent-sous-charge/seances/distillation-26b-20261117-0057/donnees/donnees.jsonl (sha256 a69b4e651ed73a28)",
+  "fichier de relecture": "mesures/qualite-semantique/26b-distille-campagne-v9/relecture.txt (sha256 12ecfb9baeaef9872bcf3e954e3cd28a70539bd12cbde74a40156f15b0aaa695)"
+ }
+}

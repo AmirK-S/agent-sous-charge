@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Faux `nvidia-smi` (répétition à sec de la clôture) : la table des processus, « M+C » pour chaque faux vLLM VIVANT qui
+# s'est enregistré client d'un démon MPS VIVANT ($W/faux-clients-mps/<pid> : son répertoire de tubes ; pod/a-sec-h100/vllm),
+# le serveur MPS s'il y a un client, des processus « C » sinon. « -q » : le format détaillé (mode de calcul, processus).
+clients=(); serveur=0
+for f in "${W:-/tmp}"/faux-clients-mps/*; do
+  [ -f "$f" ] || continue
+  p=$(basename "$f"); t=$(cat "$f")
+  if kill -0 "$p" 2>/dev/null && [ -f "$t/faux-demon" ]; then clients+=("$p"); serveur=1; fi
+done
+# (plafond épinglé, 21/11) « --query-gpu=memory.used,temperature.gpu » (charge/jonction_essai.py, carte_au_repos) : la
+# mémoire utilisée (36 000 Mio par faux vLLM vivant client MPS, 0 sinon) et 40 °C
+case " $* " in *" --query-gpu=memory.used,temperature.gpu "*)
+  echo "$(( ${#clients[@]} * 36000 )), 40"; exit 0 ;; esac
+# (protocole v10, § 2 point 2) « -q -d PERFORMANCE,CLOCK,POWER,TEMPERATURE » : la garde thermique de l'atelier, au format du
+# pilote 570 (raisons de ralentissement et leurs compteurs) ; FAUX_SMI_BRIDAGE=1 : un bridage thermique matériel actif
+if [ "${1:-}" = -q ] && [ "${2:-}" = -d ]; then
+  b_="Not Active"; [ "${FAUX_SMI_BRIDAGE:-0}" = 1 ] && b_=Active
+  printf '%s\n' "==============NVSMI LOG==============" "" "Timestamp                                 : $(date)" \
+    "Driver Version                            : 570.86.15 (faux)" "CUDA Version                              : 12.8" "" \
+    "Attached GPUs                             : 1" "GPU 00000000:18:00.0" \
+    "    Performance State                     : P0" "    Clocks Event Reasons" \
+    "        Idle                              : Not Active" "        Applications Clocks Setting       : Not Active" \
+    "        SW Power Cap                      : Not Active" "        HW Slowdown                       : $b_" \
+    "            HW Thermal Slowdown           : $b_" "            HW Power Brake Slowdown       : N/A" \
+    "        Sync Boost                        : Not Active" "        SW Thermal Slowdown               : Not Active" \
+    "        Display Clock Setting             : Not Active" "    Clocks Event Reasons Counters" \
+    "        SW Power Capping                  : 1200 us" "        Sync Boost                        : 0 us" \
+    "        SW Thermal Slowdown               : 0 us" "        HW Thermal Slowdown               : 0 us" "        HW Power Braking                  : 0 us" \
+    "    Temperature" "        GPU Current Temp                  : 41 C" "        GPU T.Limit Temp                  : 44 C" \
+    "        GPU Target Temperature            : N/A" "        Memory Current Temp               : 48 C" \
+    "    GPU Power Readings" "        Average Power Draw                : 310.00 W" "        Instantaneous Power Draw          : 312.50 W" \
+    "        Current Power Limit               : 700.00 W" \
+    "    Clocks" "        Graphics                          : 1980 MHz" "        SM                                : 1980 MHz" \
+    "        Memory                            : 2619 MHz" "        Video                             : 1545 MHz" \
+    "    Max Clocks" "        Graphics                          : 1980 MHz" "        SM                                : 1980 MHz" "        Memory                            : 2619 MHz"
+  exit 0
+fi
+if [ "${1:-}" = -q ]; then
+  printf '%s\n' "==============NVSMI LOG==============" "Driver Version                            : 570.86.15 (faux)" "CUDA Version                              : 12.8" "Attached GPUs                             : 1" "GPU 00000000:18:00.0" \
+    "    Product Name                          : NVIDIA H100 80GB HBM3 (faux)" "    Compute Mode                          : Default" "    Processes"
+  proc() { printf '%s\n' "        GPU instance ID                   : N/A" "        Process ID                        : $1" "            Type                          : $2" "            Name                          : $3"; }
+  if [ "$serveur" = 1 ]; then proc 4242 C nvidia-cuda-mps-server; for p in "${clients[@]}"; do proc "$p" M+C python3; done
+  else proc 5001 C python3; proc 5002 C python3; fi
+  exit 0
+fi
+if [ "$serveur" = 1 ]; then
+  printf '%s\n' "|    0   N/A  N/A      4242      C   nvidia-cuda-mps-server        30MiB |"
+  for p in "${clients[@]}"; do printf '|    0   N/A  N/A      %s    M+C   python3                     36000MiB |\n' "$p"; done
+else
+  printf '%s\n' "|    0   N/A  N/A      5001      C   python3                     36000MiB |" \
+                "|    0   N/A  N/A      5002      C   python3                     36000MiB |"
+fi

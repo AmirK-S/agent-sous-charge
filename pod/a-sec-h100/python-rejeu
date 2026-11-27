@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Le python du rejeu forcé à sec : le vrai outils/rejeu_force.py, avec le faux module vllm (pod/a-sec-h100/vllm-faux).
+ICI="$(cd "$(dirname "$0")" && pwd)"
+PYTHONPATH="$ICI/vllm-faux${PYTHONPATH:+:$PYTHONPATH}" exec python3 "$@"

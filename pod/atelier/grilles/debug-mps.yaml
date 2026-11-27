@@ -1,0 +1,38 @@
+# La grille de la séance debug-mps (18/11/2026, oui d'Amir, 5 $ tout compris), écrite avant la séance d'après l'analyse
+# de Sol (banc/analyse-mps-sol-18-11.md) et les traces de l'atelier (banc/traces-mps-18-11/). Jouée dans l'ordre par
+# pod/atelier/balayer.py en mode « endurance » : UN essai par configuration au débit de l'atelier (465/min, le témoin
+# confirmé ×20,1), 15 min de fenêtre (chauffe 60 s, stabilité 60 s, vidage jusqu'à 300 s) ; une instance morte arrête
+# l'essai (verdict « plante », minute, noyau ou opération, extrait du vllm.log, journaux MPS, Xid) ; après un plantage, le
+# service, les deux clients et le démon MPS sont arrêtés et vérifiés, la configuration suivante repart de zéro.
+#
+# La RÉFÉRENCE (qui plante en 7 à 8 min dans l'atelier) : fp8x2-mps-mtp3 = 2 instances FP8 sous MPS, MTP 3, hôte
+# 400 Gio partagé (connecteur simple), la finale v9 pour le reste. Chaque configuration change UN facteur depuis elle.
+# « Tient 15 min » renforce une piste, ne prouve pas la stabilité (Sol). Le budget (≈ 3 essais) arrête la liste : le
+# pilote saute ce qui ne sert plus (balayer.py clore <NOM> "<raison>") et ajoute un témoin si un autre contournement gagne.
+# Probabilités de Sol (subjectives) : course entre étapes asynchrones 40 % ; MTP, compilation ou graphes CUDA 30 % ;
+# connecteur, préfixes, durée de vie du cache 20 % ; pilote, MPS ou noyau FP8/MoE 10 %.
+nom: debug-mps
+mode: endurance
+depart: 465
+configs:
+  # 1. l'ordonnancement asynchrone coupé, MTP 3 gardé (vLLM 0.32 : --async-scheduling est un BooleanOptionalAction,
+  #    vllm/engine/arg_utils.py l. 378-380 et 1774 : « --no-async-scheduling » existe ; il s'allume seul avec le MTP,
+  #    vllm/config/vllm.py l. 1585-1644). Tient : le chevauchement entre étapes est fortement impliqué.
+  - {NOM: mps-async-non, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ASYNC: non}
+  # 2. sans connecteur de déchargement : ni --kv-offloading-size, ni --kv-offloading-backend, ni VLLM_USE_SIMPLE_KV_OFFLOAD
+  #    (servir.sh vérifie dans vllm.log qu'aucun connecteur n'est créé : atelier/services/<…>/connecteur.json).
+  - {NOM: mps-hote0, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, HOTE_GIO_TOTAL: 0}
+  # 3. sans graphes CUDA (ni capture ni rejeu), la compilation gardée
+  - {NOM: mps-graphes-none, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ARGS_EN_PLUS: "--compilation-config '{\"cudagraph_mode\":\"NONE\"}'"}
+  # 4. tout en mode immédiat (ni compilation ni graphes), SEULEMENT si 3 a planté (sinon sautée d'office)
+  - {NOM: mps-eager, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ARGS_EN_PLUS: "--enforce-eager", si_plante: mps-graphes-none}
+  # 5. la profondeur spéculative : MTP 1
+  - {NOM: mps-mtp1, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 1}
+  # 6. une seule instance sous MPS (le second client est-il nécessaire ?) dans les conditions d'une instance de la
+  #    référence : la moitié du débit, la même part de carte (u 0,47 : 37,23 Gio) et le même hôte par instance (200 Gio)
+  - {NOM: mps1-mtp3, N_INSTANCES: 1, MPS: 1, POIDS: fp8, MTP_K: 3, U_INSTANCE: 0.47, HOTE_GIO_TOTAL: 200, depart: 232}
+  # 7. en dernier : les appels CUDA synchrones (l'erreur au vrai noyau fautif ; peut masquer une course, Sol)
+  - {NOM: mps-clb, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "CUDA_LAUNCH_BLOCKING=1"}
+  # 8. le témoin SANS MPS avec le contournement 1 (le coût du contournement sans MPS), seulement si 1 a tenu ; un autre
+  #    contournement gagnant : le pilote ajoute son témoin sans MPS (une grille d'une ligne, LISEZMOI)
+  - {NOM: t-async-non, N_INSTANCES: 2, MPS: 0, POIDS: fp8, MTP_K: 3, ASYNC: non, si_tient: mps-async-non}

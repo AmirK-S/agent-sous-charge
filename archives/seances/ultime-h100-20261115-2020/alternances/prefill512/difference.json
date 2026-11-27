@@ -1,0 +1,35 @@
+{
+  "n_paires": 2,
+  "portee": "une machine, exploratoire ; aucune variance entre machines",
+  "mesures": {
+    "tour_p95_s": {
+      "temoin_moyenne": 10.152999999999999,
+      "levier_moyenne": 6.371499999999999,
+      "differences": [
+        -3.9829999999999997,
+        -3.58
+      ],
+      "difference_moyenne": -3.7815,
+      "ecart_type_difference": 0.28496403281817834,
+      "ic95_difference": [
+        -6.3418002543039975,
+        -1.2211997456960026
+      ]
+    },
+    "ttft_p99_s": {
+      "temoin_moyenne": 2.5229999999999997,
+      "levier_moyenne": 1.301,
+      "differences": [
+        -1.5,
+        -0.944
+      ],
+      "difference_moyenne": -1.222,
+      "ecart_type_difference": 0.3931513703397205,
+      "ic95_difference": [
+        -4.754324916608001,
+        2.310324916608
+      ]
+    }
+  },
+  "retenir": false
+}

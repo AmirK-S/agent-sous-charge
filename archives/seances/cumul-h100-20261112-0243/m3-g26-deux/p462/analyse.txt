@@ -1,0 +1,9 @@
+Palier 0 : 462.0 clients/min prévus (28566.0 /h mesurés dans la fenêtre), chauffe 330.6 s, 4761 clients dans la fenêtre
+  tour p95 inf s sur 14100 tours (raccrochés 1986) : NON
+  premier token : 15895 dépassements de 2 s sur 29133 appels, 252 tolérés (p99 observé inf s) : NON
+  pannes 2032 / 4761 ({'finie': 2729, 'raccroche': 1986, 'erreur_agent': 46}) : NON
+  régime stable : NON tour_p95_s 14.626→inf, attente 31.251→256.53, kv 0.488→0.723, age_attente_s 1.985→15.386
+  carte saine : oui (ralentissements aucun, 58.0 °C au plus) ; orphelines : oui (excès consécutif max 2)
+  générateur : retard d'envoi p99 0.0286 s (max 0.4071) sur 62240 envois, CPU moyen 42.4 % : oui
+  Little : {'L_mesure': 1170.71, 'lambda_W': 1201.41, 'ecart': -0.026} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier REJETÉ

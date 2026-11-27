@@ -1,0 +1,6 @@
+Distillation du 31B dans le 26B — PASSE la règle (-1.4 points ≥ -3) sur le développement
+31B (même machine) : 345/360 ; 26B distillé : 340/360 {'S1': '58/60', 'S2': '60/60', 'S3': '58/60', 'W1': '55/60', 'W2': '51/60', 'W3': '58/60'} ; graves 0, pannes de format 1
+écart apparié : tout -1.4 pts ; tâches vues -2.1 ; tâches réservées 1.4 (18 tâches)
+témoin 26B d'origine : 315/360 ; gain de la distillation : 6.9 pts
+données : 2584 conversations gardées ({'action_grave': 21, 'echec': 68, 'gabarit_incoherent': 9, 'reponse_vide': 35, 'tache_reservee': 683}) ; entraînement : 314 pas, 174.9 min, perte de validation [0.4374, 0.0908, 0.0837]
+MTP : {"31b": {"brouillons": 389444.0, "proposes": 1168332.0, "acceptes": 931937.0, "acceptation": 0.7977, "tokens_par_pas": 3.393, "acceptation_par_position": {"0": 0.8931, "1": 0.7899, "2": 0.71}}, "26b_distille": {"brouillons": 48826.0, "proposes": 146478.0, "acceptes": 109910.0, "acceptation": 0.7504, "tokens_par_pas": 3.251, "acceptation_par_position": {"0": 0.846, "1": 0.7431, "2": 0.6619}}, "26b_base": {"brouillons": 36054.0, "proposes": 108162.0, "acceptes": 79240.0, "acceptation": 0.7326, "tokens_par_pas": 3.198, "acceptation_par_position": {"0": 0.8509, "1": 0.7311, "2": 0.6158}}}

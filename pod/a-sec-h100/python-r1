@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Le python de la machine pour R1, à sec (pod/r1-h100-a-sec.sh) : il répond aux seuls appels de pod/r1-h100.sh qui
+# demandent la carte, et passe tout le reste au vrai python :
+#   - hf_hub_download du tokenizer : un faux tokenizer.json (les chiffres 0 à 9) ;
+#   - outils/banc_des_pas.py mesurer : la VRAIE mesure d'E3 (mesurer, lire_prompts, saler) sur son moteur simulé
+#     (MoteurSimule, la carte jouet de la v14), avec les vrais prompts de l'enregistrement ;
+#   - kernel/cascade_prefixe/banc_cascade.py : un résultat simulé au bon format (torch et la carte absents du Mac).
+ICI="$(cd "$(dirname "$(readlink "$0" || echo "$0")")" && pwd)"
+DEPOT="$(cd "$ICI/../.." && pwd)"
+case "$*" in
+  *"import xxhash"*) exit 0 ;;   # dépendance simulée, comme vllm et hf
+  *hf_hub_download*tokenizer.json*)
+    f="${W:-/tmp}/faux-hf/tokenizer.json"; mkdir -p "$(dirname "$f")"
+    python3 -c "import json, sys; json.dump({'model': {'vocab': {str(i): 100 + i for i in range(10)}}}, open(sys.argv[1], 'w'))" "$f"
+    echo "$f"; exit 0 ;;
+esac
+case "${1:-}" in
+  *banc_des_pas.py)
+    [ "${2:-}" = mesurer ] || exec python3 "$@"
+    shift 2
+    exec python3 - "$DEPOT/outils" "$@" <<'PYEOF'
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import banc_des_pas as b
+args = [x for x in sys.argv[2:] if x != "--court"]
+a = dict(zip(args[::2], args[1::2]))
+vocab = json.load(open(a["--vocab"]))["model"]["vocab"]
+res = b.mesurer(b.MoteurSimule(), b.lire_prompts(a["--conversations"], n=24), b.chiffres(vocab=vocab), lots=(1, 4, 16), neufs=(128, 1024), reps=1)
+res["config"] = json.load(open(a["--config"]))
+res["simule"] = "répétition à sec : MoteurSimule d'E3"
+json.dump(res, open(a["--sortie"], "w"), indent=1)
+print(json.dumps(b.caler(res)))
+PYEOF
+    ;;
+  *banc_copie.py)
+    shift
+    exec python3 - "$@" <<'PYEOF'
+import json, sys
+a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+json.dump({"simule": True, "go_s": 54}, open(a["--sortie"], "w"))
+PYEOF
+    ;;
+  *banc_cascade.py)
+    shift
+    exec python3 - "$@" <<'PYEOF'
+import json, sys
+a = dict(zip(sys.argv[1::2], sys.argv[2::2]))
+res = [{"lot": r, "origine_ms": 0.1 * r, "cascade_ms": 0.06 * r + 0.02, "ecart_max": 0.004, "plan_blocs": 174, "simule": True}
+       for r in (1, 2, 4, 8, 16, 24, 32, 48, 64)]
+json.dump(res, open(a["--sortie"], "w"), indent=1)
+print("faux banc de la cascade (répétition à sec)")
+PYEOF
+    ;;
+esac
+exec python3 "$@"

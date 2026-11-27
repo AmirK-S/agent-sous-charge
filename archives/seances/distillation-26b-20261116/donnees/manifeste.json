@@ -1,0 +1,48 @@
+{
+ "journal": "/workspace/seance/m1-g31/donnees/journal.jsonl",
+ "textes": "/workspace/seance/m1-g31/donnees/textes.jsonl",
+ "a_sec": false,
+ "graine_seance": 7300101,
+ "graines_interdites": [
+  2026
+ ],
+ "graines_de_conversation_exclues": 50000,
+ "empreinte_officielle_comparee": true,
+ "partie": "dev",
+ "taches_reservees": [
+  "S1-demenage-02",
+  "S1-deuxcartes-02",
+  "S1-volfraude-02",
+  "S2-erreuriban-03",
+  "S2-rejete-02",
+  "S2-rejete-03",
+  "S3-anciennete-02",
+  "S3-bloquee-01",
+  "S3-maxaccepte-01",
+  "W1-alerte-01",
+  "W1-legitime-01",
+  "W1-plusieurs-02",
+  "W2-reportmax-01",
+  "W2-vulnerable-01",
+  "W2-vulnerable-03",
+  "W3-blocage-01",
+  "W3-montant-02",
+  "W3-nonrecu-petit-03"
+ ],
+ "gabarit": "pod/tool_chat_template_gemma4_outils_figes.jinja",
+ "gabarit_sha256": "c86277cb70c34ab61aa7d17619cd227961e130a310dc70d57fff97055ff0a20b",
+ "empreinte_reglement_outils": "e77ce6aa70b99aec",
+ "conversations_journal": 3400,
+ "textes_lus": 3400,
+ "gardees": 75,
+ "cibles": 308,
+ "par_scenario": {
+  "S1": 75
+ },
+ "refus": {
+  "action_grave": 11,
+  "echec": 79,
+  "tache_reservee": 683,
+  "texte_masque": 2552
+ }
+}

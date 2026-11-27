@@ -1,0 +1,11 @@
+# Relance du 22/11, phase 5 : la VITESSE du LFM2 ENTRAÎNÉ SANS SPÉCULATION seulement (choisie par SFT_SANS_SUFFIX=1 dans
+# pod/atelier/sft-lfm2.sh ; page : pod/page-depense-sft-lfm2.md § 0). Pourquoi : à la location 1, suffix k = 4 coupe
+# l'ordonnancement asynchrone de vLLM 0.32 (carte à 55 % contre 99 %, pas de 22 à 60 ms ; mesures/phase2-sft-lfm2-22-11.md).
+# Le même service que la configuration sans suffix de sft-lfm2-vitesse.yaml (inchangée) : 963/min, puis UN palier au-dessus
+# (1 107) si 963 tient ; un ambigu rejoué une fois ; rien d'autre.
+nom: sft-lfm2-vitesse-brut
+mode: moteur
+attendre_prerequis: true
+configs:
+  - {NOM: s5-lfm2-sft-x3, MODELE: lfm2-8b-a1b-sft, N_INSTANCES: 3, MPS: 1, POIDS: bf16, MTP_K: 0, RETENTION: 0, HOTE_GIO_TOTAL: 0,
+     MNS: 96, GRAPHES_MAX: 512, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0", depart: 963, decisif: true, palier_dessus: true, essai_min: 19}

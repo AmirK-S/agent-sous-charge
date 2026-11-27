@@ -1,0 +1,9 @@
+Palier 0 : 499.0 clients/min prévus (28919.8 /h mesurés dans la fenêtre), chauffe 220.0 s, 1205 clients dans la fenêtre
+  tour p95 6.514 s sur 4147 tours (raccrochés 0) : oui
+  premier token : 48 dépassements de 2 s sur 7839 appels, 58 tolérés (p99 observé 1.725 s) : oui
+  pannes 0 / 1205 ({'finie': 1205}) : oui
+  régime stable : oui tour_p95_s 6.258→6.322, attente 3.467→4.293, kv 0.495→0.536, age_attente_s 0.385→0.365
+  carte saine : oui (ralentissements aucun, 48.0 °C au plus) ; orphelines : oui (excès consécutif max 1)
+  générateur : retard d'envoi p99 0.0022 s (max 0.105) sur 33121 envois, CPU moyen 48.9 % : oui
+  Little : {'L_mesure': 1136.18, 'lambda_W': 1135.19, 'ecart': 0.001} ; cache au-delà du préfixe partagé sur le premier appel : 0.0
+  → palier VALIDÉ

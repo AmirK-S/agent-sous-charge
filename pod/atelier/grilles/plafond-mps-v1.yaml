@@ -1,0 +1,12 @@
+# La grille de la séance plafond-mps (19/11/2026, oui d'Amir « excellent oui » à « une séance d'environ 5 $ pour le
+# plafond exact et la stabilité, avec l'ancien runner sous MPS ; on part de 615, on monte à 707 puis 814, et on tient une
+# heure au meilleur palier »). mps-runner (mesures/mps-runner-19-11.md) : 615/min tenu avec une marge large, 707 coupé par
+# l'échéance. Départ à 707 (la marge le justifie) ; recherche ×1,15 puis bissection à 3 %, 4 essais au plus. L'endurance au
+# meilleur palier est ajoutée en séance par l'orchestrateur (grille d'une ligne), le débit dépendant du plafond trouvé.
+# Sans condition (leçon de mps-runner : « si_tient » sautait sur « interrompu »). Lancer avec X30_ABAB_MAX=0.
+nom: plafond-mps-v1
+mode: moteur
+depart: 707
+configs:
+  - {NOM: mps-v1-plafond, N_INSTANCES: 2, MPS: 1, POIDS: fp8, MTP_K: 3, ENV_EN_PLUS: "VLLM_USE_V2_MODEL_RUNNER=0",
+     mode: moteur, depart: 707, max_essais: 4}

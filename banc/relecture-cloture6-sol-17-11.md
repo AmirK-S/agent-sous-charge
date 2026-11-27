@@ -1,0 +1,5 @@
+# Sixième relecture de la séance de clôture (commit 75444fc) par Sol (gpt-6.1-sol, lecture seule), 17/11/2026
+
+NON
+
+- **P0 — `pod/recuperer-cloture.sh:72`** — La récupération contourne encore entièrement le plafond : téléchargement par `ssh … cat`, sans `rsync --bwlimit`, sans `timeout -k`, sans réservation préalable ni débit du compteur cumulé. **Scénario :** après saturation des copies normales, une archive volumineuse est récupérée ; une interruption puis une relance retransfèrent ses octets sans aucune comptabilisation. Le trafic peut dépasser les 30 Go provisionnés et compromettre la borne de 6 $. `reste()` n’est pas consulté pendant ce transfert. **Correction :** appliquer à la récupération le même budget persistant que pour la séance ; réserver et débiter intégralement B × T avant chaque tentative, imposer `rsync --bwlimit=B` et `timeout -k`, plafonner T au temps de récupération restant. Si la réservation ne tient pas, conserver l’archive sur l’instance arrêtée, sans déposer de preuve.

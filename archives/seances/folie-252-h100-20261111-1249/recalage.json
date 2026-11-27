@@ -1,0 +1,70 @@
+{
+ "configurations": {
+  "moteur": {
+   "rejouee": false
+  },
+  "mtp": {
+   "rejouee": false
+  },
+  "finale": {
+   "rejouee": false
+  },
+  "cumul": {
+   "rejouee": false
+  }
+ },
+ "classement": null,
+ "sans_reference": {
+  "g26-place": {
+   "paliers": [
+    {
+     "debit_par_min": 190.0,
+     "valide": true,
+     "tour_p95_s": 2.634,
+     "premier_token_p99_s": 0.483,
+     "recalcules_par_appel": 172.9,
+     "conditions_ratees": []
+    },
+    {
+     "debit_par_min": 266.0,
+     "valide": true,
+     "tour_p95_s": 3.551,
+     "premier_token_p99_s": 0.696,
+     "recalcules_par_appel": 209.8,
+     "conditions_ratees": []
+    },
+    {
+     "debit_par_min": 372.0,
+     "valide": false,
+     "tour_p95_s": 18.053,
+     "premier_token_p99_s": 5.255,
+     "recalcules_par_appel": 318.5,
+     "conditions_ratees": [
+      "tour_p95",
+      "premier_token_p99",
+      "regime_stable",
+      "file_lot"
+     ]
+    }
+   ],
+   "limite": 17779.136,
+   "methode": "linéaire, depuis le plus haut palier validé, premier token p99",
+   "acceptation": 0.7126,
+   "gain_sur_la_finale_rejouee": null,
+   "gain_sur_la_finale_robots": 1.6465
+  }
+ },
+ "tenu": false,
+ "complet": false,
+ "criteres": {
+  "ecart_limite_max": 0.03,
+  "classement": [
+   "moteur",
+   "mtp",
+   "finale",
+   "cumul"
+  ],
+  "acceptation_points": 0.01,
+  "recalcules_ecart_max": 0.05
+ }
+}

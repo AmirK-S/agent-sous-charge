@@ -1,0 +1,54 @@
+{
+ "journal": "/workspace/seance/atelier/campagne-v10/calme-cible/journal.jsonl",
+ "conversations": 90,
+ "palier_zero": {
+  "tour_p95_s": 3.322,
+  "tours": 271,
+  "tenu": true,
+  "premier_token_p50_s": 0.099,
+  "appels_par_tour": {
+   "1": 91,
+   "2": 179,
+   "3": 1
+  }
+ },
+ "reussite": {
+  "total": "90/90",
+  "taux": 1.0,
+  "par_scenario": {
+   "S1": "90/90"
+  },
+  "plancher_70_tenu": true
+ },
+ "pass_4": {
+  "k": 4,
+  "taches": 1,
+  "pass_k": 1.0,
+  "reussite_moyenne": 1.0
+ },
+ "graves_par_scenario": {
+  "S1": 0
+ },
+ "pannes": {
+  "finie": 90
+ },
+ "graves": 0,
+ "robots_ia": {
+  "conversations": 90,
+  "cout_total_usd": 0.031436,
+  "cout_par_conversation_usd": 0.000349,
+  "fournisseurs_servis": [
+   "Amazon Bedrock",
+   "Azure",
+   "OpenAI"
+  ]
+ },
+ "tokens": {
+  "entree_moy": 6563.0,
+  "cache_moy": 6447.8,
+  "generes_moy": 50.7
+ },
+ "generateur": {
+  "retard_envoi_p99_s": 0.0001
+ }
+}

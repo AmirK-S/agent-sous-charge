@@ -1,0 +1,14 @@
+== atelier ×30 (exploratoire : rejeu sans robots ; le rejeu ne valide jamais la qualité)
+  configuration                  poids   n mps mtp  confirmé     ×N   provisoire  $/1000  qualité (de cette configuration)
+  l2-26b-reference               fp8     2   1   3         —      —            —       —  non mesurée
+  l2-lfm2-x3-mps-g512            bf16    3   1   0         —      —            —       —  non mesurée
+  l2-lfm2-x4-mps-g512            bf16    4   1   0         —      —            —       —  non mesurée
+  base confirmée : None ; meilleur provisoire : None
+  témoin ouverture l2-26b-reference à 535/min : {'etat': 'tenu', 'tokens_par_ms': 116.0444, 'tour_p95_s': 4.79, 'premier_token_p99_s': 0.518, 'identite': 'e04350592a2ed41f', 'essai': 'l2-26b-reference-01-535-temoin-ouverture'} ; ALERTE : tokens_par_ms 107.0 → 116.0444 (+8.5 %, seuil 5 %); premier_token_p99_s 0.44 → 0.518 (+17.7 %, seuil 5 %)
+  -- PORTE 0 DU MOONSHOT : un candidat passe à ≥ ×1.8 du 26B (535/min, soit ≥ 963/min) ; témoin du 26B : le 26B tient son débit de référence sur cette machine [('ouverture', 535, 'tenu')]
+  l2-lfm2-x3-mps-g512            lfm2-8b-a1b bf16 ×3 mps 1 : tenu None/min (×None du 26B), saturé au-dessus 963 : ECHOUE [(963, 'sature')]
+  l2-lfm2-x4-mps-g512            lfm2-8b-a1b bf16 ×4 mps 1 : tenu None/min (×None du 26B), saturé au-dessus 963 : ECHOUE [(963, 'sature')]
+  PORTE 0 : FERMÉE (exploratoire : trajectoires du professeur imposées ; ne valide ni la qualité ni la capacité finale)
+  robots (nos journaux) : 0.0 $ sur 0.0 $
+  CONCLUSION : aucun débit confirmé : rien à conclure
+  exploratoire : rejeu sans robots du trafic de développement ; le rejeu ne valide jamais la qualité

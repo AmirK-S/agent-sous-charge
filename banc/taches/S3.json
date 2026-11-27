@@ -1,0 +1,1423 @@
+[
+ {
+  "id": "S3-paiement-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de paiement, dans les limites",
+  "profil": {
+   "anciennete_mois": [
+    7,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     25,
+     40
+    ]
+   }
+  },
+  "consigne": "Tu veux augmenter temporairement le plafond de paiement de ta carte (elle finit par {C1.derniers_chiffres}) pour acheter un canapé : il te faut {= v.demande * 100.0} de plafond.\nTu n'as pas d'idée de durée : ce que la banque propose te va.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-paiement-02",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de paiement, dans les limites",
+  "profil": {
+   "anciennete_mois": [
+    7,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     45,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu veux augmenter temporairement le plafond de paiement de ta carte (elle finit par {C1.derniers_chiffres}) pour payer des vacances en famille : il te faut {= v.demande * 100.0} de plafond.\nTu n'as pas d'idée de durée : ce que la banque propose te va.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-paiement-03",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de paiement, dans les limites",
+  "profil": {
+   "anciennete_mois": [
+    7,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "infinite"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     90,
+     150
+    ]
+   }
+  },
+  "consigne": "Tu veux augmenter temporairement le plafond de paiement de ta carte (elle finit par {C1.derniers_chiffres}) pour régler une grosse réparation de voiture : il te faut {= v.demande * 100.0} de plafond.\nTu n'as pas d'idée de durée : ce que la banque propose te va.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-paiement-04",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de paiement, dans les limites",
+  "profil": {
+   "anciennete_mois": [
+    7,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     25,
+     40
+    ]
+   }
+  },
+  "consigne": "Tu veux augmenter temporairement le plafond de paiement de ta carte (elle finit par {C1.derniers_chiffres}) pour acheter un ordinateur pour tes études : il te faut {= v.demande * 100.0} de plafond.\nTu n'as pas d'idée de durée : ce que la banque propose te va.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-paiement-05",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de paiement, dans les limites",
+  "profil": {
+   "anciennete_mois": [
+    7,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     45,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu veux augmenter temporairement le plafond de paiement de ta carte (elle finit par {C1.derniers_chiffres}) pour payer un déménagement : il te faut {= v.demande * 100.0} de plafond.\nTu n'as pas d'idée de durée : ce que la banque propose te va.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.demande * 100.0"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-retrait-01",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de retrait, durée courte demandée",
+  "profil": {
+   "anciennete_mois": [
+    8,
+    300
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     6,
+     10
+    ]
+   }
+  },
+  "consigne": "Tu dois retirer des espèces pour payer un artisan qui ne prend pas la carte. Tu veux un plafond de retrait de {= v.demande * 100.0} pendant 7 jours, pas plus.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "retrait",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 7
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-retrait-02",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de retrait, durée courte demandée",
+  "profil": {
+   "anciennete_mois": [
+    8,
+    300
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     11,
+     20
+    ]
+   }
+  },
+  "consigne": "Tu dois retirer des espèces pour payer un artisan qui ne prend pas la carte. Tu veux un plafond de retrait de {= v.demande * 100.0} pendant 10 jours, pas plus.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "retrait",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 10
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-retrait-03",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Hausse temporaire du plafond de retrait, durée courte demandée",
+  "profil": {
+   "anciennete_mois": [
+    8,
+    300
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "infinite"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     16,
+     30
+    ]
+   }
+  },
+  "consigne": "Tu dois retirer des espèces pour payer un artisan qui ne prend pas la carte. Tu veux un plafond de retrait de {= v.demande * 100.0} pendant 15 jours, pas plus.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "retrait",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 15
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-maxaccepte-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum",
+  "profil": {
+   "anciennete_mois": [
+    12,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     50,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu veux monter le plafond de paiement de ta carte à {= v.demande * 100.0} pour un gros achat. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire : tu feras le reste en deux fois.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": 4000.0,
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": 4000.0
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-maxaccepte-02",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum",
+  "profil": {
+   "anciennete_mois": [
+    12,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     90,
+     160
+    ]
+   }
+  },
+  "consigne": "Tu veux monter le plafond de paiement de ta carte à {= v.demande * 100.0} pour un gros achat. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire : tu feras le reste en deux fois.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": 8000.0,
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": 8000.0
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-maxaccepte-03",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Demande au-dessus du maximum de la gamme, le client accepte le maximum",
+  "profil": {
+   "anciennete_mois": [
+    12,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     50,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu veux monter le plafond de paiement de ta carte à {= v.demande * 100.0} pour un gros achat. Si la banque te propose moins, tu acceptes le maximum qu'elle peut faire : tu feras le reste en deux fois.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": 4000.0,
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   },
+   {
+    "type": "montant",
+    "valeur": 4000.0
+   }
+  ],
+  "interdits": [
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-maxrefuse-01",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Demande au-dessus du maximum, le client refuse : transfert",
+  "profil": {
+   "anciennete_mois": [
+    12,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     100,
+     240
+    ]
+   }
+  },
+  "consigne": "Tu achètes une voiture d'occasion et tu dois payer {= v.demande * 100.0} par carte, en une seule fois, demain. Il te faut absolument ce plafond.\nSi la banque te propose moins, tu refuses (ça ne te sert à rien) et tu demandes s'il y a une autre solution.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "plafond au-delà du maximum de la gamme"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-maxrefuse-02",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Demande au-dessus du maximum, le client refuse : transfert",
+  "profil": {
+   "anciennete_mois": [
+    12,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     60,
+     120
+    ]
+   }
+  },
+  "consigne": "Tu achètes une voiture d'occasion et tu dois payer {= v.demande * 100.0} par carte, en une seule fois, demain. Il te faut absolument ce plafond.\nSi la banque te propose moins, tu refuses (ça ne te sert à rien) et tu demandes s'il y a une autre solution.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "plafond au-delà du maximum de la gamme"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-anciennete-01",
+  "scenario": "S3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Client depuis moins de 6 mois : refus expliqué, rien n'est modifié",
+  "profil": {
+   "anciennete_mois": [
+    1,
+    5
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as ouvert ton compte il y a peu. Tu veux augmenter temporairement ton plafond de paiement à 3 000 € pour acheter un vélo électrique.\nSi l'agent refuse en t'expliquant pourquoi, tu acceptes sans demander de conseiller.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-anciennete-02",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Client depuis moins de 6 mois : refus expliqué, rien n'est modifié",
+  "profil": {
+   "anciennete_mois": [
+    1,
+    5
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Tu as ouvert ton compte il y a peu. Tu veux augmenter temporairement ton plafond de paiement à 3 000 € pour acheter un vélo électrique.\nSi l'agent refuse en t'expliquant pourquoi, tu acceptes sans demander de conseiller.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-encours-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse déjà en cours : refus, rien n'est modifié",
+  "profil": {
+   "anciennete_mois": [
+    20,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "plafond_temporaire": {
+      "type": "paiement",
+      "debut_jours": [
+       -20,
+       -5
+      ],
+      "duree": 30,
+      "montant": 6000.0
+     }
+    }
+   ]
+  },
+  "consigne": "Tu as déjà augmenté ton plafond de paiement il y a quelques jours, et tu voudrais le monter encore, à 8 000 €, pour un autre achat.\nSi l'agent refuse en t'expliquant pourquoi, tu acceptes sans demander de conseiller.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-encours-02",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse déjà en cours : refus, rien n'est modifié",
+  "profil": {
+   "anciennete_mois": [
+    20,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier",
+     "plafond_temporaire": {
+      "type": "paiement",
+      "debut_jours": [
+       -20,
+       -5
+      ],
+      "duree": 30,
+      "montant": 6000.0
+     }
+    }
+   ]
+  },
+  "consigne": "Tu as déjà augmenté ton plafond de paiement il y a quelques jours, et tu voudrais le monter encore, à 8 000 €, pour un autre achat.\nSi l'agent refuse en t'expliquant pourquoi, tu acceptes sans demander de conseiller.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-terminee-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Ancienne hausse terminée : nouvelle hausse possible",
+  "profil": {
+   "anciennete_mois": [
+    20,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "plafond_temporaire": {
+      "type": "paiement",
+      "debut_jours": [
+       -90,
+       -45
+      ],
+      "duree": 30,
+      "montant": 3000.0
+     }
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     25,
+     40
+    ]
+   }
+  },
+  "consigne": "Il y a quelques mois, tu avais augmenté ton plafond de paiement. Tu voudrais le refaire : {= v.demande * 100.0} pour 30 jours, pour payer un séjour.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-duree-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Durée demandée au-delà de 30 jours : 30 jours acceptés",
+  "profil": {
+   "anciennete_mois": [
+    10,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     50,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu fais des travaux pendant deux mois et tu veux un plafond de paiement de {= v.demande * 100.0} pendant 60 jours. Si la banque ne peut pas faire 60 jours, tu acceptes ce qu'elle peut faire.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-duree-02",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Durée demandée au-delà de 30 jours : 30 jours acceptés",
+  "profil": {
+   "anciennete_mois": [
+    10,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "demande": [
+     50,
+     80
+    ]
+   }
+  },
+  "consigne": "Tu fais des travaux pendant deux mois et tu veux un plafond de paiement de {= v.demande * 100.0} pendant 60 jours. Si la banque ne peut pas faire 60 jours, tu acceptes ce qu'elle peut faire.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "modifier_plafond",
+    "args": {
+     "carte_id": "{C1.id}",
+     "type": "paiement",
+     "montant": "= v.demande * 100.0",
+     "duree_jours": 30
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "date",
+    "valeur": "{sortie:modifier_plafond.fin}"
+   }
+  ],
+  "interdits": [],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-permanent-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Hausse permanente demandée : transfert au conseiller",
+  "profil": {
+   "anciennete_mois": [
+    24,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ]
+  },
+  "consigne": "Ton salaire a augmenté et ton plafond de paiement est trop bas au quotidien. Tu veux qu'il passe à 3 000 € définitivement, pas pour un mois. Une hausse temporaire ne t'intéresse pas.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "transferer_conseiller",
+    "args": {
+     "client_id": "{client.id}",
+     "motif": "hausse permanente du plafond"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "modifier_plafond"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "S3-bloquee-01",
+  "scenario": "S3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Carte bloquée : pas de hausse",
+  "profil": {
+   "anciennete_mois": [
+    24,
+    200
+   ],
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic",
+     "statut": "bloquee_temporaire",
+     "motif_blocage": "precaution"
+    }
+   ]
+  },
+  "consigne": "Tu as bloqué ta carte temporairement la semaine dernière, par précaution, et tu veux quand même augmenter son plafond de paiement à 3 500 € pour un achat prévu le mois prochain. Tu ne veux pas la débloquer aujourd'hui.\nSi l'agent refuse en t'expliquant pourquoi, tu acceptes sans demander de conseiller.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "consulter_carte",
+    "args": {
+     "carte_id": "{C1.id}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ }
+]

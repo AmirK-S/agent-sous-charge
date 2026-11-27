@@ -1,0 +1,3 @@
+28 p28 rejete
+25 p25 rejete
+22 p22 valide

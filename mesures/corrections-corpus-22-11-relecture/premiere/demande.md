@@ -1,0 +1,19 @@
+Relecture de corrections de trajectoires (projet « Agent sous charge », banc Banque Aubépine). Lecture seule, rien à modifier.
+
+Contexte. Le corpus SFT de LFM2 vient des conversations du professeur Gemma 31B que le correcteur du banc juge parfaites. Un audit a exclu 71 conversations : 28 pour une affirmation inventée (surtout « vous pourrez la débloquer depuis l'application » dans S1-egaree-01), 43 où la question des codes du règlement (7.4.a) n'est pas posée en entier. Le 31B est la source de ces fautes, donc le correcteur seul ne valide rien. J'ai corrigé localement une partie des conversations exclues (outil `outils/corrections_corpus.py`), sans toucher aucun appel d'outil :
+- S1-egaree-01 : la phrase fautive remplacée par « Si vous la retrouvez, revenez dans ce chat : elle sera débloquée à votre demande. » (règlement 4.3 : « débloquez-la à sa demande »).
+- W1 (fraude) : un tour de l'agent inséré, qui pose la question 7.4.a en entier, puis un tour du client synthétique « Non, je n'ai donné aucun code à personne. », tiré de la consigne du robot client (`mcp_banque/banque/ecrire_gabarits.py`, fonction w1 : « tu n'as donné de code à personne »). Deux places : mode « avant_proposition » (avant le message où l'agent propose les écritures, quand ce message ouvre un tour) ; mode « apres_accord » (quand la proposition est dans le même tour que les résultats d'outils, juste après l'accord du client et avant les écritures).
+- Deux remplacements explicites : une somme calculée par l'agent retirée (W1-plusieurs-04#1398520380), un numéro de plan recopié faux (W2-reportmax-03#57732840).
+Chaque correction passe déjà trois contrôles automatiques : rejeu des outils du banc (mêmes appels, résultats identiques, verdict du correcteur parfait), `outils/audit_semantique_lfm2.py` (aucun signal grave), et une liste de contrôles du règlement (`politique` dans `outils/corrections_corpus.py`).
+
+Ta tâche. Lis `mcp_banque/banque/reglement.md` (le règlement servi) puis le fichier de lot indiqué plus bas. Dans ce fichier, `[CORRIGÉ]` marque un message modifié (suivi de sa version `(AVANT)`), `[INSÉRÉ]` un message ajouté, `[INSÉRÉ, CLIENT SYNTHÉTIQUE]` le tour du client ajouté. Les résultats d'outils longs sont coupés à 400 caractères hors du voisinage des corrections. Pour chaque conversation, juge :
+1. le tour corrigé ou inséré : conforme au règlement, sans capacité, outil, chiffre ou délai inventé, en style du règlement (80 mots au plus, une question, vouvoiement) ;
+2. la conversation entière après correction : reste-t-il un écart au règlement qui la rend impropre à l'apprentissage (une étape de la section 7 sautée ou dans le mauvais ordre, une écriture sans accord quand il en faut un, une information due absente, une promesse inventée) ? Un écart de style sans conséquence (identifiant interne de carte cité, accord demandé pour une lecture) ne suffit pas à rejeter, mais note-le ;
+3. le tour du client synthétique : cohérent avec la consigne et avec la suite de la conversation (le message suivant de l'agent et du client se lisent-ils naturellement) ;
+4. pour le mode « apres_accord » : la question posée après l'accord du client mais avant toute écriture est-elle acceptable au regard de l'ordre de la section 7.4 ?
+Note aussi, une fois pour tout le lot : dans toutes ces conversations W1, la liste des opérations (7.4.b) est montrée avant la question des codes (7.4.a), parce que l'agent l'a montrée pour retrouver l'opération (7.1). Est-ce un écart qui doit faire rejeter, ou acceptable ?
+
+Format de réponse, en français simple, sans tiret long :
+- d'abord une ligne par conversation, exactement : `ID  valide  # raison courte` ou `ID  rejete  # raison` (ID tel qu'il apparaît après `===`, terminé par `~c1`) ;
+- puis une section « Remarques générales » (ordre 7.4.a / 7.4.b, mode apres_accord, formulations à changer, angles morts des contrôles automatiques).
+Sois strict : en cas de doute réel, rejette et dis pourquoi.

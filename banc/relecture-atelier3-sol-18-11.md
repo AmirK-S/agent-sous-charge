@@ -1,0 +1,7 @@
+# Troisième relecture de l'atelier ×30 (commit bc8d5b3) par Sol (gpt-6.1-sol, lecture seule), 18/11/2026
+
+NON
+
+- **P0 — `charge/pod/fin_machine.sh:103`, `pod/louer_vast.py:296` — arrêt abandonné avant confirmation réelle.** `fin_machine.sh` quitte dès que l’API répond « success ». La garde considère `intended_status=stopped` comme un arrêt effectif, même avec `actual_status=running` (reproduit en mémoire). Si l’arrêt demandé reste bloqué, les deux protections cessent leurs tentatives et la carte peut facturer au-delà de 20 $. **Correction :** réessayer jusqu’à confirmation de l’état réellement arrêté ou de l’absence de l’instance ; une intention d’arrêt ou un accusé de réception ne doit terminer aucun des deux mécanismes.
+
+- **P0 — `charge/x30.py:790`, `charge/x30.py:743`, `pod/atelier/balayer.py:360` — qualité et confirmation restent raccordées par nom et empreinte partielle.** Après synchronisation du code et redémarrage, une même configuration peut avoir des essais sous deux commits. `qualites_par_config` conserve le premier rapport disponible ; la confirmation ne porte ni modèle ni commit. Reproduction en mémoire : qualité tenue sous `c1`, débit confirmé à 700/min sous `c2`, sans qualité pour `c2` ⇒ « ×30 atteignable ». **Correction :** enregistrer l’identité complète du service dans chaque confirmation, avec les passages qui la justifient, puis sélectionner exclusivement la qualité correspondant à cette même identité ; ne jamais réutiliser le premier rapport trouvé par nom.

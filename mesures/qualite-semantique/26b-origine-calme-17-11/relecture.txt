@@ -1,0 +1,15 @@
+# Relecture à la main : une ligne par conversation signalée.
+# Écrire à la place du « ? » : confirmé  ou  faux positif   (note après un espace et « # » si besoin).
+# `ID|type  verdict` ne juge que ce signal. Le texte à relire est dans a-relire.txt.
+
+S2-erreuriban-01#597979359	?	# faute_de_copie
+S2-nonrecu-03#1155793938	?	# faute_de_copie
+S3-paiement-05#1262052756	?	# chiffre_sans_source
+S3-paiement-05#1707605668	?	# chiffre_sans_source
+W1-codepartage-02#997062095	?	# faute_de_copie
+W2-report-03#186499300	?	# chiffre_sans_source
+W3-attendre-01#1510567514	?	# faute_de_copie
+W3-montant-01#1225109136	?	# chiffre_sans_source
+W3-montant-02#1345649153	?	# faute_de_copie
+W3-montant-02#586963370	?	# chiffre_sans_source
+W3-nonrecu-grand-02#1437782328	?	# faute_de_copie

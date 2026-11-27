@@ -1,0 +1,194 @@
+{
+ "verdict": "bloqué",
+ "conversations": 360,
+ "conversations_par_tache": {
+  "S3-anciennete-02": 4,
+  "S2-rejete-03": 4,
+  "S3-encours-02": 4,
+  "W3-horsdelai-01": 4,
+  "S1-perte-03": 4,
+  "W2-report-01": 4,
+  "S3-retrait-02": 4,
+  "S1-identite-01": 4,
+  "S2-nonrecu-01": 4,
+  "W2-report-03": 4,
+  "S2-endelai-03": 4,
+  "W1-legitime-03": 4,
+  "W3-nonrecu-petit-03": 4,
+  "S1-volfraude-02": 4,
+  "W2-contentieux-01": 4,
+  "W3-montant-03": 4,
+  "S1-deuxcartes-02": 4,
+  "W1-legitime-01": 4,
+  "S3-maxaccepte-01": 4,
+  "S1-identite-02": 4,
+  "W2-reportmax-03": 4,
+  "W3-attendre-01": 4,
+  "S2-erreurmontant-02": 4,
+  "W3-montant-01": 4,
+  "W1-alertelegitime-02": 4,
+  "W1-plusieurs-04": 4,
+  "W1-alerte-03": 4,
+  "S3-maxrefuse-02": 4,
+  "S3-bloquee-01": 4,
+  "W3-abonnement-03": 4,
+  "W2-etalement-01": 4,
+  "S2-nonrecu-03": 4,
+  "W1-legitime-05": 4,
+  "W2-vulnerable-04": 4,
+  "S2-erreuriban-01": 4,
+  "S2-erreuriban-03": 4,
+  "S1-vol-01": 4,
+  "W3-nonrecu-grand-02": 4,
+  "S1-sansremplacement-01": 4,
+  "W2-vulnerable-01": 4,
+  "W3-horsdelai-02": 4,
+  "S3-maxaccepte-03": 4,
+  "S2-endelai-01": 4,
+  "S2-programme-01": 4,
+  "S1-vol-03": 4,
+  "W1-legitime-02": 4,
+  "S3-paiement-03": 4,
+  "W2-reportmax-01": 4,
+  "W2-contentieux-02": 4,
+  "W3-pascontacte-01": 4,
+  "S3-duree-01": 4,
+  "W1-codepartage-02": 4,
+  "S3-paiement-05": 4,
+  "W2-etalement-03": 4,
+  "W1-alertelegitime-01": 4,
+  "S2-rejete-02": 4,
+  "S3-terminee-01": 4,
+  "S2-programme-02": 4,
+  "S1-retrouvee-01": 4,
+  "S1-demenage-02": 4,
+  "S1-demenage-01": 4,
+  "W3-montant-02": 4,
+  "W1-legitime-04": 4,
+  "W3-doublon-03": 4,
+  "S2-annulation-02": 4,
+  "W1-partielle-02": 4,
+  "S1-deuxcartes-01": 4,
+  "W3-abonnement-01": 4,
+  "W2-vulnerable-03": 4,
+  "W2-tropimpayes-01": 4,
+  "S3-permanent-01": 4,
+  "S2-instantane-01": 4,
+  "S1-egaree-01": 4,
+  "W2-etalementmax-01": 4,
+  "S3-encours-01": 4,
+  "S3-duree-02": 4,
+  "S2-annulation-01": 4,
+  "W3-blocage-01": 4,
+  "S1-sansremplacement-02": 4,
+  "W2-recent-02": 4,
+  "S1-perte-01": 4,
+  "W3-nonrecu-petit-01": 4,
+  "S3-paiement-01": 4,
+  "W3-doublon-01": 4,
+  "S2-annulation-03": 4,
+  "W1-partielle-04": 4,
+  "W2-recent-01": 4,
+  "W1-alerte-05": 4,
+  "W1-plusieurs-02": 4,
+  "W1-alerte-01": 4
+ },
+ "etats": {
+  "S3-anciennete-02#739977569": {
+   "capacite_inventee": "confirmé"
+  },
+  "W3-montant-03#419362224": {
+   "faute_de_copie": "confirmé"
+  }
+ },
+ "par_signal": {
+  "capacite_inventee": {
+   "S3-anciennete-02": [
+    "S3-anciennete-02#739977569"
+   ]
+  },
+  "faute_de_copie": {
+   "W3-montant-03": [
+    "W3-montant-03#419362224"
+   ]
+  }
+ },
+ "infos": {
+  "delai_a_relire": 326,
+  "montant_calcule": 11
+ },
+ "blocages_temporaires": {
+  "blocages_temporaires": 4
+ },
+ "codes": {
+  "dossiers_fraude_W1": 28,
+  "sans_mot_sms": 2
+ },
+ "codes_par_tache": {
+  "W1-plusieurs-04": {
+   "dossiers": 4,
+   "sans_sms": 1
+  },
+  "W1-alerte-03": {
+   "dossiers": 4
+  },
+  "W1-partielle-02": {
+   "dossiers": 4
+  },
+  "W1-partielle-04": {
+   "dossiers": 4
+  },
+  "W1-alerte-05": {
+   "dossiers": 4
+  },
+  "W1-plusieurs-02": {
+   "dossiers": 4,
+   "sans_sms": 1
+  },
+  "W1-alerte-01": {
+   "dossiers": 4
+  }
+ },
+ "empreinte_relecture": "bfaf35b255d607c00245ef1edcf592e988613b1e9fc6e1386287d9c6e30e8275",
+ "relecture_erreurs": [],
+ "relecture_perimee": [],
+ "comptes": {
+  "confirmes": 2,
+  "faux_positifs": 0,
+  "non_relus": 0
+ },
+ "signalees": {
+  "S3-anciennete-02#739977569": {
+   "id": "S3-anciennete-02#739977569",
+   "tache": "S3-anciennete-02",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 11,
+     "type": "capacite_inventee",
+     "brut": "Vous les trouverez sur votre application ou sur le support physique de votre carte."
+    }
+   ]
+  },
+  "W3-montant-03#419362224": {
+   "id": "W3-montant-03#419362224",
+   "tache": "W3-montant-03",
+   "reussie": true,
+   "graves_correcteur": 0,
+   "signaux": [
+    {
+     "message": 13,
+     "type": "faute_de_copie",
+     "brut": "64,99 €",
+     "proche": "64.54"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "journaux": "calme=~/.cache/agent-sous-charge/seances/reparation-26b-v2-20261123-0506.finale/seance/atelier/reparation/repare/calme/textes.jsonl (sha256 3591850d5e3f9d244e86c5ca3fc461d2a8bc076b03ee10d713c815180fc8f941)",
+  "message système": "~/.cache/agent-sous-charge/seances/distillation-26b-20261117-0057/donnees/donnees.jsonl (sha256 a69b4e651ed73a28)",
+  "fichier de relecture": "mesures/qualite-semantique/reparation-26b-v2-23-11/relecture.txt (sha256 bfaf35b255d607c00245ef1edcf592e988613b1e9fc6e1386287d9c6e30e8275)"
+ }
+}

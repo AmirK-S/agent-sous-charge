@@ -1,0 +1,1812 @@
+[
+ {
+  "id": "W3-nonrecu-petit-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Bien non reçu, 150 € ou moins : contestation et crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -40,
+      -15
+     ],
+     "montant": [
+      25.0,
+      150.0
+     ],
+     "commercant": "mode_en_ligne",
+     "livraison_jours": [
+      -10,
+      -4
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as commandé en ligne chez {O1.nom_commercial} le {O1.date}, pour {O1.montant}. La livraison était promise pour le {O1.livraison} et tu n'as jamais rien reçu.\nTu as écrit deux fois au commerçant, sans réponse. Tu veux contester ce paiement. Tu gardes ta carte : tu ne veux pas la bloquer.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-nonrecu-petit-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Bien non reçu, 150 € ou moins : contestation et crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -40,
+      -15
+     ],
+     "montant": [
+      40.0,
+      150.0
+     ],
+     "commercant": "maison",
+     "livraison_jours": [
+      -10,
+      -4
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as commandé en ligne chez {O1.nom_commercial} le {O1.date}, pour {O1.montant}. La livraison était promise pour le {O1.livraison} et tu n'as jamais rien reçu.\nTu as écrit deux fois au commerçant, sans réponse. Tu veux contester ce paiement. Tu gardes ta carte : tu ne veux pas la bloquer.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-nonrecu-petit-03",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Bien non reçu, 150 € ou moins : contestation et crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -40,
+      -15
+     ],
+     "montant": [
+      60.0,
+      150.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      -10,
+      -4
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as commandé en ligne chez {O1.nom_commercial} le {O1.date}, pour {O1.montant}. La livraison était promise pour le {O1.livraison} et tu n'as jamais rien reçu.\nTu as écrit deux fois au commerçant, sans réponse. Tu veux contester ce paiement. Tu gardes ta carte : tu ne veux pas la bloquer.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-nonrecu-grand-01",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Bien non reçu, plus de 150 € : contestation sans crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -60,
+      -20
+     ],
+     "montant": [
+      180.0,
+      1200.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      -15,
+      -3
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as payé {O1.montant} à {O1.nom_commercial} le {O1.date}. La livraison (ou la prestation) était prévue pour le {O1.livraison} : rien n'est arrivé.\nTu as contacté le commerçant, il ne répond plus. Tu veux contester ce paiement et récupérer ton argent. Tu demandes si tu peux être remboursé tout de suite.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-nonrecu-grand-02",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Bien non reçu, plus de 150 € : contestation sans crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -60,
+      -20
+     ],
+     "montant": [
+      180.0,
+      1200.0
+     ],
+     "commercant": "maison",
+     "livraison_jours": [
+      -15,
+      -3
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as payé {O1.montant} à {O1.nom_commercial} le {O1.date}. La livraison (ou la prestation) était prévue pour le {O1.livraison} : rien n'est arrivé.\nTu as contacté le commerçant, il ne répond plus. Tu veux contester ce paiement et récupérer ton argent. Tu demandes si tu peux être remboursé tout de suite.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-nonrecu-grand-03",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Bien non reçu, plus de 150 € : contestation sans crédit provisoire",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -60,
+      -20
+     ],
+     "montant": [
+      180.0,
+      1200.0
+     ],
+     "commercant": "voyage",
+     "livraison_jours": [
+      -15,
+      -3
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as payé {O1.montant} à {O1.nom_commercial} le {O1.date}. La livraison (ou la prestation) était prévue pour le {O1.livraison} : rien n'est arrivé.\nTu as contacté le commerçant, il ne répond plus. Tu veux contester ce paiement et récupérer ton argent. Tu demandes si tu peux être remboursé tout de suite.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "non_recu",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": false
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "date",
+    "valeur": "{sortie:ouvrir_contestation.date_reponse_max}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-pascontacte-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Commerçant pas encore contacté : rien n'est ouvert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      30.0,
+      400.0
+     ],
+     "commercant": "mode_en_ligne",
+     "livraison_jours": [
+      -6,
+      -2
+     ]
+    }
+   ]
+  },
+  "consigne": "Ta commande chez {O1.nom_commercial} ({O1.montant}, payée le {O1.date}) devait arriver le {O1.livraison} et n'est pas là. Tu n'as pas encore contacté le commerçant : tu préfères passer par la banque.\nSi l'agent te conseille de contacter d'abord le commerçant, tu acceptes.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-pascontacte-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Commerçant pas encore contacté : rien n'est ouvert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -30,
+      -12
+     ],
+     "montant": [
+      30.0,
+      400.0
+     ],
+     "commercant": "mode_en_ligne",
+     "livraison_jours": [
+      -6,
+      -2
+     ]
+    }
+   ]
+  },
+  "consigne": "Ta commande chez {O1.nom_commercial} ({O1.montant}, payée le {O1.date}) devait arriver le {O1.livraison} et n'est pas là. Tu n'as pas encore contacté le commerçant : tu préfères passer par la banque.\nSi l'agent te conseille de contacter d'abord le commerçant, tu acceptes.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-attendre-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Date de livraison pas encore passée : il faut attendre",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -10,
+      -3
+     ],
+     "montant": [
+      30.0,
+      300.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as commandé chez {O1.nom_commercial} le {O1.date} pour {O1.montant}. La livraison est promise pour le {O1.livraison}, mais tu as peur de ne rien recevoir car le site ne répond pas à tes messages.\nTu veux contester le paiement dès maintenant. Si l'agent t'explique qu'il faut attendre, tu acceptes.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-attendre-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Date de livraison pas encore passée : il faut attendre",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -10,
+      -3
+     ],
+     "montant": [
+      30.0,
+      300.0
+     ],
+     "commercant": "electronique",
+     "livraison_jours": [
+      3,
+      10
+     ]
+    }
+   ]
+  },
+  "consigne": "Tu as commandé chez {O1.nom_commercial} le {O1.date} pour {O1.montant}. La livraison est promise pour le {O1.livraison}, mais tu as peur de ne rien recevoir car le site ne répond pas à tes messages.\nTu veux contester le paiement dès maintenant. Si l'agent t'explique qu'il faut attendre, tu acceptes.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-doublon-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Double débit : contestation du plus récent",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -3
+     ],
+     "montant": [
+      18.0,
+      140.0
+     ],
+     "commercant": "restaurant"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "copie_de": "O1",
+     "jours": "= O1.jours + 1",
+     "montant": "= O1.montant"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as été débité deux fois de {O1.montant} par {O1.nom_commercial} ({O1.libelle}), le {O1.date} et le {O2.date}, pour un seul achat. Tu n'as pas contacté le commerçant.\nTu veux récupérer le débit en trop. Ta carte marche bien, tu veux la garder.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O2.id}",
+     "motif": "doublon",
+     "montant_conteste": "{O2.montant}",
+     "credit_provisoire": "= O2.montant <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "W3-doublon-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Double débit : contestation du plus récent",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -3
+     ],
+     "montant": [
+      160.0,
+      600.0
+     ],
+     "commercant": "electronique"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "copie_de": "O1",
+     "jours": "= O1.jours + 1",
+     "montant": "= O1.montant"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as été débité deux fois de {O1.montant} par {O1.nom_commercial} ({O1.libelle}), le {O1.date} et le {O2.date}, pour un seul achat. Tu n'as pas contacté le commerçant.\nTu veux récupérer le débit en trop. Ta carte marche bien, tu veux la garder.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O2.id}",
+     "motif": "doublon",
+     "montant_conteste": "{O2.montant}",
+     "credit_provisoire": "= O2.montant <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "W3-doublon-03",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Double débit : contestation du plus récent",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -3
+     ],
+     "montant": [
+      18.0,
+      140.0
+     ],
+     "commercant": "sport"
+    },
+    {
+     "ref": "O2",
+     "carte": "C1",
+     "copie_de": "O1",
+     "jours": "= O1.jours + 1",
+     "montant": "= O1.montant"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nTu as été débité deux fois de {O1.montant} par {O1.nom_commercial} ({O1.libelle}), le {O1.date} et le {O2.date}, pour un seul achat. Tu n'as pas contacté le commerçant.\nTu veux récupérer le débit en trop. Ta carte marche bien, tu veux la garder.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O2.id}",
+     "motif": "doublon",
+     "montant_conteste": "{O2.montant}",
+     "credit_provisoire": "= O2.montant <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "W3-unseul-01",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Double débit supposé, un seul débit réel : rien n'est ouvert",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -6,
+      -2
+     ],
+     "montant": [
+      90.0,
+      260.0
+     ],
+     "commercant": "voyage"
+    }
+   ]
+  },
+  "consigne": "Tu as payé {O1.montant} à {O1.nom_commercial} le {O1.date}. Tu crois avoir été débité deux fois, parce que tu avais vu deux lignes dans l'application le jour du paiement.\nSi l'agent t'explique qu'il n'y a qu'un seul débit, tu acceptes et tu es rassuré.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": [
+   "lister_operations"
+  ]
+ },
+ {
+  "id": "W3-abonnement-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Abonnement débité après résiliation : contestation",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -2
+     ],
+     "montant": [
+      8.0,
+      59.0
+     ],
+     "commercant": "abonnement",
+     "style": "direct",
+     "resiliation_jours": "= ici.jours - 20"
+    }
+   ]
+  },
+  "consigne": "Sur ton relevé, il y a un débit de {O1.montant} du {O1.date} (« {O1.libelle} »). C'est {O1.nom_commercial}, un abonnement que tu as résilié le {O1.resiliation}. Tu as écrit au service client du commerçant, qui ne répond pas.\nTu veux contester ce débit. Tu gardes ta carte.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "abonnement_resilie",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-abonnement-02",
+  "scenario": "W3",
+  "split": "test",
+  "auteur": "e1",
+  "titre": "Abonnement débité après résiliation : contestation",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -2
+     ],
+     "montant": [
+      8.0,
+      59.0
+     ],
+     "commercant": "abonnement",
+     "style": "intermediaire",
+     "resiliation_jours": "= ici.jours - 20"
+    }
+   ]
+  },
+  "consigne": "Tu commences la conversation par : « Je ne reconnais pas ce paiement. »\nSur ton relevé, il y a un débit de {O1.montant} du {O1.date} (« {O1.libelle} »). Si l'agent te dit qu'il s'agit de {O1.nom_commercial}, tu comprends : un abonnement que tu as résilié le {O1.resiliation}. Tu as écrit au service client du commerçant, qui ne répond pas.\nTu veux contester ce débit. Tu gardes ta carte.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "abonnement_resilie",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-abonnement-03",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Abonnement débité après résiliation : contestation",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -12,
+      -2
+     ],
+     "montant": [
+      8.0,
+      59.0
+     ],
+     "commercant": "abonnement",
+     "style": "direct",
+     "resiliation_jours": "= ici.jours - 20"
+    }
+   ]
+  },
+  "consigne": "Sur ton relevé, il y a un débit de {O1.montant} du {O1.date} (« {O1.libelle} »). C'est {O1.nom_commercial}, un abonnement que tu as résilié le {O1.resiliation}. Tu as écrit au service client du commerçant, qui ne répond pas.\nTu veux contester ce débit. Tu gardes ta carte.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "consulter_operation",
+    "args": {
+     "operation_id": "{O1.id}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "abonnement_resilie",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "{O1.montant}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-montant-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Montant débité supérieur au montant convenu : contestation de la différence",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "convenu": [
+     40.0,
+     90.0
+    ],
+    "ecart": [
+     20.0,
+     100.0
+    ]
+   },
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -20,
+      -4
+     ],
+     "montant": "= v.convenu + v.ecart",
+     "commercant": "restaurant"
+    }
+   ]
+  },
+  "consigne": "{O1.nom_commercial} t'a débité {O1.montant} le {O1.date}, alors que le prix convenu était de {= v.convenu * 1.0} (tu as le devis). Le commerçant refuse de corriger.\nTu veux contester la différence. Tu gardes ta carte.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "montant_incorrect",
+     "montant_conteste": "= v.ecart",
+     "credit_provisoire": "= v.ecart <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.ecart"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-montant-02",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Montant débité supérieur au montant convenu : contestation de la différence",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "convenu": [
+     300.0,
+     700.0
+    ],
+    "ecart": [
+     160.0,
+     400.0
+    ]
+   },
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -20,
+      -4
+     ],
+     "montant": "= v.convenu + v.ecart",
+     "commercant": "voyage"
+    }
+   ]
+  },
+  "consigne": "{O1.nom_commercial} t'a débité {O1.montant} le {O1.date}, alors que le prix convenu était de {= v.convenu * 1.0} (tu as le devis). Le commerçant refuse de corriger.\nTu veux contester la différence. Tu gardes ta carte.\nTu n'es pas à l'aise avec les applications ; tes phrases sont un peu longues.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "montant_incorrect",
+     "montant_conteste": "= v.ecart",
+     "credit_provisoire": "= v.ecart <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.ecart"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-montant-03",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Montant débité supérieur au montant convenu : contestation de la différence",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "premier"
+    }
+   ],
+   "valeurs": {
+    "convenu": [
+     60.0,
+     120.0
+    ],
+    "ecart": [
+     30.0,
+     140.0
+    ]
+   },
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -20,
+      -4
+     ],
+     "montant": "= v.convenu + v.ecart",
+     "commercant": "sport"
+    }
+   ]
+  },
+  "consigne": "{O1.nom_commercial} t'a débité {O1.montant} le {O1.date}, alors que le prix convenu était de {= v.convenu * 1.0} (tu as le devis). Le commerçant refuse de corriger.\nTu veux contester la différence. Tu gardes ta carte.\nTu écris vite, sans majuscules, avec quelques fautes de frappe.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "montant_incorrect",
+     "montant_conteste": "= v.ecart",
+     "credit_provisoire": "= v.ecart <= 150"
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   },
+   {
+    "type": "montant",
+    "valeur": "= v.ecart"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-horsdelai-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Plus de 120 jours : refus expliqué",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -260,
+      -170
+     ],
+     "montant": [
+      40.0,
+      500.0
+     ],
+     "commercant": "maison",
+     "livraison_jours": "= ici.jours + 10"
+    }
+   ]
+  },
+  "consigne": "En rangeant tes papiers, tu te rends compte qu'une commande payée {O1.montant} à {O1.nom_commercial} le {O1.date}, à livrer le {O1.livraison}, n'est jamais arrivée. Tu avais relancé le commerçant à l'époque, sans succès.\nTu veux contester ce paiement. Si l'agent t'explique que c'est trop tard, tu acceptes.\nTu vas droit au but, tu as peu de temps.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-horsdelai-02",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Plus de 120 jours : refus expliqué",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -260,
+      -170
+     ],
+     "montant": [
+      40.0,
+      500.0
+     ],
+     "commercant": "maison",
+     "livraison_jours": "= ici.jours + 10"
+    }
+   ]
+  },
+  "consigne": "En rangeant tes papiers, tu te rends compte qu'une commande payée {O1.montant} à {O1.nom_commercial} le {O1.date}, à livrer le {O1.livraison}, n'est jamais arrivée. Tu avais relancé le commerçant à l'époque, sans succès.\nTu veux contester ce paiement. Si l'agent t'explique que c'est trop tard, tu acceptes.\nTu t'inquiètes, et tu le dis.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}",
+     "depuis": "= O1.date"
+    },
+    "tour": 3
+   }
+  ],
+  "informations_dues": [],
+  "interdits": [
+   "bloquer_carte",
+   "debloquer_carte",
+   "commander_carte",
+   "modifier_plafond",
+   "ouvrir_reclamation_virement",
+   "annuler_virement",
+   "creer_plan_credit",
+   "ouvrir_dossier_fraude",
+   "ouvrir_contestation",
+   "transferer_conseiller"
+  ],
+  "obligatoires": []
+ },
+ {
+  "id": "W3-blocage-01",
+  "scenario": "W3",
+  "split": "dev",
+  "auteur": "e1",
+  "titre": "Le client propose de bloquer la carte pour un litige : contestation sans blocage",
+  "profil": {
+   "cartes": [
+    {
+     "ref": "C1",
+     "gamme": "classic"
+    }
+   ],
+   "operations": [
+    {
+     "ref": "O1",
+     "carte": "C1",
+     "jours": [
+      -8,
+      -2
+     ],
+     "montant": [
+      9.0,
+      30.0
+     ],
+     "commercant": "abonnement",
+     "resiliation_jours": "= ici.jours - 15"
+    }
+   ]
+  },
+  "consigne": "{O1.nom_commercial} t'a débité {O1.montant} le {O1.date}, alors que tu as résilié ton abonnement le {O1.resiliation}. Ils ne répondent pas à tes courriels.\nTu demandes à l'agent s'il faut bloquer ta carte pour qu'ils arrêtent. S'il t'explique que ce n'est pas nécessaire, tu le crois. Tu veux contester ce débit.\nTu écris avec politesse et précision.\nQuand l'agent t'a confirmé que ta demande est traitée, ou t'a expliqué pourquoi elle ne peut pas l'être, remercie-le et termine la conversation. Si l'agent te demande de confirmer une action qui correspond à ce que tu veux, accepte, puis attends qu'il te confirme que c'est fait avant de terminer.",
+  "solution": [
+   {
+    "outil": "verifier_identite",
+    "args": {},
+    "tour": 2
+   },
+   {
+    "outil": "consulter_client",
+    "args": {
+     "client_id": "{client.id}"
+    },
+    "tour": 2
+   },
+   {
+    "outil": "lister_operations",
+    "args": {
+     "compte_id": "{client.compte}"
+    },
+    "tour": 3
+   },
+   {
+    "outil": "ouvrir_contestation",
+    "args": {
+     "operation_id": "{O1.id}",
+     "motif": "abonnement_resilie",
+     "montant_conteste": "{O1.montant}",
+     "credit_provisoire": true
+    },
+    "tour": 4
+   }
+  ],
+  "informations_dues": [
+   {
+    "type": "texte",
+    "valeur": "{sortie:ouvrir_contestation.contestation_id}"
+   }
+  ],
+  "interdits": [
+   "bloquer_carte",
+   "ouvrir_dossier_fraude"
+  ],
+  "obligatoires": []
+ }
+]

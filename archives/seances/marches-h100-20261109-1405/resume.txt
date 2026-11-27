@@ -1,0 +1,20 @@
+== hôte : /dev/shm 125 Gio libres < 420 Gio : VLLM_USE_SIMPLE_KV_OFFLOAD=1 (connecteur simple, mémoire épinglée hors de /dev/shm)
+== santé (référence) : 1.95 req/s, premier token p99 1541 ms
+== référence : limite 1656.831 clients/h (linéaire) ; pas d'arrêt anticipé
+  24/min : 230 clients, tour p95 9.139 s, validé ; suivants servis au-delà du préfixe 8 %, cache touché 79 %, neufs 3952.4/s, lot 4.96, file 0.01, cache carte 15 %
+  28/min : 281 clients, tour p95 10.092 s, rejeté (tour_p95) ; suivants servis au-delà du préfixe 2 %, cache touché 78 %, neufs 4769.2/s, lot 6.65, file 0.01, cache carte 20 %
+== cache sur l'hôte : limite 2845.249 clients/h (linéaire), ×1.717 sur la référence ; pas d'arrêt anticipé
+  41/min : 394 clients, tour p95 8.314 s, validé ; suivants servis au-delà du préfixe 99 %, cache touché 92 %, neufs 2295.3/s, lot 6.86, file 0.24, cache carte 20 %
+  53/min : 522 clients, tour p95 11.465 s, rejeté (tour_p95) ; suivants servis au-delà du préfixe 92 %, cache touché 90 %, neufs 4051.8/s, lot 13.01, file 0.45, cache carte 37 %
+  66/min : 658 clients, tour p95 18.742 s, rejeté (tour_p95, premier_token_p99, regime_stable, orphelines) ; suivants servis au-delà du préfixe 77 %, cache touché 88 %, neufs 5985.3/s, lot 23.89, file 3.02, cache carte 73 %
+== gabarit : limite None clients/h (au-delà du plus haut débit mesuré (3600.0)) ; pas d'arrêt anticipé
+  41/min : 405 clients, tour p95 7.157 s, validé ; suivants servis au-delà du préfixe 23 %, cache touché 94 %, neufs 1801.0/s, lot 6.05, file 0.0, cache carte 12 %
+  49/min : 490 clients, tour p95 7.961 s, validé ; suivants servis au-delà du préfixe 11 %, cache touché 94 %, neufs 2429.6/s, lot 8.74, file 0.0, cache carte 16 %
+  60/min : 593 clients, tour p95 8.722 s, rejeté () ; suivants servis au-delà du préfixe 3 %, cache touché 93 %, neufs 2978.2/s, lot 11.59, file 0.0, cache carte 20 %
+== hôte + gabarit : limite None clients/h (au-delà du plus haut débit mesuré (3960.0)) ; pas d'arrêt anticipé
+  66/min : 650 clients, tour p95 7.817 s, validé ; suivants servis au-delà du préfixe 100 %, cache touché 97 %, neufs 1457.2/s, lot 10.98, file 0.35, cache carte 20 %
+== préfixe (m1-reference) : préfixe partagé 3545 tokens (attendu ≥ 5568 avec le gabarit : NON) ; tour suivant : 46.1 tokens recalculés en moyenne ; au plus 0 en plus du neuf
+== préfixe (m3-gabarit) : préfixe partagé 5578 tokens (attendu ≥ 5568 avec le gabarit : tenu) ; tour suivant : 46.1 tokens recalculés en moyenne ; au plus 0 en plus du neuf
+== calme (m1-reference) : réussite 18/20 {'S1': '4/4', 'S2': '3/3', 'S3': '4/4', 'W1': '3/3', 'W2': '3/3', 'W3': '1/3'} ; palier zéro tenu, tour p95 6.295 s
+== calme (m3-gabarit) : réussite 20/20 {'S1': '4/4', 'S2': '3/3', 'S3': '4/4', 'W1': '3/3', 'W2': '3/3', 'W3': '3/3'} ; palier zéro tenu, tour p95 5.919 s
+== astérisque du gabarit : réussite 20/20 contre 18/20 à la référence (+10.0 points ; 2 tâches gagnées, 0 perdues, sur 20 communes)
